@@ -1,0 +1,303 @@
+
+{
+  "title": "Quem é você na fila do pão?",
+  "subtitle": "A vida é uma fila. E você nem sabe se tem pão.",
+  "questions": [
+    {
+      "question": "Você chega à padaria e encontra uma fila que parece ter começado na semana passada. O que faz?",
+      "answers": [
+        {
+          "text": "😐 Entra no fim. A vida é isso mesmo, uma sequência de esperas.",
+          "points": {
+            "conformado": 0.8
+          }
+        },
+        {
+          "text": "⏳ Olha para a fila e calcula quantas coisas poderiam ter sido feitas nesse tempo. A civilização falhou.",
+          "points": {
+            "apocaliptico": 0.8
+          }
+        },
+        {
+          "text": "🐍 Procura alguém conhecido, uma brecha ou qualquer oportunidade de chegar mais rápido.",
+          "points": {
+            "fura_fila": 0.8
+          }
+        },
+        {
+          "text": "👤 Entra na fila sem pensar muito. Talvez você nem precise de pão.",
+          "points": {
+            "figurante": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "A pessoa na sua frente começa a contar a história inteira da família enquanto faz o pedido. Você...",
+      "answers": [
+        {
+          "text": "🎭 Aproveita a deixa para contar uma história ainda melhor. Inclusive, isso aconteceu com seu primo.",
+          "points": {
+            "protagonista": 0.8
+          }
+        },
+        {
+          "text": "🧐 Calcula mentalmente quanto tempo cada história dessas custa à economia nacional.",
+          "points": {
+            "fiscal": 0.8
+          }
+        },
+        {
+          "text": "🤡 Começa a reconsiderar seu próprio pedido. Será que você realmente queria pão?",
+          "points": {
+            "indeciso": 0.8
+          }
+        },
+        {
+          "text": "🛍️ Enquanto espera, percebe que talvez também precise de um bolo, um café e uns frios.",
+          "points": {
+            "consumista": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Alguém chega depois de você e consegue ser atendido primeiro. Qual é sua reação?",
+      "answers": [
+        {
+          "text": "😐 Deve ter algum motivo. Você não tem energia para investigar.",
+          "points": {
+            "conformado": 0.7,
+            "figurante": 0.3
+          }
+        },
+        {
+          "text": "⏳ Pronto. A sociedade acabou. Não há mais regras, instituições ou esperança.",
+          "points": {
+            "apocaliptico": 0.7,
+            "fiscal": 0.3
+          }
+        },
+        {
+          "text": "🐍 Observa atentamente para descobrir como a pessoa conseguiu. Informação é poder.",
+          "points": {
+            "fura_fila": 0.7,
+            "fiscal": 0.3
+          }
+        },
+        {
+          "text": "🎭 Faz questão de anunciar que você também está esperando, contando há quanto tempo e em quais condições.",
+          "points": {
+            "protagonista": 0.7,
+            "apocaliptico": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "O atendente pergunta o que você deseja. Você responde:",
+      "answers": [
+        {
+          "text": "🥖 O de sempre. Você não precisa de grandes novidades para continuar existindo.",
+          "points": {
+            "conformado": 0.7,
+            "figurante": 0.3
+          }
+        },
+        {
+          "text": "📢 Explica seu pedido, suas preferências, suas restrições e o contexto histórico que levou àquela decisão.",
+          "points": {
+            "protagonista": 0.7,
+            "fiscal": 0.3
+          }
+        },
+        {
+          "text": "🤔 Um pão francês. Não, dois. Na verdade, quatro. Espera, qual é o preço do pão de queijo?",
+          "points": {
+            "indeciso": 0.8
+          }
+        },
+        {
+          "text": "🛍️ Começa pedindo pão e termina perguntando se ainda tem aquela promoção de doces.",
+          "points": {
+            "consumista": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você percebe que o preço do pão aumentou novamente. O que passa pela sua cabeça?",
+      "answers": [
+        {
+          "text": "📉 Faz uma comparação com os preços de anos anteriores e conclui que alguém precisa explicar essa situação.",
+          "points": {
+            "fiscal": 0.7,
+            "apocaliptico": 0.3
+          }
+        },
+        {
+          "text": "💸 Se está caro, é porque você precisa encontrar uma maneira de ganhar mais. O mercado é assim.",
+          "points": {
+            "fura_fila": 0.3,
+            "fiscal": 0.7
+          }
+        },
+        {
+          "text": "😐 É o preço da vida. Você paga e segue em frente.",
+          "points": {
+            "conformado": 0.8
+          }
+        },
+        {
+          "text": "🛒 Já que está caro mesmo, leva também um sonho. Pelo menos o prejuízo vem acompanhado.",
+          "points": {
+            "consumista": 0.7,
+            "indeciso": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "A fila finalmente anda, mas você percebe que ainda há muitas pessoas na sua frente. Qual é sua estratégia?",
+      "answers": [
+        {
+          "text": "🐍 Identifica uma fila paralela e avalia se existe alguma brecha para mudar de posição.",
+          "points": {
+            "fura_fila": 0.8
+          }
+        },
+        {
+          "text": "⏳ Faz uma estimativa pessimista do tempo restante e se prepara psicologicamente para o pior.",
+          "points": {
+            "apocaliptico": 0.8
+          }
+        },
+        {
+          "text": "👤 Continua ali, quieto, como uma planta em um ambiente corporativo.",
+          "points": {
+            "figurante": 0.8
+          }
+        },
+        {
+          "text": "🎭 Começa a conversar com quem está perto. Se vai demorar, pelo menos alguém precisa conhecer sua opinião sobre isso.",
+          "points": {
+            "protagonista": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Chega sua vez, mas o pão francês acabou. O que você faz?",
+      "answers": [
+        {
+          "text": "😐 Pega outro tipo de pão. Não era o plano, mas a vida raramente respeita nossos planos.",
+          "points": {
+            "conformado": 0.8
+          }
+        },
+        {
+          "text": "🤡 Fica olhando para as opções como se estivesse diante de uma decisão que mudaria o rumo da humanidade.",
+          "points": {
+            "indeciso": 0.7,
+            "apocaliptico": 0.3
+          }
+        },
+        {
+          "text": "📢 Questiona a organização da padaria e explica que isso poderia ter sido evitado com planejamento.",
+          "points": {
+            "fiscal": 0.7,
+            "protagonista": 0.3
+          }
+        },
+        {
+          "text": "🍩 Compra um sonho, dois salgados e um pedaço de bolo. A derrota precisa ser compensada.",
+          "points": {
+            "consumista": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Depois de toda essa jornada, você finalmente sai da padaria. Como resume a experiência?",
+      "answers": [
+        {
+          "text": "🏆 Foi uma vitória pessoal. Ninguém precisa saber o quanto você sofreu para conseguir esse pão.",
+          "points": {
+            "protagonista": 0.3,
+            "conformado": 0.7
+          }
+        },
+        {
+          "text": "📊 Uma experiência cheia de falhas operacionais. Você daria duas estrelas e escreveria uma avaliação detalhada.",
+          "points": {
+            "fiscal": 0.8
+          }
+        },
+        {
+          "text": "🏃 Pelo menos você descobriu que existe uma entrada lateral. Na próxima, será diferente.",
+          "points": {
+            "fura_fila": 0.7,
+            "indeciso": 0.3
+          }
+        },
+        {
+          "text": "🌫️ Você olha para o pão na sacola e se pergunta se era isso mesmo que queria da vida.",
+          "points": {
+            "figurante": 0.7,
+            "apocaliptico": 0.3
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "conformado": {
+      "title": "O Conformado",
+      "emoji": "😐",
+      "subtitle": "A resignação é seu pão de cada dia",
+      "text": "Você entendeu que a vida é uma sucessão de filas, boletos e pequenas humilhações. Não espera justiça, não espera agilidade e muito menos espera que o pão esteja quentinho. Sua maior qualidade é a capacidade de aceitar o inaceitável. Sua maior fraqueza é chamar isso de maturidade."
+    },
+    "apocaliptico": {
+      "title": "O Apocalíptico",
+      "emoji": "⏳",
+      "subtitle": "O fim do mundo está demorando demais",
+      "text": "Você não está esperando pão: está testemunhando o colapso da civilização. Cada minuto na fila confirma sua teoria de que nada funciona, ninguém sabe o que está fazendo e a humanidade tomou o caminho errado em algum momento. Você só queria seis pãezinhos, mas agora está questionando o sentido da existência."
+    },
+    "fura_fila": {
+      "title": "O Fura-Fila",
+      "emoji": "🐍",
+      "subtitle": "A fila é para quem não sabe negociar",
+      "text": "Você não acredita em esperar a sua vez. Acredita em identificar oportunidades, construir alianças estratégicas e descobrir quem chegou depois, mas tem cara de quem já estava ali. Na vida, você chama de networking aquilo que os outros chamam de passar a perna."
+    },
+    "protagonista": {
+      "title": "O Protagonista",
+      "emoji": "🎭",
+      "subtitle": "A fila inteira é figurante da sua história",
+      "text": "Você transforma qualquer compra de pão em um evento autobiográfico. O atendente precisa conhecer seu pedido, sua rotina, seus problemas e a saga do seu cunhado. Não importa quantas pessoas estejam esperando: sua história merece ser ouvida. Afinal, ninguém está tão ocupado quanto você."
+    },
+    "fiscal": {
+      "title": "O Fiscal",
+      "emoji": "🧐",
+      "subtitle": "Se está ruim, você tem uma planilha para provar",
+      "text": "Você sabe o preço do pão por quilo, a temperatura ideal do café e quantos centímetros a baguete perdeu desde o ano passado. Nada passa despercebido. Você não resolve os problemas, mas tem certeza de que faria tudo melhor. Sua contribuição para a sociedade é reclamar com embasamento técnico."
+    },
+    "indeciso": {
+      "title": "O Indeciso",
+      "emoji": "🤡",
+      "subtitle": "A vida oferece escolhas. Você pede mais cinco minutos",
+      "text": "Você chegou querendo pão francês. Agora está considerando pão de queijo, sonho, bisnaguinha e talvez mudar completamente de vida. Tem dificuldade para escolher até quando só existe uma opção. A fila anda, o atendente suspira e você continua ponderando os prós e contras de cada carboidrato."
+    },
+    "figurante": {
+      "title": "O Figurante",
+      "emoji": "👤",
+      "subtitle": "Você está na fila, mas a vida acontece com os outros",
+      "text": "Não reclama, não interfere, não pergunta nada. Observa o movimento como quem assiste a uma peça experimental de três horas sem entender o enredo. Às vezes esquece o que veio comprar. Não é que você não tenha ambições: só não vê motivo para se envolver tanto assim."
+    },
+    "consumista": {
+      "title": "O Consumista",
+      "emoji": "🛍️",
+      "subtitle": "Você não compra pão. Você compra esperança em parcelas",
+      "text": "Foi buscar seis pãezinhos e saiu com frios, bolo, café, três sonhos e uma promoção que não podia deixar passar. Acredita que toda insatisfação pode ser resolvida com mais uma compra. Seu carrinho está cheio, sua carteira está vazia e, por algum motivo, você ainda sente que falta alguma coisa."
+    }
+  }
+}
