@@ -1,0 +1,264 @@
+
+{
+  "title": "Você é mais aroma ou mais sabor?",
+  "subtitle": "Entre memórias, descobertas e experiências, descubra o que desperta seus sentidos.",
+  "questions": [
+    {
+      "question": "Você entra em um sebo antigo, daqueles em que parece que o tempo parou. O que faria você querer explorar cada canto?",
+      "answers": [
+        {
+          "text": "📚 A sensação de que cada objeto guarda uma história esperando para ser descoberta.",
+          "points": {
+            "aroma": 0.8
+          }
+        },
+        {
+          "text": "🗝️ Encontrar alguma raridade inesperada que eu nunca teria procurado por conta própria.",
+          "points": {
+            "sabor": 0.7,
+            "aroma": 0.2
+          }
+        },
+        {
+          "text": "🪵 A atmosfera acolhedora, com madeira antiga e aquele ar de lugar vivido.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "🎭 Descobrir algo surpreendente que mude completamente minha impressão sobre o lugar.",
+          "points": {
+            "sabor": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você pode passar uma semana em qualquer cenário, sem precisar se preocupar com compromissos. Qual deles escolheria?",
+      "answers": [
+        {
+          "text": "🌲 Uma cabana na floresta, cercada de silêncio, neblina e natureza.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "🏮 Uma cidade movimentada, cheia de mercados, restaurantes e descobertas.",
+          "points": {
+            "sabor": 0.8
+        }
+        },
+        {
+          "text": "🌊 Uma vila litorânea, com dias tranquilos e noites cheias de histórias.",
+          "points": {
+            "aroma": 0.5,
+            "sabor": 0.4
+          }
+        },
+        {
+          "text": "🏙️ Uma metrópole desconhecida, onde cada esquina oferece uma experiência diferente.",
+          "points": {
+            "sabor": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Uma lembrança antiga aparece de repente. O que costuma fazer uma memória parecer que aconteceu ontem?",
+      "answers": [
+        {
+          "text": "🎞️ Uma cena muito específica, com todos os detalhes do ambiente.",
+          "points": {
+            "aroma": 0.7,
+            "sabor": 0.2
+          }
+        },
+        {
+          "text": "🍬 Uma experiência que eu gostaria de poder repetir exatamente como foi.",
+          "points": {
+            "sabor": 0.9
+          }
+        },
+        {
+          "text": "🧣 Uma sensação familiar que me transporta para outra época sem pedir licença.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "🎶 Uma combinação de pequenos detalhes que só fazem sentido para quem viveu aquele momento.",
+          "points": {
+            "aroma": 0.4,
+            "sabor": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você recebe um convite para participar de uma experiência secreta. A única pista é: 'Você vai se lembrar disso por muito tempo'. O que espera encontrar?",
+      "answers": [
+        {
+          "text": "🌀 Algo imersivo, que me envolva por completo e me faça esquecer do mundo lá fora.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "🎲 Uma sequência de surpresas, cada uma mais interessante que a anterior.",
+          "points": {
+            "sabor": 0.8
+          }
+        },
+        {
+          "text": "🌌 Uma experiência delicada, cheia de detalhes que talvez eu só perceba depois.",
+          "points": {
+            "aroma": 0.7,
+            "sabor": 0.2
+          }
+        },
+        {
+          "text": "🏆 Algo intenso e marcante, que entregue tudo o que promete.",
+          "points": {
+            "sabor": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você está organizando um encontro especial. Qual detalhe merece mais atenção para que tudo saia perfeito?",
+      "answers": [
+        {
+          "text": "🪻 A atmosfera: iluminação, decoração e pequenos detalhes que criam o clima.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "🍽️ O cardápio: quero que as pessoas saiam comentando o que experimentaram.",
+          "points": {
+            "sabor": 0.9
+          }
+        },
+        {
+          "text": "🫖 A combinação de elementos que faz tudo parecer natural e acolhedor.",
+          "points": {
+            "aroma": 0.5,
+            "sabor": 0.4
+          }
+        },
+        {
+          "text": "🎉 Uma surpresa inesperada que transforme um encontro comum em uma ocasião memorável.",
+          "points": {
+            "sabor": 0.7,
+            "aroma": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "question": "Se sua personalidade fosse uma obra de arte, como ela seria?",
+      "answers": [
+        {
+          "text": "🌫️ Uma pintura cheia de camadas sutis, que revela novos detalhes a cada observação.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "🎨 Uma explosão de cores e contrastes, impossível de ignorar.",
+          "points": {
+            "sabor": 0.8
+          }
+        },
+        {
+          "text": "🪞 Uma instalação interativa, que muda de acordo com quem a observa.",
+          "points": {
+            "sabor": 0.5,
+            "aroma": 0.4
+          }
+        },
+        {
+          "text": "🖋️ Uma obra minimalista, em que cada escolha tem um motivo e nada está ali por acaso.",
+          "points": {
+            "aroma": 0.7,
+            "sabor": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "question": "Imagine que você pode guardar uma única característica sua em um objeto mágico. O que escolheria?",
+      "answers": [
+        {
+          "text": "🧭 Minha capacidade de perceber detalhes que passam despercebidos pelos outros.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "⚡ Minha curiosidade, que sempre me faz querer experimentar algo novo.",
+          "points": {
+            "sabor": 0.9
+          }
+        },
+        {
+          "text": "🪄 Minha habilidade de transformar momentos simples em lembranças especiais.",
+          "points": {
+            "aroma": 0.5,
+            "sabor": 0.4
+          }
+        },
+        {
+          "text": "💎 Minha exigência: não me contento com algo que seja apenas bom o suficiente.",
+          "points": {
+            "sabor": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "No fim de um dia perfeito, qual pensamento combina mais com você?",
+      "answers": [
+        {
+          "text": "🌙 Queria conseguir guardar essa sensação e encontrar o caminho de volta sempre que precisasse.",
+          "points": {
+            "aroma": 0.9
+          }
+        },
+        {
+          "text": "✨ Foi tão bom que agora quero descobrir qual será a próxima experiência.",
+          "points": {
+            "sabor": 0.9
+          }
+        },
+        {
+          "text": "📷 Os pequenos detalhes fizeram esse dia ser muito mais especial do que parecia.",
+          "points": {
+            "aroma": 0.7,
+            "sabor": 0.2
+          }
+        },
+        {
+          "text": "🥂 Não mudaria nada. Foi exatamente o tipo de experiência que eu estava procurando.",
+          "points": {
+            "sabor": 0.8
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "aroma": {
+      "title": "AROMA",
+      "emoji": "🌺",
+      "subtitle": "A experiência começa antes",
+      "text": "Você é como o perfume de uma lembrança que insiste em permanecer: sua presença chega antes mesmo de ser percebida por completo. Você encontra encanto nas sutilezas, nos detalhes quase invisíveis e nas atmosferas que despertam emoções. Para você, uma experiência começa muito antes do primeiro contato — está na expectativa, no ambiente e naquilo que não precisa ser explicado. Você sabe que certos momentos são inesquecíveis justamente porque não podem ser reproduzidos. Seu talento é transformar pequenos detalhes em grandes memórias. Só tome cuidado para não se apaixonar tanto pela expectativa que esqueça de aproveitar o acontecimento."
+    },
+    "sabor": {
+      "title": "SABOR",
+      "emoji": "🍲",
+      "subtitle": "A experiência fica na memória",
+      "text": "Você é como uma receita cheia de personalidade: não nasceu para passar despercebido. Gosta de experiências que entregam o que prometem, de descobertas que surpreendem e de momentos que deixam uma impressão duradoura. A curiosidade é seu tempero favorito, e você não tem medo de experimentar combinações improváveis. Para você, não basta uma promessa bonita: a experiência precisa ter conteúdo. Você valoriza intensidade, autenticidade e tudo aquilo que merece ser vivido de verdade. Só não transforme cada passeio em uma avaliação crítica — às vezes, até uma experiência imperfeita tem seu charme."
+    }
+  }
+}
