@@ -1,0 +1,314 @@
+
+{
+  "title": "Qual proparoxítona dramática você é?",
+  "subtitle": "A gramática nunca foi tão pessoal.",
+  "questions": [
+    {
+      "question": "Você chega a uma festa e percebe que não conhece quase ninguém. Qual é sua primeira atitude?",
+      "answers": [
+        {
+          "text": "💎 Entra como se fosse a pessoa mais aguardada da noite. Se ninguém conhece você, é uma falha de divulgação.",
+          "points": {
+            "iconica": 0.8
+          }
+        },
+        {
+          "text": "🎭 Procura alguém conhecido e começa a contar uma história absolutamente desnecessária.",
+          "points": {
+            "dramatica": 0.6,
+            "artistica": 0.3
+          }
+        },
+        {
+          "text": "🔮 Sente a energia do ambiente antes de decidir se vale a pena socializar.",
+          "points": {
+            "mistica": 0.8
+          }
+        },
+        {
+          "text": "🥂 Fica observando as pessoas e julgando silenciosamente as escolhas de cada uma.",
+          "points": {
+            "cinica": 0.6,
+            "toxica": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "Uma pessoa do grupo manda uma opinião extremamente questionável no WhatsApp. O que você faz?",
+      "answers": [
+        {
+          "text": "📢 Responde imediatamente. Algumas opiniões precisam ser combatidas antes que se reproduzam.",
+          "points": {
+            "histerica": 0.8
+          }
+        },
+        {
+          "text": "🐍 Manda um print para outra pessoa com um simples: 'olha isso'.",
+          "points": {
+            "toxica": 0.8
+          }
+        },
+        {
+          "text": "🥱 Visualiza e segue a vida. Você já esperava pouco e ainda conseguiu se decepcionar.",
+          "points": {
+            "cinica": 0.8
+          }
+        },
+        {
+          "text": "⚡ Faz uma pergunta aparentemente inocente que coloca toda a discussão em combustão.",
+          "points": {
+            "polemica": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Seu crush responde apenas 'kkkk'. Qual é sua interpretação?",
+      "answers": [
+        {
+          "text": "💔 É o fim. Você já está mentalmente escolhendo a música da retrospectiva desse relacionamento que nunca existiu.",
+          "points": {
+            "dramatica": 0.8
+          }
+        },
+        {
+          "text": "🔮 O universo está testando sua paciência. Você consulta os astros antes de tomar qualquer decisão.",
+          "points": {
+            "mistica": 0.7,
+            "dramatica": 0.3
+          }
+        },
+        {
+          "text": "🥂 Uma resposta compatível com o investimento emocional que você pretendia fazer: nenhum.",
+          "points": {
+            "cinica": 0.8
+          }
+        },
+        {
+          "text": "💅 Responde com uma foto maravilhosa. Se a conversa não evoluir, pelo menos o close está garantido.",
+          "points": {
+            "iconica": 0.7,
+            "basica": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "Qual é sua contribuição mais importante para um grupo de amigos?",
+      "answers": [
+        {
+          "text": "🎨 Transformar qualquer encontro em uma experiência estética com conceito, referências e direção de arte.",
+          "points": {
+            "artistica": 0.8
+          }
+        },
+        {
+          "text": "🦚 Aparecer com uma informação tão específica que ninguém sabe como você descobriu aquilo.",
+          "points": {
+            "exotica": 0.8
+          }
+        },
+        {
+          "text": "👛 Saber onde comprar, o que assistir e qual restaurante está bombando.",
+          "points": {
+            "basica": 0.8
+          }
+        },
+        {
+          "text": "📢 Falar o que todo mundo está pensando, mas ninguém teve coragem de dizer.",
+          "points": {
+            "histerica": 0.6,
+            "polemica": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você descobre que estão falando de você pelas costas. Qual é sua reação?",
+      "answers": [
+        {
+          "text": "💎 Fica até feliz. Finalmente estão dedicando tempo e energia à sua existência.",
+          "points": {
+            "iconica": 0.8
+          }
+        },
+        {
+          "text": "🐍 Descobre exatamente quem falou, o que falou e quem estava presente. Informação nunca é demais.",
+          "points": {
+            "toxica": 0.8
+          }
+        },
+        {
+          "text": "🎭 Sofre intensamente, relembra todos os acontecimentos e transforma tudo em uma narrativa de superação.",
+          "points": {
+            "dramatica": 0.7,
+            "artistica": 0.3
+          }
+        },
+        {
+          "text": "🥂 Não se surpreende. As pessoas precisam de entretenimento e você tem uma vida interessante.",
+          "points": {
+            "cinica": 0.7,
+            "polemica": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você precisa escolher uma roupa para um evento importante. Como decide?",
+      "answers": [
+        {
+          "text": "✨ Escolhe algo que esteja em alta. Não é necessário inventar a roda para estar impecável.",
+          "points": {
+            "basica": 0.8
+          }
+        },
+        {
+          "text": "🦚 Usa uma combinação tão inesperada que alguém certamente vai perguntar onde você comprou.",
+          "points": {
+            "exotica": 0.8
+          }
+        },
+        {
+          "text": "🎨 Monta um conceito visual completo. A roupa é apenas o começo da manifestação artística.",
+          "points": {
+            "artistica": 0.8
+          }
+        },
+        {
+          "text": "💎 Escolhe a roupa que mais chama atenção. O evento pode até ser de outra pessoa, mas o close é seu.",
+          "points": {
+            "iconica": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Alguém diz que você está exagerando. Como você recebe essa informação?",
+      "answers": [
+        {
+          "text": "🎭 Exagerando? Você chama isso de expressividade emocional.",
+          "points": {
+            "dramatica": 0.7,
+            "artistica": 0.3
+          }
+        },
+        {
+          "text": "📢 A pessoa vai precisar explicar exatamente o que quis dizer com isso.",
+          "points": {
+            "histerica": 0.7,
+            "polemica": 0.3
+          }
+        },
+        {
+          "text": "🐍 Agradece pela opinião e guarda essa informação para uma ocasião estrategicamente conveniente.",
+          "points": {
+            "toxica": 0.7,
+            "cinica": 0.3
+          }
+        },
+        {
+          "text": "🔮 Talvez seja um sinal para mudar de ciclo. Você não discute com o universo.",
+          "points": {
+            "mistica": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Se sua vida fosse uma produção cultural, qual seria a descrição na programação do festival?",
+      "answers": [
+        {
+          "text": "🏆 Uma obra popular, acessível e aclamada pelo público. Não há vergonha nenhuma em ter bom gosto coletivo.",
+          "points": {
+            "basica": 0.7,
+            "iconica": 0.3
+          }
+        },
+        {
+          "text": "⚡ Uma performance controversa que divide opiniões e rende debates por semanas.",
+          "points": {
+            "polemica": 0.8
+          }
+        },
+        {
+          "text": "🪩 Um espetáculo de emoções intensas, reviravoltas e pelo menos três grandes despedidas.",
+          "points": {
+            "dramatica": 0.7,
+            "histerica": 0.3
+          }
+        },
+        {
+          "text": "🦚 Uma experiência experimental, difícil de explicar e provavelmente incompreendida pela crítica.",
+          "points": {
+            "exotica": 0.6,
+            "artistica": 0.4
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "iconica": {
+      "title": "A Icônica",
+      "emoji": "💎",
+      "subtitle": "Você não entra em um lugar. Você faz uma entrada.",
+      "text": "Não precisa de validação, porque já chegou validada por si mesma. Tem presença, confiança e uma capacidade impressionante de transformar qualquer situação banal em acontecimento histórico. Você não acompanha tendências: as tendências deveriam acompanhar você. Se alguém não percebeu sua chegada, provavelmente estava olhando para o lado errado."
+    },
+    "dramatica": {
+      "title": "A Dramática",
+      "emoji": "🎭",
+      "subtitle": "Se não houver emoção, você providencia.",
+      "text": "Um atraso de cinco minutos vira abandono afetivo. Uma mensagem sem emoji é uma declaração de guerra. Você não vive acontecimentos: protagoniza temporadas inteiras. Sua vida tem trilha sonora, cenas pós-créditos e um arco narrativo para cada pequeno inconveniente. Talvez nem tudo seja tão grave, mas convenhamos: seria muito menos interessante se fosse."
+    },
+    "histerica": {
+      "title": "A Histérica",
+      "emoji": "📢",
+      "subtitle": "O silêncio nunca foi uma opção.",
+      "text": "Tem opinião, tem argumentos e, principalmente, tem volume. Não deixa uma injustiça passar, mesmo que seja uma discussão sobre quem ficou com o último pedaço de pizza. Você não nasceu para assistir passivamente à decadência da sociedade. Nasceu para fazer uma reclamação formal, convocar testemunhas e garantir que a questão chegue ao conhecimento das autoridades competentes."
+    },
+    "basica": {
+      "title": "A Básica",
+      "emoji": "👛",
+      "subtitle": "O extraordinário é superestimado. Você quer mesmo é um bom close.",
+      "text": "Gosta do que todo mundo gosta, acompanha o que todo mundo acompanha e tem orgulho de suas escolhas populares. Você não precisa reinventar a roda: basta que ela seja bonita, esteja na moda e tenha uma boa iluminação. Enquanto os outros tentam parecer interessantes por gostar de coisas obscuras, você está ocupada aproveitando o que realmente é bom. Ser básica não é defeito. É escala industrial de bom gosto."
+    },
+    "toxica": {
+      "title": "A Tóxica",
+      "emoji": "🐍",
+      "subtitle": "Não é shade se você estiver falando a verdade.",
+      "text": "Seu senso crítico é afiado, sua memória é seletiva e sua capacidade de mandar uma indireta é praticamente uma forma de arte. Você chama de sinceridade aquilo que os outros chamam de necessidade de terapia. Não esquece uma ofensa, não perde uma oportunidade e jamais deixa uma informação interessante morrer sem ser compartilhada. Seu talento é transformar um simples comentário em uma crise diplomática."
+    },
+    "mistica": {
+      "title": "A Mística",
+      "emoji": "🔮",
+      "subtitle": "O universo está tentando te dizer alguma coisa. Provavelmente para descansar.",
+      "text": "Enxerga sinais, energias, ciclos e mensagens ocultas em absolutamente tudo. Uma borboleta passou pela janela? É um presságio. O crush visualizou e não respondeu? Mercúrio retrógrado. A realidade é apenas uma sugestão. Você consulta os astros antes de tomar decisões e, quando eles não ajudam, interpreta o silêncio cósmico como uma resposta. Talvez o universo não esteja conspirando contra você. Talvez você só precise dormir."
+    },
+    "cinica": {
+      "title": "A Cínica",
+      "emoji": "🥂",
+      "subtitle": "Você acredita no amor. Só não acredita em ninguém.",
+      "text": "Já viu esse filme, conhece o roteiro e sabe exatamente quando começa a música triste. Nada te surpreende, tudo te diverte e qualquer demonstração de romantismo é recebida com um comentário inconveniente. Você tem uma resposta sarcástica para cada situação e uma desconfiança saudável de qualquer pessoa que diga 'confia em mim'. Seu coração pode até ser grande, mas o departamento de atendimento está fechado."
+    },
+    "exotica": {
+      "title": "A Exótica",
+      "emoji": "🦚",
+      "subtitle": "Ser normal nunca esteve no contrato.",
+      "text": "Você não acompanha tendências: produz incidentes culturais. Seu gosto é específico, suas referências são obscuras e suas escolhas frequentemente exigem explicações. Enquanto todo mundo tenta pertencer, você está ocupada sendo uma experiência. É possível que ninguém entenda suas decisões, mas isso nunca foi motivo suficiente para reconsiderá-las. Às vezes você é vanguarda. Às vezes só está sendo difícil mesmo."
+    },
+    "polemica": {
+      "title": "A Polêmica",
+      "emoji": "⚡",
+      "subtitle": "Você não veio para agradar. Veio para movimentar o grupo.",
+      "text": "Tem opiniões fortes sobre assuntos que ninguém pediu para discutir. Consegue transformar uma conversa sobre música em um debate sobre estética, política e decadência cultural. Seu maior talento é fazer o grupo de WhatsApp voltar a ter movimento. Você não procura confusão, apenas acredita que certas verdades precisam ser ditas. Curiosamente, quase sempre é você quem decide quais são essas verdades."
+    },
+    "artistica": {
+      "title": "A Artística",
+      "emoji": "🎨",
+      "subtitle": "Você chama de expressão pessoal aquilo que os outros chamam de exagero.",
+      "text": "Tudo é conceito, referência, performance e manifesto. Não basta escolher uma roupa: é preciso construir uma narrativa. Você não vai a uma festa, apresenta uma proposta estética. Sua capacidade de transformar qualquer escolha em uma declaração artística é admirável, embora às vezes seja só uma desculpa elaborada para não admitir que demorou três horas para se arrumar. A vida é sua tela, e aparentemente ninguém mais tem permissão para escolher a paleta."
+    }
+  }
+}
