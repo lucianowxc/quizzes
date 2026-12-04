@@ -754,6 +754,11 @@
       "name": "Qual presente de amigo secreto você é?",
       "file": "quizzes/quizAmigoSecreto.json",
       "description": "O verdadeiro presente é sobreviver à confraternização."
+    },
+    {
+      "name": "Qual proparoxítona dramática você é?",
+      "file": "quizzes/quizProparoxitona.json",
+      "description": "A gramática nunca foi tão pessoal."
     }
   ]
 }
