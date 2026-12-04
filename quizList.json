@@ -749,6 +749,11 @@
       "name": "Quem é você na fila do pão?",
       "file": "quizzes/quizFilaDoPao.json",
       "description": "A vida é uma fila. E você nem sabe se tem pão."
+    },
+    {
+      "name": "Qual presente de amigo secreto você é?",
+      "file": "quizzes/quizAmigoSecreto.json",
+      "description": "O verdadeiro presente é sobreviver à confraternização."
     }
   ]
 }
