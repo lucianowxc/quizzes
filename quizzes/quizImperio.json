@@ -1,0 +1,213 @@
+
+{
+  "title": "Qual império você é?",
+  "subtitle": "Grandes civilizações, grandes ambições e uma quantidade questionável de burocracia. Descubra qual império combina com sua personalidade!",
+  "questions": [
+    {
+      "question": "Você recebe a missão de construir algo que será lembrado por séculos. O que faz primeiro?",
+      "answers": [
+        {
+          "text": "🏛️ Planejo uma obra monumental, com engenharia impecável e uma boa dose de imponência.",
+          "points": {"roman": 0.7, "persian": 0.3}
+        },
+        {
+          "text": "🎨 Invisto em beleza, mosaicos e uma arquitetura que impressione até os visitantes mais exigentes.",
+          "points": {"byzantine": 0.8, "samba": 0.2}
+        },
+        {
+          "text": "🗺️ Organizo uma rede de caminhos para conectar tudo e todos.",
+          "points": {"mongol": 0.7, "persian": 0.3}
+        },
+        {
+          "text": "🧱 Faço uma estrutura tão grandiosa que até a loja de materiais de construção vai querer patrocinar.",
+          "points": {"construction": 0.9, "roman": 0.1}
+        }
+      ]
+    },
+    {
+      "question": "Qual seria sua maior qualidade como governante?",
+      "answers": [
+        {
+          "text": "📋 Transformar planejamento em resultados. Tudo tem seu lugar e sua função.",
+          "points": {"roman": 0.6, "persian": 0.4}
+        },
+        {
+          "text": "🤝 Saber negociar, contornar conflitos e sair de situações complicadas com elegância.",
+          "points": {"byzantine": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "🐎 Agilidade. Enquanto os outros ainda estão discutindo, eu já resolvi.",
+          "points": {"mongol": 0.9, "roman": 0.1}
+        },
+        {
+          "text": "🥁 Carisma, presença de palco e capacidade de mobilizar uma multidão.",
+          "points": {"samba": 1.0}
+        }
+      ]
+    },
+    {
+      "question": "Seu império está passando por uma crise. Qual é sua reação?",
+      "answers": [
+        {
+          "text": "🧠 Reúno especialistas, faço um plano e distribuo responsabilidades.",
+          "points": {"persian": 0.7, "roman": 0.3}
+        },
+        {
+          "text": "🕊️ Abro negociações. Toda crise pode ser resolvida com a conversa certa.",
+          "points": {"byzantine": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "⚡ Mudo a estratégia rapidamente. Não dá para ficar parado esperando.",
+          "points": {"mongol": 0.9, "roman": 0.1}
+        },
+        {
+          "text": "🎭 Convoco a comunidade, preparo um evento e recupero o ânimo geral.",
+          "points": {"samba": 0.9, "construction": 0.1}
+        }
+      ]
+    },
+    {
+      "question": "Qual seria seu maior luxo?",
+      "answers": [
+        {
+          "text": "🛁 Uma residência monumental, com colunas, jardins e banhos elaborados.",
+          "points": {"roman": 0.9, "persian": 0.1}
+        },
+        {
+          "text": "💎 Uma decoração sofisticada, cheia de detalhes, cores e mosaicos.",
+          "points": {"byzantine": 1.0}
+        },
+        {
+          "text": "🌍 Uma rede de propriedades espalhadas por lugares incríveis.",
+          "points": {"mongol": 0.7, "persian": 0.3}
+        },
+        {
+          "text": "🎉 Um espaço de festas tão animado que o calendário inteiro vira carnaval.",
+          "points": {"samba": 1.0}
+        }
+      ]
+    },
+    {
+      "question": "Você precisa escolher um lema para sua civilização. Qual combina mais?",
+      "answers": [
+        {
+          "text": "⚖️ A ordem é o caminho para a grandeza.",
+          "points": {"roman": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "🖼️ A beleza também é uma forma de poder.",
+          "points": {"byzantine": 0.8, "samba": 0.2}
+        },
+        {
+          "text": "🏹 O mundo é grande demais para ficar parado.",
+          "points": {"mongol": 1.0}
+        },
+        {
+          "text": "🔨 Tudo se constrói com trabalho, criatividade e material de qualidade.",
+          "points": {"construction": 1.0}
+        }
+      ]
+    },
+    {
+      "question": "Qual seria seu maior desafio ao administrar um território enorme?",
+      "answers": [
+        {
+          "text": "📜 Garantir que as leis sejam respeitadas em todos os cantos.",
+          "points": {"roman": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "🗣️ Manter a diplomacia funcionando sem transformar cada reunião em uma novela.",
+          "points": {"byzantine": 0.9, "persian": 0.1}
+        },
+        {
+          "text": "📨 Conectar regiões distantes e fazer a informação circular.",
+          "points": {"mongol": 0.7, "persian": 0.3}
+        },
+        {
+          "text": "🎶 Fazer todo mundo participar da festa sem perder o ritmo.",
+          "points": {"samba": 0.9, "construction": 0.1}
+        }
+      ]
+    },
+    {
+      "question": "Qual projeto você financiaria sem pensar duas vezes?",
+      "answers": [
+        {
+          "text": "🛣️ Uma infraestrutura pública gigantesca, útil para gerações.",
+          "points": {"roman": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "🏺 Um centro cultural cheio de arte, conhecimento e arquitetura refinada.",
+          "points": {"byzantine": 0.8, "samba": 0.2}
+        },
+        {
+          "text": "🚚 Uma rede de transporte e comunicação que atravesse continentes.",
+          "points": {"mongol": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "🧰 A reforma completa de um espaço comunitário. Com orçamento para acabamento também.",
+          "points": {"construction": 0.9, "samba": 0.1}
+        }
+      ]
+    },
+    {
+      "question": "Como você gostaria de ser lembrado pela história?",
+      "answers": [
+        {
+          "text": "🏛️ Como alguém que construiu instituições duradouras.",
+          "points": {"roman": 0.8, "persian": 0.2}
+        },
+        {
+          "text": "🌟 Como alguém que preservou a cultura e deixou o mundo mais bonito.",
+          "points": {"byzantine": 0.7, "samba": 0.3}
+        },
+        {
+          "text": "🌐 Como alguém que conectou mundos e mudou o mapa.",
+          "points": {"mongol": 0.9, "persian": 0.1}
+        },
+        {
+          "text": "🏗️ Como alguém que fez tudo acontecer, mesmo quando faltava verba e sobrava improviso.",
+          "points": {"construction": 0.7, "samba": 0.3}
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "roman": {
+      "title": "Império Romano",
+      "emoji": "🏛️",
+      "subtitle": "A ordem acima de tudo",
+      "text": "Você é a definição de estrutura, planejamento e ambição. Gosta de ver as coisas funcionando, acredita no poder de boas regras e não tem medo de pensar em grande escala. Se existe um problema, sua primeira reação é organizar uma comissão, estabelecer procedimentos e construir uma estrada até a solução. Você provavelmente já tem uma opinião sobre como a sociedade deveria funcionar — e talvez até um projeto de aqueduto para apresentar. Sua maior força é transformar ideias em estruturas duradouras. Só tome cuidado para não querer conquistar também o controle remoto da televisão."
+    },
+    "byzantine": {
+      "title": "Império Bizantino",
+      "emoji": "✨",
+      "subtitle": "A arte de complicar com elegância",
+      "text": "Você tem sofisticação, inteligência estratégica e uma habilidade especial para perceber que nem tudo se resolve na força bruta. Diplomacia, cultura e uma boa dose de articulação fazem parte do seu repertório. Você aprecia detalhes, gosta de entender as entrelinhas e sabe que uma conversa bem conduzida pode valer mais que mil discursos. Às vezes, porém, você consegue transformar uma decisão simples em uma reunião de três horas com ata, comissão e disputa de precedência. Seu talento é sobreviver às complexidades sem perder a elegância."
+    },
+    "mongol": {
+      "title": "Império Mongol",
+      "emoji": "🐎",
+      "subtitle": "Não há tempo a perder",
+      "text": "Você é movimento, iniciativa e uma vontade quase incontrolável de explorar o que vem depois. Enquanto outras pessoas ainda estão preparando uma apresentação, você já percorreu metade do caminho. Gosta de liberdade, se adapta rapidamente e não tem muita paciência para obstáculos que parecem existir só por burocracia. Sua capacidade de conectar pessoas e oportunidades é impressionante. Só lembre que nem todo mundo consegue acompanhar seu ritmo — às vezes, vale esperar o restante da caravana."
+    },
+    "persian": {
+      "title": "Império Persa",
+      "emoji": "🦁",
+      "subtitle": "A grande arte de administrar",
+      "text": "Você pensa em escala ampla, mas não confunde grandeza com bagunça. É organizado, estratégico e sabe que um território enorme só funciona quando existe comunicação, planejamento e respeito às diferenças. Você valoriza boas soluções, infraestrutura e a capacidade de fazer muita coisa funcionar ao mesmo tempo. Seu talento está em conectar pessoas e administrar a complexidade sem perder a visão do todo. Se dependesse de você, até a fila do banco teria um sistema de distribuição regional e um responsável por cada etapa."
+    },
+    "samba": {
+      "title": "Império Serrano",
+      "emoji": "🥁",
+      "subtitle": "A vida é uma grande avenida",
+      "text": "Você tem presença, criatividade e sabe que uma boa história precisa ser contada com emoção. Gosta de reunir pessoas, criar experiências e transformar qualquer ocasião em um acontecimento. Sua força está na identidade coletiva, na expressão artística e na capacidade de fazer todo mundo participar. Você não quer apenas chegar ao destino: quer fazer uma entrada triunfal, com bateria, fantasia e comissão de frente. Seu único risco é transformar até uma reunião de condomínio em desfile competitivo."
+    },
+    "construction": {
+      "title": "Império da Construção",
+      "emoji": "🧱",
+      "subtitle": "O alicerce de qualquer civilização",
+      "text": "Você é prático, persistente e acredita que grandes projetos começam com uma boa fundação. Não adianta ter ideias incríveis se ninguém sabe como executá-las. Você valoriza ferramentas, planejamento e soluções concretas — e provavelmente sabe distinguir um acabamento bonito de uma obra feita para durar. Sua maior virtude é fazer acontecer, mesmo quando o orçamento está apertado e alguém esqueceu de comprar o cimento. Você não promete palácios: apresenta a lista de materiais, calcula a metragem e entrega a obra."
+    }
+  }
+}
