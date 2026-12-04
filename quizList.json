@@ -744,6 +744,11 @@
       "name": "Qual império você é?",
       "file": "quizzes/quizImperio.json",
       "description": "Grandes civilizações, grandes ambições e uma quantidade questionável de burocracia. Descubra qual império combina com sua personalidade!"
+    },
+    {
+      "name": "Quem é você na fila do pão?",
+      "file": "quizzes/quizFilaDoPao.json",
+      "description": "A vida é uma fila. E você nem sabe se tem pão."
     }
   ]
 }
