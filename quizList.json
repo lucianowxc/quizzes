@@ -734,6 +734,11 @@
       "name": "Qual cor você é na Festa das Cores?",
       "file": "quizzes/quizFestaDasCores.json",
       "description": "Entre 100 tons improváveis, qual é o seu? Spoiler: nenhum deles é o que você imagina."
+    },
+    {
+      "name": "Você é mais aroma ou mais sabor?",
+      "file": "quizzes/quizAromaSabor.json",
+      "description": "Entre memórias, descobertas e experiências, descubra o que desperta seus sentidos."
     }
   ]
 }
