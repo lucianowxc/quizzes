@@ -739,6 +739,11 @@
       "name": "Você é mais aroma ou mais sabor?",
       "file": "quizzes/quizAromaSabor.json",
       "description": "Entre memórias, descobertas e experiências, descubra o que desperta seus sentidos."
+    },
+    {
+      "name": "Qual império você é?",
+      "file": "quizzes/quizImperio.json",
+      "description": "Grandes civilizações, grandes ambições e uma quantidade questionável de burocracia. Descubra qual império combina com sua personalidade!"
     }
   ]
 }
