@@ -114,6 +114,36 @@ test('rebalanceamento por eixos mantém cobertura, limites e contribuições omi
     }));
 });
 
+test('reescalamento por eixos amplia os valores após o rebalanceamento', () => {
+    const data = require('../../quizzes/quizEstiloAventura.json');
+    const original = JSON.stringify(data);
+    const result = QuizAnalysis.rebalance(data, { rescaleAxes: true });
+    assert.equal(result.status, 'changed');
+    assert.deepEqual(QuizAnalysis.analyze(result.quiz).missing, []);
+    assert.equal(JSON.stringify(data), original);
+    for (const question of result.quiz.questions) {
+        for (const answer of question.answers) {
+            for (const value of Object.values(answer.axes || {})) {
+                assert.ok(Math.abs(value) <= 1);
+            }
+        }
+    }
+    for (const axis of Object.keys(result.quiz.axes)) {
+        let maxAbsolute = 0;
+        for (const question of result.quiz.questions) {
+            for (const answer of question.answers) {
+                if (Object.hasOwn(answer.axes || {}, axis)) {
+                    maxAbsolute = Math.max(maxAbsolute, Math.abs(answer.axes[axis]));
+                }
+            }
+        }
+        for (const description of Object.values(result.quiz.descriptions)) {
+            maxAbsolute = Math.max(maxAbsolute, Math.abs(description.position[axis]));
+        }
+        assert.equal(maxAbsolute, 1);
+    }
+});
+
 test('todos os personagens do novo quiz de The Office são alcançáveis', () => {
     const data = require('../../quizzes/quizTheOfficeEixos.json');
     assert.deepEqual(QuizAnalysis.analyze(data).missing, []);

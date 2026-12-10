@@ -60,7 +60,37 @@ const QuizAnalysis = (() => {
         return { total: paths.length, counts, examples, missing, imbalance };
     }
 
-    function rebalance(data) {
+    function rescaleAxes(data) {
+        const copy = JSON.parse(JSON.stringify(data));
+        for (const axis of Object.keys(copy.axes)) {
+            let maxAbsolute = 0;
+            for (const question of copy.questions) {
+                for (const answer of question.answers) {
+                    if (Object.hasOwn(answer.axes || {}, axis)) {
+                        maxAbsolute = Math.max(maxAbsolute, Math.abs(answer.axes[axis]));
+                    }
+                }
+            }
+            for (const result of Object.values(copy.descriptions)) {
+                maxAbsolute = Math.max(maxAbsolute, Math.abs(result.position[axis]));
+            }
+            if (!maxAbsolute) continue;
+            const factor = 1 / maxAbsolute;
+            for (const question of copy.questions) {
+                for (const answer of question.answers) {
+                    if (Object.hasOwn(answer.axes || {}, axis)) {
+                        answer.axes[axis] = Number((answer.axes[axis] * factor).toFixed(4));
+                    }
+                }
+            }
+            for (const result of Object.values(copy.descriptions)) {
+                result.position[axis] = Number((result.position[axis] * factor).toFixed(4));
+            }
+        }
+        return copy;
+    }
+
+    function rebalance(data, options = {}) {
         core.createQuiz(data).validate();
         const paths = enumeratePaths(data);
         if (paths.length < Object.keys(data.descriptions).length) {
@@ -116,19 +146,27 @@ const QuizAnalysis = (() => {
         if (current.missing.length) {
             return { status: 'not_found', before, after: current, evaluations, maxEvaluations };
         }
-        core.createQuiz(copy).validate();
-        const changed = JSON.stringify(copy) !== JSON.stringify(data);
+        let finalCopy = copy;
+        if (options.rescaleAxes) {
+            finalCopy = rescaleAxes(copy);
+            const afterRescale = analyze(finalCopy, paths);
+            if (afterRescale.missing.length) {
+                return { status: 'not_found', before, after: afterRescale, evaluations, maxEvaluations };
+            }
+        }
+        core.createQuiz(finalCopy).validate();
+        const changed = JSON.stringify(finalCopy) !== JSON.stringify(data);
         return {
             status: changed ? 'changed' : 'unchanged',
-            quiz: copy,
+            quiz: changed ? finalCopy : undefined,
             before,
-            after: current,
+            after: options.rescaleAxes ? analyze(finalCopy, paths) : current,
             evaluations,
             maxEvaluations
         };
     }
 
-    return { MAX_PATHS, enumeratePaths, evaluatePath, analyze, rebalance };
+    return { MAX_PATHS, enumeratePaths, evaluatePath, analyze, rescaleAxes, rebalance };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = QuizAnalysis;

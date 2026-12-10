@@ -1,0 +1,138 @@
+{
+  "type": "axes",
+  "title": "Quem é você na ATARASHII GAKKO!",
+  "subtitle": "Uniformes desalinhados, regras questionadas e uma coreografia que ninguém viu vindo.",
+  "axes": {
+    "palco": {
+      "negative": "Reservado",
+      "positive": "Espetacular",
+      "descriptions": {
+        "negative": "Você prefere causar impacto sem precisar ocupar cada centro de atenção.",
+        "neutral": "Você alterna entre momentos discretos e entradas dignas de aplausos.",
+        "positive": "Você transforma um corredor vazio em arena, com direito a público imaginário."
+      }
+    },
+    "rebeldia": {
+      "negative": "Convencional",
+      "positive": "Anárquico",
+      "descriptions": {
+        "negative": "Você respeita o manual, mas sabe exatamente qual regra vale a pena quebrar.",
+        "neutral": "Você tem senso de ordem, mas não aceita um uniforme sem pelo menos uma dúvida existencial.",
+        "positive": "Se existe uma fila, um uniforme ou uma tradição, você já está procurando uma forma mais interessante de desafiá-los."
+      }
+    },
+    "grupo": {
+      "negative": "Autônomo",
+      "positive": "Coletivo",
+      "descriptions": {
+        "negative": "Você gosta de escolher sua própria direção e não precisa de um coro para validar uma ideia.",
+        "neutral": "Você sabe brilhar sozinho, mas prefere guardar algumas coreografias para o grupo.",
+        "positive": "Você entende qualquer missão como uma demonstração coletiva de caos sincronizado."
+      }
+    },
+    "ritmo": {
+      "negative": "Controlado",
+      "positive": "Instintivo",
+      "descriptions": {
+        "negative": "Você prefere ensaiar, contar os tempos e descobrir exatamente onde o espaço cabe.",
+        "neutral": "Você planeja o movimento essencial e deixa o improviso entrar no refrão.",
+        "positive": "Você sente o ritmo antes da música começar e costuma mudar os passos no meio da frase."
+      }
+    }
+  },
+  "questions": [
+    {
+      "question": "A diretora entrega um uniforme igual para todo mundo. Qual é a sua primeira reação?",
+      "answers": [
+        { "text": "Uso exatamente como veio. Até o casaco precisa passar no teste da etiqueta. 👔", "axes": { "palco": -0.2, "rebeldia": -0.9, "grupo": 0.6, "ritmo": -0.7 } },
+        { "text": "Acerto os detalhes, mas desenho uma entrada dramatúrgica para a troca de uniforme. ✨", "axes": { "palco": 0.8, "rebeldia": 0.2, "grupo": 0.4, "ritmo": -0.3 } },
+        { "text": "Transformo o uniforme em outra coisa e começo uma nova tendência no corredor. 🎭", "axes": { "palco": 0.9, "rebeldia": 0.9, "grupo": 0.2, "ritmo": 0.6 } },
+        { "text": "Pergunto se posso usar meu próprio uniforme. Não precisa ser igual, só precisa fazer sentido. 🪞", "axes": { "palco": 0.1, "rebeldia": 0.7, "grupo": -0.6, "ritmo": 0.2 } }
+      ]
+    },
+    {
+      "question": "No ensaio, o relógio para de funcionar no meio da música. O que acontece?",
+      "answers": [
+        { "text": "Continuo no mesmo pulso, olho para os colegas e mantenho todos juntos. 🥁", "axes": { "palco": 0.2, "rebeldia": -0.2, "grupo": 0.9, "ritmo": 0.7 } },
+        { "text": "Anoto a hora em que tudo travou e mando reiniciar o ensaio desde o compasso correto. 📝", "axes": { "palco": -0.3, "rebeldia": -0.6, "grupo": 0.4, "ritmo": -0.9 } },
+        { "text": "Aproveito para inventar uma pausa absurda e fazer parecer parte da coreografia. 🎪", "axes": { "palco": 1, "rebeldia": 0.8, "grupo": 0.3, "ritmo": 0.9 } },
+        { "text": "Assumo o silêncio por três segundos dramáticos e depois improviso o próximo movimento. ⏳", "axes": { "palco": 0.5, "rebeldia": 0.5, "grupo": -0.2, "ritmo": 0.8 } }
+      ]
+    },
+    {
+      "question": "A banda precisa de uma estratégia antes do show. Você...",
+      "answers": [
+        { "text": "Montamos um plano detalhado, ensaiamos cada transição e seguimos o mapa. 📋", "axes": { "palco": -0.1, "rebeldia": -0.7, "grupo": 0.7, "ritmo": -0.9 } },
+        { "text": "Levo uma ideia ousada e convenço todo mundo de que ela é o plano. 🔥", "axes": { "palco": 0.9, "rebeldia": 0.9, "grupo": 0.5, "ritmo": 0.5 } },
+        { "text": "Decido meu próprio momento de entrar e confio no olhar dos outros para acompanhar. 👀", "axes": { "palco": 0.3, "rebeldia": 0.5, "grupo": -0.7, "ritmo": 0.7 } },
+        { "text": "Prefiro ouvir a primeira reação da plateia e ajustar o ataque no mesmo instante. 🎧", "axes": { "palco": 0.6, "rebeldia": 0.3, "grupo": 0.2, "ritmo": 0.9 } }
+      ]
+    },
+    {
+      "question": "Qual tipo de bagunça combina mais com você?",
+      "answers": [
+        { "text": "Uma bagunça organizada: brincadeiras ensaiadas que parecem acontecer por acaso. 🧩", "axes": { "palco": 0.4, "rebeldia": 0.2, "grupo": 0.8, "ritmo": -0.6 } },
+        { "text": "Uma bagunça elegante: ninguém entende o plano, mas todos sabem que foi ousado. 🦢", "axes": { "palco": 0.8, "rebeldia": 0.8, "grupo": 0.1, "ritmo": 0.2 } },
+        { "text": "Uma bagunça silenciosa: eu observo tudo e entro só na hora certa. 🕶️", "axes": { "palco": -0.7, "rebeldia": 0.1, "grupo": -0.6, "ritmo": -0.3 } },
+        { "text": "Nenhuma bagunça: quero disciplina, limpeza e um cronômetro visível. 🧹", "axes": { "palco": -0.5, "rebeldia": -0.9, "grupo": 0.2, "ritmo": -0.8 } }
+      ]
+    },
+    {
+      "question": "Você encontra um microfone abandonado no ginásio. Qual é o próximo passo?",
+      "answers": [
+        { "text": "Faço um anúncio para todos e transformo a descoberta em um comunicado oficial. 📣", "axes": { "palco": 0.9, "rebeldia": 0.3, "grupo": 0.9, "ritmo": -0.2 } },
+        { "text": "Testo a acústica com um grito bem ensaiado e uma pose perfeita. 🎤", "axes": { "palco": 1, "rebeldia": 0.5, "grupo": -0.1, "ritmo": 0.5 } },
+        { "text": "Guardo o microfone para devolver depois. Nem toda oportunidade precisa virar cena. 🔒", "axes": { "palco": -0.8, "rebeldia": -0.5, "grupo": 0.1, "ritmo": -0.5 } },
+        { "text": "Invento uma nova voz, começo uma canção no improviso e vejo quem entra junto. 🌪️", "axes": { "palco": 0.7, "rebeldia": 0.9, "grupo": 0.6, "ritmo": 0.9 } }
+      ]
+    },
+    {
+      "question": "Como você reage quando alguém muda as regras na última hora?",
+      "answers": [
+        { "text": "Recalculo o plano e mando a versão atualizada para o grupo. 🧮", "axes": { "palco": -0.2, "rebeldia": -0.5, "grupo": 0.8, "ritmo": -0.7 } },
+        { "text": "Aceito a mudança como parte da arte e dou um jeitinho estranho de encaixar tudo. 🖌️", "axes": { "palco": 0.6, "rebeldia": 0.7, "grupo": 0.3, "ritmo": 0.8 } },
+        { "text": "Questiono a mudança em voz alta. Se não fizer sentido, provavelmente não foi feita para mim. 🪧", "axes": { "palco": 0.3, "rebeldia": 1, "grupo": -0.2, "ritmo": 0.1 } },
+        { "text": "Faço o mínimo necessário e continuo fazendo do meu jeito. A mudança passa, eu fico. 🪨", "axes": { "palco": -0.6, "rebeldia": 0.4, "grupo": -0.8, "ritmo": -0.2 } }
+      ]
+    },
+    {
+      "question": "Você entra no palco e percebe que sua coreografia desapareceu da cabeça. Qual é a solução?",
+      "answers": [
+        { "text": "Repito o essencial, mantenho o compasso e confio na memória muscular. 🦶", "axes": { "palco": 0.2, "rebeldia": -0.6, "grupo": 0.6, "ritmo": -0.8 } },
+        { "text": "Crio uma sequência nova em cinco segundos e faço o público acreditar que era assim mesmo. ⚡", "axes": { "palco": 0.9, "rebeldia": 0.8, "grupo": 0.2, "ritmo": 0.9 } },
+        { "text": "Dou espaço para os colegas conduzirem e escolho o melhor momento para voltar ao centro. 🌙", "axes": { "palco": -0.2, "rebeldia": 0.1, "grupo": 0.9, "ritmo": 0.2 } },
+        { "text": "Paro, fico extremamente sério e espero alguém perceber que a situação virou performance. 🎞️", "axes": { "palco": 0.7, "rebeldia": 0.6, "grupo": -0.5, "ritmo": -0.3 } }
+      ]
+    }
+  ],
+  "descriptions": {
+    "mizyu": {
+      "title": "Mizyu",
+      "emoji": "🌙",
+      "subtitle": "Presença silenciosa, impacto inesperado",
+      "text": "Você não precisa ser o barulho maior da sala para mudar a atmosfera dela. Sua força está no timing, na curiosidade e em entrar no momento exato em que todos acham que já descobriram o plano.",
+      "position": { "palco": -0.38, "rebeldia": 0.55, "grupo": 0.18, "ritmo": 0.69 }
+    },
+    "rin": {
+      "title": "Rin",
+      "emoji": "🧊",
+      "subtitle": "Foco afiado com um sorriso estranho",
+      "text": "Você observa antes de agir e prefere controlar o próprio ritmo, mesmo quando tudo ao redor vira bagunça. Quando decide participar, sua precisão e seu humor seco tornam a diferença impossível de ignorar.",
+      "position": { "palco": -0.48, "rebeldia": -0.12, "grupo": -0.22, "ritmo": -0.64 }
+    },
+    "kanon": {
+      "title": "KANON",
+      "emoji": "🧩",
+      "subtitle": "Energia coletiva com liberdade própria",
+      "text": "Você tem facilidade para criar clima, unir pessoas e transformar um desafio em algo divertido. Mesmo cercado por regras e coreografias, você encontra espaço para manter identidade, leveza e uma ideia própria.",
+      "position": { "palco": 0.12, "rebeldia": 0.48, "grupo": 0.76, "ritmo": -0.46 }
+    },
+    "suzuka": {
+      "title": "SUZUKA",
+      "emoji": "⚡",
+      "subtitle": "O centro da cena quando a energia estala",
+      "text": "Você combina coragem, intensidade e uma capacidade quase alarmante de ocupar a frente do palco. Sabe liderar sem apagar os outros e encara limites como pequenos obstáculos coreográficos.",
+      "position": { "palco": 0.72, "rebeldia": 0.82, "grupo": 0.64, "ritmo": 0.48 }
+    }
+  }
+}

@@ -769,6 +769,16 @@
       "name": "Quem é você no caos de The Office?",
       "file": "quizzes/quizTheOfficeEixos.json",
       "description": "Encare geladeiras gerentes, patinhos e planilhas conscientes para descobrir seu perfil no escritório."
+    },
+    {
+      "name": "Quem é você na ATARASHII GAKKO!",
+      "file": "quizzes/quizAtarashiiGakko.json",
+      "description": "Descubra qual integrante da ATARASHII GAKKO! combina com seu jeito de desafiar regras e dominar o palco."
+    },
+    {
+      "name": "Qual sanduíche de metro é você?",
+      "file": "quizzes/quizSanduicheMetro.json",
+      "description": "Escolha seus ingredientes, decisões e dramas para descobrir qual sanduíche de metro da Padaria Estrela representa você."
     }
   ]
 }

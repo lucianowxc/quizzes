@@ -39,6 +39,12 @@ function updateAnswerObjects(source, original, updated) {
                 if (JSON.stringify(before) !== JSON.stringify(after)) {
                     replacements.push({ start, end: position, text: JSON.stringify(after) });
                 }
+            } else if (keys.length === 3 && keys[0] === 'descriptions' && keys[2] === 'position') {
+                const before = original.descriptions[keys[1]].position;
+                const after = updated.descriptions[keys[1]].position;
+                if (JSON.stringify(before) !== JSON.stringify(after)) {
+                    replacements.push({ start, end: position, text: JSON.stringify(after) });
+                }
             }
         } else if (source[position] === '[') {
             position++;
@@ -70,8 +76,9 @@ function updateAnswerObjects(source, original, updated) {
 
 const [file, ...options] = process.argv.slice(2);
 if (!file || !/^quizzes\/[A-Za-z0-9_-]+\.json$/.test(file) ||
-    options.some(option => option !== '--write') || options.length > 1) {
-    console.error('Uso: node tools/rebalance-quiz.js quizzes/nome.json [--write]');
+    options.some(option => !['--write', '--rescale'].includes(option)) ||
+    new Set(options).size !== options.length) {
+    console.error('Uso: node tools/rebalance-quiz.js quizzes/nome.json [--write] [--rescale]');
     process.exit(1);
 }
 
@@ -82,7 +89,7 @@ try {
     }
     const original = fs.readFileSync(file, 'utf8');
     const quiz = JSON.parse(original);
-    const result = QuizAnalysis.rebalance(quiz);
+    const result = QuizAnalysis.rebalance(quiz, { rescaleAxes: options.includes('--rescale') });
     console.log(`Caminhos finais: ${result.before.total} (não são probabilidades de respostas reais)`);
     console.log(result.status === 'not_found'
         ? 'Resultado: antes → melhor tentativa (não gravada)'
