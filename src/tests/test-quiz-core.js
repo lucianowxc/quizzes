@@ -155,6 +155,21 @@ test('rejeita formatos e posições inválidos ou eixos desconhecidos', () => {
     }
 });
 
+test('valida descrições opcionais completas para as três faixas de um eixo', () => {
+    const data = JSON.parse(JSON.stringify(axesQuiz));
+    assert.doesNotThrow(() => QuizCore.createQuiz(data).validate());
+    data.axes.energia.descriptions = { negative: 'Calmo', neutral: 'Equilibrado', positive: 'Intenso' };
+    assert.doesNotThrow(() => QuizCore.createQuiz(data).validate());
+    for (const descriptions of [
+        null, { negative: 'Calmo', positive: 'Intenso' },
+        { negative: 'Calmo', neutral: ' ', positive: 'Intenso' },
+        { negative: 'Calmo', neutral: 'Equilibrado', positive: 'Intenso', outro: 'Inválido' }
+    ]) {
+        data.axes.energia.descriptions = descriptions;
+        assert.throws(() => QuizCore.createQuiz(data).validate(), /descrições do eixo "energia"/);
+    }
+});
+
 test('valida cobertura de eixos em ramificações e rejeita ciclos', () => {
     const branching = JSON.parse(JSON.stringify(axesQuiz));
     branching.questions.splice(1, 0, {

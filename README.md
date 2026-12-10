@@ -17,6 +17,7 @@
 - A validação é explícita: chame `validate()` após criar a instância quando necessário. Em quizzes por eixos, `calculate()` exige contribuição para cada eixo; `calculatePartial()` usa zero para eixos sem resposta e informa as contagens em `counts`.
 - `src/quiz-app.js` inicializa a interface principal; `src/quiz-list.js`, `src/quiz-game.js`, `src/quiz-result.js`, `src/quiz-settings.js` e `src/quiz-sharing.js` organizam suas funcionalidades.
 - `src/quiz-result.js` mantém a apresentação compartilhada e delega detalhes específicos aos apresentadores de cada formato.
+- `src/axis-profile.js` compartilha as escalas de eixos acessíveis entre o resultado do quiz e a página de estatísticas.
 - `src/decision-tree.js` controla a interface de análise. As duas páginas carregam os arquivos dos formatos antes de `src/quiz-core.js` e dos scripts de interface; a interface principal carrega `src/quiz-app.js` por último.
 - Ferramentas de desenvolvimento ficam em `tools/`; testes ficam em `src/tests/`.
 - Para executar os testes: `node --test src/tests/test-quiz-*.js`.
@@ -25,7 +26,9 @@
 
 Além dos quizzes de pontuação, o site aceita quizzes com `"type": "axes"`. Veja o exemplo completo em [`quizzes/quizEstiloAventura.json`](quizzes/quizEstiloAventura.json) e as regras de criação em [`prompts.md`](prompts.md#quizzes-por-eixos).
 
-A interface principal apresenta o perfil e o resultado mais próximo. Na página de estatísticas, o quiz interativo mostra o perfil parcial, a variação da última resposta e o resultado mais próximo; eixos sem resposta são tratados como zero.
+A interface principal apresenta o perfil e o resultado mais próximo: a barra mostra a posição da pessoa a partir do centro, e o ponto indica a posição do resultado. Cada eixo pode ter frases opcionais para as faixas negativa, central e positiva, conforme documentado em `prompts.md`. Na página de estatísticas, o quiz interativo mostra o perfil parcial, a variação da última resposta e a posição do resultado mais próximo; eixos sem resposta são tratados como zero e ainda não exibem frase.
+
+Quando a exibição de resultados alternativos está ativada, a legenda **Comparar outros resultados** permite escolher vários resultados para mostrar nos eixos. Os números identificam os pontos e, quando estão próximos, eles aparecem em níveis diferentes. Em telas maiores, passe o mouse ou use o foco do teclado para uma prévia. No celular, a legenda fica abaixo dos eixos e oferece um botão para voltar a eles.
 
 ## Análise e rebalanceamento
 

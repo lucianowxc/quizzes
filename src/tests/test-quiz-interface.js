@@ -12,7 +12,7 @@ function createInterfaceContext() {
     });
 
     for (const file of [
-        'quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-loader.js', 'quiz-list.js', 'quiz-game.js', 'quiz-result.js',
+        'quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-loader.js', 'quiz-list.js', 'quiz-game.js', 'axis-profile.js', 'quiz-result.js',
         'quiz-sharing.js', 'quiz-settings.js', 'quiz-app.js'
     ]) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
@@ -22,15 +22,28 @@ function createInterfaceContext() {
 
 function createStatisticsContext() {
     function element(tag) {
+        const classes = new Set();
         return {
             tag, children: [], textContent: '', attributes: {},
+            classList: {
+                toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); },
+                contains(name) { return classes.has(name); }
+            },
+            style: { setProperty(key, value) { this[key] = value; } },
+            events: {}, isConnected: true, clientWidth: 160,
             set innerHTML(value) { this.html = value; this.children = []; },
             get innerHTML() { return this.html || ''; },
             appendChild(child) { this.children.push(child); },
             append(...children) { this.children.push(...children); },
+            insertBefore(child, reference) { this.children.splice(this.children.indexOf(reference), 0, child); },
             setAttribute(key, value) { this.attributes[key] = value; },
+            addEventListener(type, handler) { this.events[type] = handler; },
+            dispatch(type, event = {}) { this.events[type](event); },
             contains() { return true; },
-            querySelector() { return null; }
+            querySelector(selector) {
+                if (!selector.startsWith('.')) return null;
+                return this.children.find(child => child.className === selector.slice(1)) || null;
+            }
         };
     }
     const elements = {
@@ -60,7 +73,12 @@ function createStatisticsContext() {
         setTimeout,
         clearTimeout
     });
-    for (const file of ['quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-analysis.js', 'quiz-loader.js', 'decision-tree.js']) {
+    context.ResizeObserver = class {
+        observe() {}
+        disconnect() {}
+    };
+    context.window.matchMedia = () => ({ matches: true });
+    for (const file of ['quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-analysis.js', 'quiz-loader.js', 'axis-profile.js', 'decision-tree.js']) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
     }
     context.testQuiz = JSON.parse(fs.readFileSync(path.join(__dirname, '../../quizzes/quizEstiloAventura.json'), 'utf8'));
@@ -77,12 +95,133 @@ function createStatisticsContext() {
     return { context, elements, alerts, confirmations, analysisElements };
 }
 
+test('comparação de eixos permite selecionar vários resultados e visualizar prévias', () => {
+    const { context } = createStatisticsContext();
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../quiz-result.js'), 'utf8'), context);
+    context.alternativeResultsEnabled = true;
+    const details = context.document.createElement('div');
+    const restart = context.document.createElement('button');
+    details.appendChild(restart);
+    details.querySelector = selector => selector === 'button' ? restart : null;
+    context.container = { querySelector: () => details };
+    vm.runInContext(`
+        quizResultPresenters.axes.renderDetails(container, testQuiz, quizState.result, quizState.result.ranking[0].key);
+    `, context);
+
+    const profile = details.children[0];
+    const layout = profile.children.find(child => child.className === 'axis-profile-layout');
+    const row = layout.children[0].children.find(child => child.className === 'axis-profile-row');
+    const scale = row.children.find(child => child.className === 'axis-profile-scale');
+    const values = row.children.find(child => child.className === 'axis-profile-values');
+    const comparison = layout.children.find(child => child.className === 'axis-comparison');
+    comparison.open = true;
+    comparison.dispatch('toggle');
+    assert.equal(layout.classList.contains('axis-comparison-open'), true);
+    const labels = comparison.children[2].children;
+    const checkboxes = labels.map(label => label.children[0]);
+    const markers = scale.children.slice(1);
+    const ranking = JSON.parse(vm.runInContext('JSON.stringify(quizState.result.ranking)', context));
+    const first = context.testQuiz.descriptions[ranking[0].key];
+    const second = context.testQuiz.descriptions[ranking[1].key];
+    const third = context.testQuiz.descriptions[ranking[2].key];
+    assert.equal(checkboxes.length, ranking.length);
+    assert.equal(checkboxes[0].checked, true);
+    assert.deepEqual(markers.map(marker => marker.hidden), [false, true, true]);
+
+    const assertShown = (index, result) => {
+        assert.equal(markers[index].hidden, false);
+        assert.equal(markers[index].attributes['aria-valuenow'], String(result.position.energia));
+        assert.equal(markers[index].attributes['aria-label'], `${result.title}: Calmo a Intenso`);
+        assert.match(values.children[index + 1].textContent, new RegExp(result.title));
+        assert.equal(values.children[index + 1].hidden, false);
+    };
+    assertShown(0, first);
+    labels[1].dispatch('pointerenter', { pointerType: 'mouse' });
+    assertShown(0, first);
+    assertShown(1, second);
+    labels[1].dispatch('pointerleave', { pointerType: 'mouse' });
+    assert.equal(markers[1].hidden, true);
+    checkboxes[1].dispatch('focus');
+    assertShown(1, second);
+    checkboxes[1].checked = true;
+    checkboxes[1].dispatch('change');
+    checkboxes[1].dispatch('blur');
+    assertShown(0, first);
+    assertShown(1, second);
+    labels[2].dispatch('pointerenter', { pointerType: 'touch' });
+    assert.equal(markers[2].hidden, true);
+    checkboxes[2].checked = true;
+    checkboxes[2].dispatch('change');
+    assertShown(2, third);
+    checkboxes[0].checked = false;
+    checkboxes[0].dispatch('change');
+    assert.equal(markers[0].hidden, true);
+    assertShown(1, second);
+    assertShown(2, third);
+    context.window.matchMedia = () => ({ matches: false });
+    labels[0].dispatch('pointerenter', { pointerType: 'mouse' });
+    checkboxes[0].dispatch('focus');
+    assert.equal(markers[0].hidden, true);
+    comparison.open = false;
+    comparison.dispatch('toggle');
+    assert.equal(layout.classList.contains('axis-comparison-open'), false);
+    assertShown(1, second);
+    assertShown(2, third);
+});
+
+test('comparação de eixos respeita a preferência de ocultar resultados alternativos', () => {
+    const { context } = createStatisticsContext();
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../quiz-result.js'), 'utf8'), context);
+    context.alternativeResultsEnabled = false;
+    const details = context.document.createElement('div');
+    const restart = context.document.createElement('button');
+    details.appendChild(restart);
+    details.querySelector = selector => selector === 'button' ? restart : null;
+    context.container = { querySelector: () => details };
+    vm.runInContext(`
+        quizResultPresenters.axes.renderDetails(container, testQuiz, quizState.result, quizState.result.ranking[0].key);
+    `, context);
+    const layout = details.children[0].children.find(child => child.className === 'axis-profile-layout');
+    assert.equal(layout.children.some(child => child.className === 'axis-comparison'), false);
+});
+
+test('pontos coincidentes são separados sem alterar suas posições no eixo', () => {
+    const { context } = createStatisticsContext();
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../quiz-result.js'), 'utf8'), context);
+    context.alternativeResultsEnabled = true;
+    Object.values(context.testQuiz.descriptions).forEach(item => { item.position.energia = 0.2; });
+    const details = context.document.createElement('div');
+    const restart = context.document.createElement('button');
+    details.appendChild(restart);
+    details.querySelector = selector => selector === 'button' ? restart : null;
+    context.container = { querySelector: () => details };
+    vm.runInContext(`
+        quizResultPresenters.axes.renderDetails(container, testQuiz, quizState.result, quizState.result.ranking[0].key);
+    `, context);
+
+    const layout = details.children[0].children.find(child => child.className === 'axis-profile-layout');
+    const scale = layout.children[0].children[0].children.find(child => child.className === 'axis-profile-scale');
+    const labels = layout.children[1].children[2].children;
+    labels.slice(1).forEach(label => {
+        label.children[0].checked = true;
+        label.children[0].dispatch('change');
+    });
+    const markers = scale.children.slice(1);
+    assert.ok(markers.every(marker => marker.style.left === '60%' && !marker.hidden));
+    assert.equal(new Set(markers.map(marker => marker.style.top)).size, markers.length);
+});
+
 test('estatísticas de eixos mostram posição, última mudança e resultado parcial ao avançar e voltar', () => {
     const { context, elements } = createStatisticsContext();
     const text = () => elements['scores-area'].children.flatMap(child =>
         [child.textContent, ...child.children.map(nested => nested.textContent)]
     ).join(' ');
     assert.match(text(), /ritmo.*Valor: 0\.00 \(sem resposta\)/);
+    const firstScale = elements['scores-area'].children
+        .find(child => child.className === 'axis-profile-row').children
+        .find(child => child.className === 'axis-profile-scale');
+    assert.equal(firstScale.children[1].attributes['aria-valuenow'], '0.8');
+    assert.match(firstScale.children[1].attributes['aria-label'], /Explorador/);
 
     context.selectAnswer(context.testQuiz, 0);
     assert.match(text(), /energia.*Valor: 0\.90 · alteração: \+0\.90/);
@@ -98,6 +237,52 @@ test('estatísticas de eixos mostram posição, última mudança e resultado par
     assert.match(text(), /energia.*Valor: 0\.90 · alteração: \+0\.90/);
     assert.match(text(), /ritmo.*Valor: 0\.00 \(sem resposta\)/);
     assert.match(text(), /Explorador.*distância: 0\.64/);
+});
+
+test('escala preenche desde o centro e mostra o resultado em marcador acessível', () => {
+    const { context } = createStatisticsContext();
+    for (const [value, left, width] of [[-1, '0%', '50%'], [0, '50%', '0%'], [1, '50%', '50%']]) {
+        context.value = value;
+        const scale = vm.runInContext(
+            "AxisProfile.createScale('Você', testQuiz.axes.energia, value, {label: 'Explorador', value: 0.25})", context
+        );
+        const [fill, marker] = scale.children;
+        assert.equal(fill.style.left, left);
+        assert.equal(fill.style.width, width);
+        assert.equal(fill.attributes.role, 'meter');
+        assert.equal(fill.attributes['aria-valuenow'], String(value));
+        assert.equal(fill.attributes['aria-label'], 'Você: Calmo a Intenso');
+        assert.equal(marker.style.left, '62.5%');
+        assert.equal(marker.attributes['aria-valuenow'], '0.25');
+        assert.equal(marker.attributes['aria-label'], 'Explorador: Calmo a Intenso');
+    }
+});
+
+test('frases opcionais de eixo usam faixas em terços e incluem os limites no centro', () => {
+    const { context } = createStatisticsContext();
+    context.axis = { descriptions: { negative: 'negativo', neutral: 'central', positive: 'positivo' } };
+    for (const [value, expected] of [
+        [-1, 'negativo'], [-1 / 3 - 0.001, 'negativo'], [-1 / 3, 'central'],
+        [0, 'central'], [1 / 3, 'central'], [1 / 3 + 0.001, 'positivo'], [1, 'positivo']
+    ]) {
+        context.value = value;
+        assert.equal(vm.runInContext('AxisProfile.getDescription(axis, value)', context), expected);
+    }
+    context.axis = {};
+    assert.equal(vm.runInContext('AxisProfile.getDescription(axis, 0)', context), null);
+});
+
+test('estatísticas só mostram frases para eixos que já receberam resposta', () => {
+    const { context, elements } = createStatisticsContext();
+    const descriptions = () => elements['scores-area'].children.flatMap(row =>
+        row.children.filter(child => child.className === 'axis-profile-description').map(child => child.textContent)
+    );
+    assert.deepEqual(descriptions(), []);
+    context.selectAnswer(context.testQuiz, 0);
+    assert.deepEqual(descriptions(), [
+        context.testQuiz.axes.energia.descriptions.positive,
+        context.testQuiz.axes.companhia.descriptions.neutral
+    ]);
 });
 
 test('estatísticas por eixos descartam respostas de um caminho abandonado', () => {

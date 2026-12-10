@@ -836,36 +836,364 @@ select {
 
 .axis-profile {
     max-width: 600px;
-    margin: 20px auto;
+    margin: 28px auto;
     text-align: left;
 }
 
+.axis-profile-comparable {
+    max-width: 760px;
+}
+
+.axis-profile-rows {
+    min-width: 0;
+}
+
+@media (min-width: 700px) {
+    .axis-profile-comparable .axis-profile-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .axis-profile-comparable .axis-profile-layout:not(.axis-comparison-open) .axis-comparison {
+        grid-row: 1;
+    }
+
+    .axis-profile-comparable .axis-profile-layout.axis-comparison-open {
+        grid-template-columns: minmax(0, 1fr) 210px;
+        gap: 16px;
+        align-items: start;
+    }
+
+    .axis-profile-comparable .axis-comparison[open] {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+    }
+}
+
+.axis-profile > h3 {
+    margin-bottom: 6px;
+    color: var(--font-color);
+}
+
+.axis-profile > p {
+    margin-top: 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
 .axis-profile-row {
-    margin: 16px 0;
+    margin: 14px 0;
+    padding: 16px 18px;
+    border: 1px solid #f0d6cf;
+    border-radius: 14px;
+    background: #fffaf8;
+    text-align: left;
+}
+
+.axis-profile-row > strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #a3312b;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
 }
 
 .axis-profile-labels {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 12px;
+    color: #554943;
+    font-size: 0.9em;
     font-weight: bold;
 }
 
-.axis-profile-line {
-    display: grid;
-    grid-template-columns: minmax(100px, 1fr) 2fr;
-    align-items: center;
-    gap: 10px;
+.axis-profile-labels span {
+    max-width: 48%;
+    overflow-wrap: anywhere;
+}
+
+.axis-profile-labels span:last-child {
+    text-align: right;
+}
+
+.axis-profile-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
     margin-top: 6px;
-    font-size: 0.9em;
+    color: #4b4542;
+    font-size: 0.85em;
+    font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
-.axis-profile-line meter {
-    width: 100%;
+.axis-profile-values span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.statistics-axis-meter {
-    width: 100%;
+.axis-profile-values span::before {
+    width: 14px;
+    height: 6px;
+    flex: none;
+    border-radius: 999px;
+    background: #bd3b32;
+    content: '';
+}
+
+.axis-profile-values .axis-profile-target-value::before {
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border: 2px solid #536f85;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.axis-profile-values [hidden],
+.axis-profile-scale [hidden] {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    .axis-profile-row {
+        padding-inline: 12px;
+    }
+
+    .axis-profile-values {
+        font-size: 0.75em;
+    }
+}
+
+.axis-profile-row > p {
+    margin: 10px 0 2px;
+    color: #665c58;
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+.axis-profile-scale {
+    position: relative;
+    height: 20px;
+    margin: 12px 8px 0;
+}
+
+.axis-profile-scale::before {
+    position: absolute;
+    top: 7px;
+    right: 0;
+    left: 0;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f3d9d2, #edd0c9 50%, #f3d9d2);
+    content: '';
+}
+
+.axis-profile-scale::after {
+    position: absolute;
+    z-index: 2;
+    top: 4px;
+    left: 50%;
+    width: 2px;
+    height: 12px;
+    border-radius: 2px;
+    background: #b89890;
+    transform: translateX(-50%);
+    content: '';
+}
+
+.axis-profile-fill {
+    position: absolute;
+    z-index: 1;
+    top: 7px;
+    height: 6px;
+    border-radius: 999px;
+    background: #bd3b32;
+}
+
+.axis-profile-marker {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border: 3px solid #fffaf8;
+    border-radius: 50%;
+    background: #536f85;
+    box-shadow: 0 0 0 2px #536f85;
+    transform: translate(-50%, -50%);
+}
+
+.axis-comparison-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #fffaf8;
+    background: #31546e;
+    box-shadow: 0 0 0 1px #31546e;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.axis-comparison-marker::before {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 1px;
+    height: max(0px, calc(var(--marker-stem) - 10px));
+    background: #536f85;
+    transform: translateX(-50%);
+    content: '';
+}
+
+.axis-comparison {
+    margin: 14px 0;
+    color: #554943;
+}
+
+.axis-comparison summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.axis-comparison > p {
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+.axis-comparison-options {
+    display: grid;
+    gap: 2px;
+}
+
+.axis-comparison-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    cursor: pointer;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+}
+
+.axis-comparison-option input {
+    flex: none;
+    margin: 0;
+    accent-color: #31546e;
+}
+
+.axis-comparison-number {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #31546e;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.quiz-container .axis-comparison-view {
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    font-size: 0.85em;
+}
+
+@media (min-width: 700px) {
+    .quiz-container .axis-comparison-view {
+        display: none;
+    }
+}
+
+.axis-comparison summary:focus-visible,
+.axis-comparison-option input:focus-visible {
+    outline: 2px solid #a3312b;
+    outline-offset: 2px;
+}
+
+.dark-mode .axis-profile-row {
+    border-color: #56403c;
+    background: #251e1d;
+}
+
+.dark-mode .axis-profile > h3,
+.dark-mode .axis-profile-labels,
+.dark-mode .axis-profile-values {
+    color: #f0e5e1;
+}
+
+.dark-mode .axis-profile-row > strong {
+    color: #ffaca0;
+}
+
+.dark-mode .axis-profile-row > p {
+    color: #d3c3bd;
+}
+
+.dark-mode .axis-profile-scale::before {
+    background: #624943;
+}
+
+.dark-mode .axis-profile-scale::after {
+    background: #c3a69e;
+}
+
+.dark-mode .axis-profile-fill,
+.dark-mode .axis-profile-values span::before {
+    background: #ff9185;
+}
+
+.dark-mode .axis-profile-values .axis-profile-target-value::before {
+    border-color: #a8c9dd;
+    background: transparent;
+}
+
+.dark-mode .axis-profile-marker {
+    border-color: #251e1d;
+    background: #a8c9dd;
+    box-shadow: 0 0 0 2px #a8c9dd;
+}
+
+.dark-mode .axis-comparison {
+    color: #f0e5e1;
+}
+
+.dark-mode .axis-comparison-marker {
+    border-color: #251e1d;
+    background: #a8c9dd;
+    box-shadow: 0 0 0 1px #a8c9dd;
+    color: #172a37;
+}
+
+.dark-mode .axis-comparison-marker::before {
+    background: #a8c9dd;
+}
+
+.dark-mode .axis-comparison-number {
+    background: #a8c9dd;
+    color: #172a37;
+}
+
+.dark-mode .axis-comparison-option input {
+    accent-color: #a8c9dd;
+}
+
+.dark-mode .axis-comparison summary:focus-visible,
+.dark-mode .axis-comparison-option input:focus-visible {
+    outline-color: #ffaca0;
 }
 
 .visualization-tabs button:disabled {

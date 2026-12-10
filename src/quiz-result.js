@@ -17,9 +17,17 @@ const quizResultPresenters = {
             heading.textContent = 'Seu perfil';
             profile.appendChild(heading);
             const explanation = document.createElement('p');
-            explanation.textContent = 'Compare seu perfil com o resultado: -1 fica à esquerda e 1 à direita.';
+            explanation.textContent = 'A barra mostra sua posição; os pontos mostram as dos resultados. O centro representa equilíbrio.';
             profile.appendChild(explanation);
 
+            const canCompare = alternativeResultsEnabled && result.ranking.length > 1;
+            if (canCompare) profile.className += ' axis-profile-comparable';
+            const layout = document.createElement('div');
+            layout.className = 'axis-profile-layout';
+            const rows = document.createElement('div');
+            rows.className = 'axis-profile-rows';
+            const axisRows = [];
+            let observeComparisons = null;
             Object.entries(data.axes).forEach(([key, axis]) => {
                 const row = document.createElement('div');
                 row.className = 'axis-profile-row';
@@ -32,24 +40,165 @@ const quizResultPresenters = {
                 labels.append(negative, positive);
                 row.appendChild(labels);
 
-                [['Você', result.profile[key]], [title, data.descriptions[resultKey].position[key]]]
-                    .forEach(([label, value]) => {
-                        const line = document.createElement('div');
-                        line.className = 'axis-profile-line';
-                        const text = document.createElement('span');
-                        text.textContent = `${label}: ${value.toFixed(2)}`;
-                        const meter = document.createElement('meter');
-                        meter.min = -1;
-                        meter.max = 1;
-                        meter.value = value;
-                        meter.setAttribute('aria-label', `${label}: ${axis.negative} a ${axis.positive}`);
-                        line.append(text, meter);
-                        row.appendChild(line);
+                const value = result.profile[key];
+                const resultValue = data.descriptions[resultKey].position[key];
+                const scale = AxisProfile.createScale('Você', axis, value,
+                    canCompare ? null : { label: title, value: resultValue });
+                const values = document.createElement('div');
+                values.className = 'axis-profile-values';
+                const userValue = document.createElement('span');
+                userValue.className = 'axis-profile-user-value';
+                userValue.textContent = `Você: ${value.toFixed(2)}`;
+                values.appendChild(userValue);
+                const markers = new Map();
+                if (canCompare) {
+                    result.ranking.forEach(({ key: resultId }, index) => {
+                        const item = data.descriptions[resultId];
+                        const position = item.position[key];
+                        const marker = AxisProfile.createMarker(axis, { label: item.title, value: position });
+                        marker.className += ' axis-comparison-marker';
+                        marker.textContent = String(index + 1);
+                        marker.title = `${item.title}: ${position.toFixed(2)}`;
+                        scale.appendChild(marker);
+                        const targetValue = document.createElement('span');
+                        targetValue.className = 'axis-profile-target-value';
+                        targetValue.textContent = `${index + 1}. ${item.title}: ${position.toFixed(2)}`;
+                        values.appendChild(targetValue);
+                        markers.set(resultId, { marker, targetValue, position });
                     });
-                profile.appendChild(row);
+                } else {
+                    const targetValue = document.createElement('span');
+                    targetValue.className = 'axis-profile-target-value';
+                    targetValue.textContent = `${title}: ${resultValue.toFixed(2)}`;
+                    values.appendChild(targetValue);
+                }
+                row.append(scale, values);
+                axisRows.push({ scale, markers });
+                const description = AxisProfile.getDescription(axis, value);
+                if (description !== null) {
+                    const text = document.createElement('p');
+                    text.className = 'axis-profile-description';
+                    text.textContent = description;
+                    row.appendChild(text);
+                }
+                rows.appendChild(row);
             });
+
+            layout.appendChild(rows);
+            if (canCompare) {
+                const comparison = document.createElement('details');
+                comparison.className = 'axis-comparison';
+                const summary = document.createElement('summary');
+                summary.textContent = 'Comparar outros resultados';
+                const instructions = document.createElement('p');
+                instructions.textContent = 'Marque os resultados que deseja ver. Em telas maiores, passe o mouse ou use o teclado para uma prévia.';
+                const options = document.createElement('div');
+                options.className = 'axis-comparison-options';
+                const selected = new Set([resultKey]);
+                let hoveredKey = null;
+                let focusedKey = null;
+
+                const showComparisons = () => {
+                    const previewKey = hoveredKey || focusedKey;
+                    axisRows.forEach(({ scale, markers }) => {
+                        const lanes = [];
+                        const width = scale.clientWidth || 160;
+                        markers.forEach(({ marker, targetValue, position }, key) => {
+                            const visible = selected.has(key) || key === previewKey;
+                            marker.hidden = !visible;
+                            targetValue.hidden = !visible;
+                            if (!visible) return;
+                            const x = (position + 1) * width / 2;
+                            let lane = lanes.findIndex(positions => positions.every(other => Math.abs(x - other) >= 22));
+                            if (lane === -1) {
+                                lane = lanes.length;
+                                lanes.push([]);
+                            }
+                            lanes[lane].push(x);
+                            marker.style.top = `${10 + lane * 22}px`;
+                            marker.style.setProperty('--marker-stem', `${lane * 22}px`);
+                        });
+                        scale.style.height = `${20 + Math.max(0, lanes.length - 1) * 22}px`;
+                    });
+                };
+
+                comparison.addEventListener('toggle', () => {
+                    layout.classList.toggle('axis-comparison-open', comparison.open);
+                    if (!comparison.open) {
+                        hoveredKey = null;
+                        focusedKey = null;
+                        showComparisons();
+                    }
+                });
+                result.ranking.forEach(({ key }, index) => {
+                    const item = data.descriptions[key];
+                    const label = document.createElement('label');
+                    label.className = 'axis-comparison-option';
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = selected.has(key);
+                    const number = document.createElement('span');
+                    number.className = 'axis-comparison-number';
+                    number.textContent = String(index + 1);
+                    const text = document.createElement('span');
+                    text.textContent = `${item.title} ${item.emoji}${key === resultKey ? ' (seu resultado)' : ''}`;
+                    label.append(checkbox, number, text);
+                    label.addEventListener('pointerenter', event => {
+                        if (event.pointerType === 'touch' || !window.matchMedia('(min-width: 700px)').matches) return;
+                        hoveredKey = key;
+                        showComparisons();
+                    });
+                    label.addEventListener('pointerleave', event => {
+                        if (event.pointerType === 'touch') return;
+                        hoveredKey = null;
+                        showComparisons();
+                    });
+                    checkbox.addEventListener('focus', () => {
+                        if (!window.matchMedia('(min-width: 700px)').matches) return;
+                        focusedKey = key;
+                        showComparisons();
+                    });
+                    checkbox.addEventListener('blur', () => {
+                        focusedKey = null;
+                        showComparisons();
+                    });
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) selected.add(key);
+                        else selected.delete(key);
+                        hoveredKey = null;
+                        focusedKey = null;
+                        showComparisons();
+                    });
+                    options.appendChild(label);
+                });
+                const viewAxes = document.createElement('button');
+                viewAxes.type = 'button';
+                viewAxes.className = 'axis-comparison-view';
+                viewAxes.textContent = 'Ver eixos ↑';
+                viewAxes.addEventListener('click', () => profile.scrollIntoView({ block: 'start' }));
+                comparison.append(summary, instructions, options, viewAxes);
+                layout.appendChild(comparison);
+
+                observeComparisons = () => {
+                    let lastWidth = null;
+                    const observer = new ResizeObserver(entries => {
+                        if (!profile.isConnected) {
+                            observer.disconnect();
+                            return;
+                        }
+                        if (entries[0].contentRect.width !== lastWidth) {
+                            lastWidth = entries[0].contentRect.width;
+                            showComparisons();
+                        }
+                    });
+                    showComparisons();
+                    observer.observe(rows);
+                };
+            }
+            profile.appendChild(layout);
             const details = container.querySelector('#result-details');
             details.insertBefore(profile, details.querySelector('button'));
+            if (observeComparisons) observeComparisons();
         }
     }
 };

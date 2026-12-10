@@ -114,6 +114,11 @@ test('rebalanceamento por eixos mantém cobertura, limites e contribuições omi
     }));
 });
 
+test('todos os personagens do novo quiz de The Office são alcançáveis', () => {
+    const data = require('../../quizzes/quizTheOfficeEixos.json');
+    assert.deepEqual(QuizAnalysis.analyze(data).missing, []);
+});
+
 test('não oferece proposta quando a busca não alcança todos os resultados ou não melhora', () => {
     const data = clone(pointsQuiz);
     data.questions[0].answers.forEach(answer => { answer.points = { a: 5, b: 0.1 }; });

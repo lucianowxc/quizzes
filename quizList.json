@@ -764,6 +764,11 @@
       "name": "Qual é seu estilo de aventura?",
       "file": "quizzes/quizEstiloAventura.json",
       "description": "Descubra seu perfil de exploração em três eixos."
+    },
+    {
+      "name": "Quem é você no caos de The Office?",
+      "file": "quizzes/quizTheOfficeEixos.json",
+      "description": "Encare geladeiras gerentes, patinhos e planilhas conscientes para descobrir seu perfil no escritório."
     }
   ]
 }

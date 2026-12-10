@@ -302,9 +302,11 @@ function displayAxisProfile(quizData, isFinal = false) {
     heading.textContent = 'Perfil nos eixos';
     container.appendChild(heading);
     const explanation = document.createElement('p');
-    explanation.textContent = 'Eixos sem resposta são considerados 0 no resultado parcial.';
+    explanation.textContent = 'A barra mostra seu perfil; o ponto mostra o resultado mais próximo. Eixos sem resposta são considerados 0 no perfil parcial.';
     container.appendChild(explanation);
 
+    const closest = quizState.result.ranking[0];
+    const description = quizData.descriptions[closest.key];
     const history = quizState.questionHistory;
     const previous = history.length
         ? quizState.activeQuiz.calculatePartial(quizState.selectedAnswers, history.slice(0, -1).sort((a, b) => a - b))
@@ -335,18 +337,23 @@ function displayAxisProfile(quizData, isFinal = false) {
         const change = roundedDifference === null ? '' :
             ` · alteração: ${roundedDifference > 0 ? '+' : ''}${roundedDifference.toFixed(2)}`;
         text.textContent = `Valor: ${value.toFixed(2)}${quizState.result.counts[key] ? '' : ' (sem resposta)'}${change}`;
-        const meter = document.createElement('meter');
-        meter.min = -1;
-        meter.max = 1;
-        meter.value = value;
-        meter.setAttribute('aria-label', `${key}: ${axis.negative} a ${axis.positive}`);
-        meter.className = 'statistics-axis-meter';
-        row.append(name, labels, text, meter);
+        const scale = AxisProfile.createScale(key, axis, value, {
+            label: description.title,
+            value: description.position[key]
+        });
+        row.append(name, labels, text, scale);
+        if (quizState.result.counts[key]) {
+            const axisDescription = AxisProfile.getDescription(axis, value);
+            if (axisDescription !== null) {
+                const detail = document.createElement('p');
+                detail.className = 'axis-profile-description';
+                detail.textContent = axisDescription;
+                row.appendChild(detail);
+            }
+        }
         container.appendChild(row);
     });
 
-    const closest = quizState.result.ranking[0];
-    const description = quizData.descriptions[closest.key];
     const resultHeading = document.createElement('h3');
     resultHeading.textContent = isFinal ? 'Resultado mais próximo' : 'Resultado parcial mais próximo';
     const nearest = document.createElement('p');

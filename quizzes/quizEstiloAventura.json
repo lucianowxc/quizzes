@@ -3,9 +3,30 @@
   "title": "Qual é seu estilo de aventura?",
   "subtitle": "Descubra como você gosta de explorar o mundo.",
   "axes": {
-    "energia": { "negative": "Calmo", "positive": "Intenso" },
-    "ritmo": { "negative": "Planejado", "positive": "Espontâneo" },
-    "companhia": { "negative": "Independente", "positive": "Sociável" }
+    "energia": {
+      "negative": "Calmo", "positive": "Intenso",
+      "descriptions": {
+        "negative": "Você prefere explorar com tranquilidade e atenção aos detalhes.",
+        "neutral": "Você equilibra momentos tranquilos com experiências cheias de energia.",
+        "positive": "Você gosta de movimento, desafios e experiências intensas."
+      }
+    },
+    "ritmo": {
+      "negative": "Planejado", "positive": "Espontâneo",
+      "descriptions": {
+        "negative": "Você gosta de ter um plano para orientar suas descobertas.",
+        "neutral": "Você combina planejamento com abertura para o inesperado.",
+        "positive": "Você gosta de decidir pelo caminho e aproveitar as surpresas."
+      }
+    },
+    "companhia": {
+      "negative": "Independente", "positive": "Sociável",
+      "descriptions": {
+        "negative": "Você aprecia a liberdade de explorar no seu próprio ritmo.",
+        "neutral": "Você alterna bem entre momentos só e experiências compartilhadas.",
+        "positive": "Você gosta de compartilhar descobertas e criar histórias em companhia."
+      }
+    }
   },
   "questions": [
     {

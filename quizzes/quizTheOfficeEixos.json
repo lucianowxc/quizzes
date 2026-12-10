@@ -1,0 +1,170 @@
+{
+  "type": "axes",
+  "title": "Quem é você no caos de The Office?",
+  "subtitle": "A impressora está chorando, o RH está ocupado e alguém nomeou uma geladeira como gerente. Boa sorte.",
+  "axes": {
+    "holofote": {
+      "negative": "Bastidores",
+      "positive": "Holofote",
+      "descriptions": {
+        "negative": "Você prefere observar o circo de uma distância segura, de preferência perto da saída.",
+        "neutral": "Você sabe entrar em cena quando precisa e desaparecer quando chega a planilha.",
+        "positive": "Se há um público, uma cadeira e uma oportunidade de discurso, você já está agradecendo aos fãs."
+      }
+    },
+    "metodo": {
+      "negative": "Improviso",
+      "positive": "Procedimento",
+      "descriptions": {
+        "negative": "Seu plano é ter um plano aproximadamente sete segundos depois que tudo der errado.",
+        "neutral": "Você gosta de alguma organização, desde que ela não atrapalhe a invenção de desculpas.",
+        "positive": "Você confia em regras, listas e na possibilidade de criar uma lista para organizar as listas."
+      }
+    },
+    "convivencia": {
+      "negative": "Na sua",
+      "positive": "Todo mundo junto",
+      "descriptions": {
+        "negative": "Seu trabalho em equipe ideal tem uma equipe excelente e você em outra sala.",
+        "neutral": "Você participa da confraternização, mas mantém uma rota de fuga emocional.",
+        "positive": "Você transforma qualquer reunião em evento social, inclusive a reunião sobre o toner."
+      }
+    },
+    "ousadia": {
+      "negative": "Pés no chão",
+      "positive": "E se desse certo?",
+      "descriptions": {
+        "negative": "Você identifica os riscos antes mesmo de alguém terminar de dizer 'tive uma ideia'.",
+        "neutral": "Você aceita uma pequena aventura, contanto que exista uma chance razoável de voltar inteiro.",
+        "positive": "Você não pergunta se é uma boa ideia; pergunta onde conseguimos um megafone."
+      }
+    }
+  },
+  "questions": [
+    {
+      "question": "Uma geladeira aparece no escritório com uma plaquinha: 'Gerente interina'. Qual é sua reação?",
+      "answers": [
+        { "text": "Organizo uma posse solene e faço um discurso sobre liderança refrigerada. 🎤", "axes": { "holofote": 0.9, "metodo": -0.5, "convivencia": 0.9, "ousadia": 0.7 } },
+        { "text": "Crio um protocolo de acesso, um organograma e uma escala de inspeção das gavetas. 📋", "axes": { "holofote": 0.4, "metodo": 1, "convivencia": -0.3, "ousadia": 0.2 } },
+        { "text": "Anoto que ela parece administrar melhor que a anterior e volto para minha mesa. ☕", "axes": { "holofote": -0.9, "metodo": 0.3, "convivencia": -0.7, "ousadia": -0.6 } },
+        { "text": "Coloco um crachá na geladeira e espero alguém pedir uma reunião individual com ela. 🪪", "axes": { "holofote": -0.3, "metodo": -0.8, "convivencia": 0.2, "ousadia": 0.8 } }
+      ]
+    },
+    {
+      "question": "O almoço coletivo virou um tribunal porque alguém comeu o pudim de procedência misteriosa.",
+      "answers": [
+        { "text": "Convido todo mundo para uma roda de reconciliação e distribuo colherzinhas da paz. 🥄", "axes": { "holofote": 0.7, "metodo": 0.1, "convivencia": 1, "ousadia": 0.3 } },
+        { "text": "Recolho depoimentos, confronto horários e protejo a cena do crime com fita adesiva. 🔎", "axes": { "holofote": 0.2, "metodo": 0.9, "convivencia": -0.3, "ousadia": -0.2 } },
+        { "text": "Eu comi o pudim. Não pretendo explicar de onde trouxe a colher. 🍮", "axes": { "holofote": -0.4, "metodo": -0.9, "convivencia": -0.6, "ousadia": 1 } },
+        { "text": "Faço outro pudim discretamente e deixo um bilhete sem acusar ninguém. 📝", "axes": { "holofote": -0.7, "metodo": 0.4, "convivencia": 0.5, "ousadia": -0.5 } }
+      ]
+    },
+    {
+      "question": "Chegou a visita da matriz. A impressora escolheu este momento para imprimir 300 patinhos.",
+      "answers": [
+        { "text": "Apresento os patinhos como a nova identidade visual da empresa. Cada um recebe um nome. 🦆", "axes": { "holofote": 1, "metodo": -0.6, "convivencia": 0.7, "ousadia": 0.9 } },
+        { "text": "Desligo a impressora, investigo a fila e registro o incidente com precisão preocupante. 🖨️", "axes": { "holofote": -0.3, "metodo": 1, "convivencia": -0.4, "ousadia": -0.7 } },
+        { "text": "Entrego um patinho para cada visitante e peço que finjam que sempre foi assim. 🤝", "axes": { "holofote": 0.2, "metodo": -0.6, "convivencia": 0.8, "ousadia": 0.2 } },
+        { "text": "Empilho os patinhos em silêncio. Agora há um departamento de aves e ele tem orçamento. 📁", "axes": { "holofote": -0.7, "metodo": 0.4, "convivencia": -0.8, "ousadia": 0.6 } }
+      ]
+    },
+    {
+      "question": "Você foi escolhido para organizar a confraternização. O orçamento é uma caneta e um pacote de bolachas.",
+      "answers": [
+        { "text": "Crio um festival com premiações, apresentação de talentos e uma bolacha cerimonial. 🏆", "axes": { "holofote": 0.9, "metodo": -0.4, "convivencia": 1, "ousadia": 0.5 } },
+        { "text": "Divido as bolachas em porções iguais e faço uma ata sobre o uso responsável da caneta. 📏", "axes": { "holofote": -0.2, "metodo": 1, "convivencia": -0.3, "ousadia": -0.9 } },
+        { "text": "Peço ideias ao grupo e improviso algo aconchegante, sem obrigar ninguém a cantar. 🎨", "axes": { "holofote": -0.5, "metodo": -0.3, "convivencia": 0.7, "ousadia": -0.3 } },
+        { "text": "Troco a caneta por um objeto misterioso e volto dizendo que agora temos patrocínio. 🎩", "axes": { "holofote": 0.2, "metodo": -1, "convivencia": -0.5, "ousadia": 1 } }
+      ]
+    },
+    {
+      "question": "Uma planilha ganhou consciência e passou a mandar convites para reuniões às 6h.",
+      "answers": [
+        { "text": "Marco uma conversa franca com a planilha e pergunto se ela está se sentindo valorizada. 💬", "axes": { "holofote": 0.6, "metodo": -0.2, "convivencia": 0.9, "ousadia": 0.4 } },
+        { "text": "Monto uma comissão de crise e restrinjo as permissões de todas as células suspeitas. 🔒", "axes": { "holofote": 0.6, "metodo": 0.9, "convivencia": -0.2, "ousadia": 0.4 } },
+        { "text": "Recuso todos os convites. A planilha pode ter consciência, mas eu tenho horário. 🕔", "axes": { "holofote": -0.9, "metodo": 0.2, "convivencia": -0.9, "ousadia": -0.6 } },
+        { "text": "Respondo que aceito, desde que a planilha traga café e revele seus segredos. ☕", "axes": { "holofote": -0.3, "metodo": -0.8, "convivencia": 0.1, "ousadia": 0.9 } }
+      ]
+    },
+    {
+      "question": "Um colega anuncia que vai vender 'ar premium de escritório' em potinhos. Você...",
+      "answers": [
+        { "text": "Desenho o rótulo, ajudo na apresentação e pergunto se haverá amostras grátis. 🎨", "axes": { "holofote": -0.4, "metodo": -0.3, "convivencia": 0.8, "ousadia": 0.3 } },
+        { "text": "Exijo testes, documentação e um inventário completo de todos os potinhos. 📚", "axes": { "holofote": 0.2, "metodo": 1, "convivencia": -0.5, "ousadia": -0.7 } },
+        { "text": "Ofereço uma versão de luxo em potes menores e finjo que sou investidor. 💼", "axes": { "holofote": 0.7, "metodo": -0.7, "convivencia": 0.3, "ousadia": 0.9 } },
+        { "text": "Pergunto se o projeto tem planilha de custos e, gentilmente, sugiro vender outra coisa. 📊", "axes": { "holofote": -0.4, "metodo": 0.8, "convivencia": 0.2, "ousadia": -0.8 } }
+      ]
+    },
+    {
+      "question": "Na sexta-feira, a câmera imaginária do documentário aponta para você. Qual é seu grande momento?",
+      "answers": [
+        { "text": "Agradeço à equipe, aos meus admiradores e à pessoa que abastece o grampeador. 🌟", "axes": { "holofote": 1, "metodo": -0.2, "convivencia": 0.9, "ousadia": 0.5 } },
+        { "text": "Apresento um treinamento de emergência para o caso de a câmera ser uma espiã. 🚨", "axes": { "holofote": 0.5, "metodo": 0.9, "convivencia": -0.4, "ousadia": 0.5 } },
+        { "text": "Faço um olhar silencioso para a câmera e volto a fingir que não vi nada. 👀", "axes": { "holofote": -0.7, "metodo": -0.4, "convivencia": -0.2, "ousadia": -0.1 } },
+        { "text": "Pergunto quem instalou a câmera, mas uso o nome de outra pessoa e saio pela porta errada. 🚪", "axes": { "holofote": -0.6, "metodo": -0.9, "convivencia": -0.8, "ousadia": 0.9 } }
+      ]
+    }
+  ],
+  "descriptions": {
+    "michael": {
+      "title": "Michael Scott", "emoji": "🎤",
+      "subtitle": "A reunião que poderia ter sido um musical",
+      "text": "Você quer que todos se sintam parte de alguma coisa, especialmente da sua próxima apresentação. Suas ideias chegam com entusiasmo, afeto e uma chance considerável de precisarem de explicação depois.",
+      "position": { "holofote": 0.29, "metodo": -0.24, "convivencia": 0.44, "ousadia": 0.15 }
+    },
+    "dwight": {
+      "title": "Dwight Schrute", "emoji": "📋",
+      "subtitle": "O plano de emergência tem plano de emergência",
+      "text": "Você leva suas responsabilidades a sério e enxerga possibilidades estratégicas onde outras pessoas enxergam uma sala de reunião. Diante do caos, sua primeira resposta é organizar; a segunda é organizar com mais autoridade.",
+      "position": { "holofote": 0.39, "metodo": 0.24, "convivencia": -0.27, "ousadia": 0.49 }
+    },
+    "jim": {
+      "title": "Jim Halpert", "emoji": "👀",
+      "subtitle": "O olhar para a câmera já disse tudo",
+      "text": "Você observa as regras não escritas do escritório e sabe exatamente quais delas poderiam virar uma brincadeira. Seu talento é improvisar uma saída leve enquanto o restante da sala ainda debate quem convocou a reunião.",
+      "position": { "holofote": -0.27, "metodo": -0.4, "convivencia": 0.17, "ousadia": 0.39 }
+    },
+    "pam": {
+      "title": "Pam Beesly", "emoji": "🎨",
+      "subtitle": "Criatividade com uma rota de fuga",
+      "text": "Você encontra delicadeza e imaginação até na decoração da sala de espera. Prefere ajudar de verdade a disputar o microfone, mas tem senso de humor suficiente para perceber quando o escritório passou do limite do razoável.",
+      "position": { "holofote": 0, "metodo": -0.18, "convivencia": 0.3, "ousadia": -0.17 }
+    },
+    "angela": {
+      "title": "Angela Martin", "emoji": "📏",
+      "subtitle": "A régua moral também mede decoração",
+      "text": "Você sabe como as coisas devem ser feitas e não vê motivo para fingir o contrário. Sua organização é impecável, suas avaliações são discretamente severas e o caos recebe de você um olhar capaz de dobrar papel.",
+      "position": { "holofote": -0.11, "metodo": 0.41, "convivencia": -0.2, "ousadia": -0.29 }
+    },
+    "kevin": {
+      "title": "Kevin Malone", "emoji": "🍮",
+      "subtitle": "Uma ideia simples, um pudim complexo",
+      "text": "Você encara a vida com um talento especial para valorizar os prazeres imediatos. Sua solução nem sempre segue o manual, mas geralmente oferece uma perspectiva inesperada — e talvez envolva comida.",
+      "position": { "holofote": -0.28, "metodo": -0.36, "convivencia": 0.11, "ousadia": 0.08 }
+    },
+    "kelly": {
+      "title": "Kelly Kapoor", "emoji": "💖",
+      "subtitle": "O acontecimento precisa de comentários",
+      "text": "Você transforma detalhes cotidianos em eventos de interesse coletivo. Conexões, novidades e boas histórias são seu combustível; se a pauta oficial estiver sem graça, você encontra outra pauta imediatamente.",
+      "position": { "holofote": 0.36, "metodo": -0.2, "convivencia": 0.47, "ousadia": 0.44 }
+    },
+    "stanley": {
+      "title": "Stanley Hudson", "emoji": "☕",
+      "subtitle": "Essa reunião cabe no meu horário?",
+      "text": "Você conhece o valor da paz, da rotina e de não participar de toda ideia apresentada em voz alta. Seu superpoder é manter a serenidade enquanto o escritório inventa mais uma cerimônia para um eletrodoméstico.",
+      "position": { "holofote": -0.31, "metodo": 0.08, "convivencia": -0.34, "ousadia": -0.2 }
+    },
+    "creed": {
+      "title": "Creed Bratton", "emoji": "🎩",
+      "subtitle": "Ninguém sabe exatamente qual é o seu cargo",
+      "text": "Você parece conhecer atalhos que não aparecem em nenhum mapa e trata o inexplicável como um detalhe administrativo. Sua presença é discreta, suas decisões são imprevisíveis e suas explicações raramente deixam a situação mais clara.",
+      "position": { "holofote": -0.03, "metodo": -0.34, "convivencia": -0.33, "ousadia": 0.54 }
+    },
+    "oscar": {
+      "title": "Oscar Martinez", "emoji": "📊",
+      "subtitle": "Alguém precisa conferir essa conta",
+      "text": "Você mantém os pés no chão e percebe os detalhes que passaram despercebidos na empolgação geral. Prefere argumentos claros, soluções práticas e uma pequena pausa antes de aceitar o orçamento dos patinhos.",
+      "position": { "holofote": -0.07, "metodo": 0.26, "convivencia": 0.03, "ousadia": -0.36 }
+    }
+  }
+}

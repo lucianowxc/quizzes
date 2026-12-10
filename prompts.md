@@ -383,6 +383,19 @@ Cada pergunta pode ter `"id"` e cada resposta pode ter `"nextQuestion"`:
 O formato por eixos é uma alternativa ao modelo de pontuação descrito acima. Consulte [`quizzes/quizEstiloAventura.json`](quizzes/quizEstiloAventura.json) para um exemplo completo.
 
 1. Defina `"type": "axes"` e os eixos em `axes`. Cada eixo tem um identificador e os rótulos `negative` e `positive`.
+   Opcionalmente, inclua `descriptions` com três frases não vazias para interpretar o perfil da pessoa:
+   ```json
+   "energia": {
+     "negative": "Calmo",
+     "positive": "Intenso",
+     "descriptions": {
+       "negative": "Você prefere atividades tranquilas.",
+       "neutral": "Você equilibra tranquilidade e intensidade.",
+       "positive": "Você gosta de atividades intensas."
+     }
+   }
+   ```
+   A faixa `negative` é usada abaixo de −1/3, `positive` acima de 1/3 e `neutral` nos demais valores, incluindo os limites. Eixos sem esse campo continuam funcionando; se presente, ele deve conter as três frases.
 2. Em cada resposta, `axes` é um objeto opcional com contribuições entre -1 e 1. Uma resposta pode contribuir para vários eixos; omitir um eixo não conta como resposta para ele, enquanto zero é uma contribuição neutra.
 3. Em cada resultado de `descriptions`, defina `position` com um valor entre -1 e 1 para **todos** os eixos, além de `title`, `emoji`, `subtitle` e `text`.
 4. Cada caminho possível deve contribuir pelo menos uma vez para cada eixo. Perguntas podem usar `id` e `nextQuestion`; IDs devem ser únicos, referências devem existir e ciclos não são permitidos.

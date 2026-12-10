@@ -19,6 +19,13 @@ class QuizPorEixos {
                 typeof axis.positive !== 'string' || !axis.positive.trim()) {
                 invalid(`o eixo "${key}" precisa dos rótulos negative e positive.`);
             }
+            if (axis.descriptions !== undefined &&
+                (!isObject(axis.descriptions) ||
+                    Object.keys(axis.descriptions).some(band => !['negative', 'neutral', 'positive'].includes(band)) ||
+                    ['negative', 'neutral', 'positive'].some(band =>
+                        typeof axis.descriptions[band] !== 'string' || !axis.descriptions[band].trim()))) {
+                invalid(`as descrições do eixo "${key}" precisam de textos negative, neutral e positive.`);
+            }
         }
         if (!isObject(data.descriptions) || !Object.keys(data.descriptions).length) {
             invalid('informe pelo menos um resultado.');
