@@ -1,4 +1,3 @@
-
 {
   "title": "Qual é o próximo board game que você deveria aprender?",
   "subtitle": "Descubra qual jogo de tabuleiro combina com seu jeito de jogar.",
@@ -56,23 +55,35 @@
       "answers": [
         {
           "text": "⚡ Uma partida rápida, daquelas que terminam antes de alguém perceber que já está na hora de ir embora.",
-          "axes": {"experience": -1}
+          "axes": {
+            "experience": -1
+          }
         },
         {
           "text": "☕ Uma tarde tranquila, com tempo para jogar algumas partidas e conversar entre elas.",
-          "axes": {"experience": -0.3}
+          "axes": {
+            "experience": -0.5
+          }
         },
         {
           "text": "🧠 Uma sessão em que todo mundo precise se concentrar e pensar bastante.",
-          "axes": {"experience": 0.3, "complexity": 0.5}
+          "axes": {
+            "experience": 0.5,
+            "complexity": 0.3
+          }
         },
         {
           "text": "🌌 Uma aventura longa, daquelas que viram o evento principal do dia.",
-          "axes": {"experience": 1}
+          "axes": {
+            "experience": 0.95
+          }
         },
         {
           "text": "🎉 Uma experiência imprevisível, cheia de momentos engraçados e histórias para contar.",
-          "axes": {"experience": 0.2, "planning": -0.7}
+          "axes": {
+            "experience": 0.1,
+            "planning": -0.65
+          }
         }
       ]
     },
@@ -81,23 +92,38 @@
       "answers": [
         {
           "text": "🧘 Aceito o acontecimento e tento encontrar uma saída com o que tenho.",
-          "axes": {"planning": -0.8, "interaction": 0.1}
+          "axes": {
+            "planning": -0.9,
+            "interaction": 0.1
+          }
         },
         {
           "text": "♟️ Recalculo tudo e começo a pensar em uma nova estratégia.",
-          "axes": {"planning": 1, "interaction": -0.3}
+          "axes": {
+            "planning": 0.9,
+            "interaction": -0.5
+          }
         },
         {
           "text": "😈 Aproveito a oportunidade para interferir nos planos de outra pessoa também.",
-          "axes": {"planning": 0.2, "interaction": 1}
+          "axes": {
+            "planning": 0.1,
+            "interaction": 0.8
+          }
         },
         {
           "text": "🤝 Converso com o grupo e tento encontrar uma solução em conjunto.",
-          "axes": {"planning": 0.2, "interaction": 0.8}
+          "axes": {
+            "planning": 0.4,
+            "interaction": 0.6
+          }
         },
         {
           "text": "🕵️ Começo a prestar atenção no comportamento dos outros: talvez exista algo acontecendo que ainda não percebi.",
-          "axes": {"planning": 0.5, "interaction": 1}
+          "axes": {
+            "planning": 0.7,
+            "interaction": 0.9
+          }
         }
       ]
     },
@@ -106,23 +132,37 @@
       "answers": [
         {
           "text": "😊 Ótimo! Vamos aprender e começar a jogar logo.",
-          "axes": {"complexity": -1}
+          "axes": {
+            "complexity": -1
+          }
         },
         {
           "text": "📖 Gosto de entender as regras direitinho antes de começar.",
-          "axes": {"complexity": 0.3, "planning": 0.4}
+          "axes": {
+            "complexity": 0.1,
+            "planning": 0.2
+          }
         },
         {
           "text": "🧩 Quanto mais possibilidades e combinações, melhor!",
-          "axes": {"complexity": 1, "planning": 0.7}
+          "axes": {
+            "complexity": 0.9,
+            "planning": 0.5
+          }
         },
         {
-          "text": "🧑‍🏫 Prefiro que alguém explique enquanto jogamos. Aprendo fazendo.",
-          "axes": {"complexity": -0.7, "planning": -0.3}
+          "text": "🧑🏫 Prefiro que alguém explique enquanto jogamos. Aprendo fazendo.",
+          "axes": {
+            "complexity": -0.9,
+            "planning": -0.5
+          }
         },
         {
           "text": "🔍 Quero entender as estratégias e as situações especiais antes de tomar minha primeira decisão.",
-          "axes": {"complexity": 0.8, "planning": 1}
+          "axes": {
+            "complexity": 0.7,
+            "planning": 0.8
+          }
         }
       ]
     },
@@ -131,23 +171,41 @@
       "answers": [
         {
           "text": "🎭 Uma partida em que ninguém sabe exatamente em quem pode confiar.",
-          "axes": {"interaction": 1, "complexity": 0.3}
+          "axes": {
+            "interaction": 0.9,
+            "complexity": 0.3
+          }
         },
         {
           "text": "🏗️ A oportunidade de construir algo aos poucos e ver sua estratégia ganhar forma.",
-          "axes": {"interaction": -0.4, "complexity": 0.7, "planning": 0.8}
+          "axes": {
+            "interaction": -0.6,
+            "complexity": 0.7,
+            "planning": 0.8
+          }
         },
         {
           "text": "🎲 Uma disputa cheia de reviravoltas, em que até uma decisão absurda pode dar certo.",
-          "axes": {"interaction": 0.7, "complexity": -0.4, "planning": -0.8}
+          "axes": {
+            "interaction": 0.7,
+            "complexity": -0.6,
+            "planning": -0.9
+          }
         },
         {
           "text": "🌍 Um desafio coletivo em que todos precisam trabalhar juntos.",
-          "axes": {"interaction": 0.7, "complexity": 0.3}
+          "axes": {
+            "interaction": 0.8,
+            "complexity": 0.3
+          }
         },
         {
           "text": "🧩 Um quebra-cabeça inteligente que recompensa quem consegue enxergar boas oportunidades.",
-          "axes": {"interaction": -0.7, "complexity": 0.6, "planning": 0.8}
+          "axes": {
+            "interaction": -0.9,
+            "complexity": 0.5,
+            "planning": 0.8
+          }
         }
       ]
     },
@@ -156,23 +214,38 @@
       "answers": [
         {
           "text": "👑 O estrategista que tenta antecipar os próximos movimentos.",
-          "axes": {"planning": 1, "interaction": 0.1}
+          "axes": {
+            "planning": 0.8,
+            "interaction": 0
+          }
         },
         {
           "text": "🃏 O agente do caos que faz coisas inesperadas e se diverte com as consequências.",
-          "axes": {"planning": -1, "interaction": 0.7}
+          "axes": {
+            "planning": -1,
+            "interaction": 0.8
+          }
         },
         {
           "text": "🤝 A pessoa que tenta manter o grupo unido e encontrar soluções.",
-          "axes": {"planning": 0.2, "interaction": 0.8}
+          "axes": {
+            "planning": 0.2,
+            "interaction": 0.8
+          }
         },
         {
           "text": "🕵️ O observador que presta atenção nos detalhes e nas intenções alheias.",
-          "axes": {"planning": 0.6, "interaction": 1}
+          "axes": {
+            "planning": 0.4,
+            "interaction": 0.9
+          }
         },
         {
           "text": "🧭 O explorador que prefere descobrir as possibilidades durante a partida.",
-          "axes": {"planning": -0.5, "interaction": 0.1}
+          "axes": {
+            "planning": -0.5,
+            "interaction": 0.1
+          }
         }
       ]
     },
@@ -181,23 +254,38 @@
       "answers": [
         {
           "text": "📈 Transformá-la em uma vantagem ainda maior ao longo da partida.",
-          "axes": {"planning": 1, "interaction": -0.2}
+          "axes": {
+            "planning": 0.9,
+            "interaction": -0.15
+          }
         },
         {
           "text": "⚔️ Usá-la imediatamente para atrapalhar os adversários.",
-          "axes": {"planning": 0.2, "interaction": 1}
+          "axes": {
+            "planning": 0.2,
+            "interaction": 1
+          }
         },
         {
           "text": "🛡️ Guardá-la para um momento decisivo.",
-          "axes": {"planning": 0.8, "interaction": -0.2}
+          "axes": {
+            "planning": 0.6,
+            "interaction": -0.3
+          }
         },
         {
           "text": "🤝 Compartilhá-la ou usá-la para ajudar o grupo.",
-          "axes": {"planning": 0.2, "interaction": 0.8}
+          "axes": {
+            "planning": 0.2,
+            "interaction": 0.8
+          }
         },
         {
           "text": "🎯 Aproveitar a oportunidade e ver no que vai dar.",
-          "axes": {"planning": -0.8, "interaction": 0.3}
+          "axes": {
+            "planning": -0.75,
+            "interaction": 0.3
+          }
         }
       ]
     },
@@ -206,23 +294,43 @@
       "answers": [
         {
           "text": "😂 Alguém tentando explicar uma jogada completamente absurda que acabou dando certo.",
-          "axes": {"experience": -0.3, "interaction": 0.8, "planning": -0.8}
+          "axes": {
+            "experience": -0.3,
+            "interaction": 0.8,
+            "planning": -0.8
+          }
         },
         {
           "text": "😱 Uma reviravolta que muda o rumo da partida nos últimos minutos.",
-          "axes": {"experience": 0.1, "interaction": 0.5, "planning": -0.5}
+          "axes": {
+            "experience": 0.1,
+            "interaction": 0.5,
+            "planning": -0.5
+          }
         },
         {
           "text": "🧠 Uma jogada brilhante que ninguém tinha previsto.",
-          "axes": {"experience": 0.2, "interaction": -0.2, "planning": 1}
+          "axes": {
+            "experience": 0.2,
+            "interaction": -0.15,
+            "planning": 1
+          }
         },
         {
           "text": "🗣️ Uma negociação tão intensa que parece uma reunião de cúpula internacional.",
-          "axes": {"experience": 0.2, "interaction": 1, "planning": 0.4}
+          "axes": {
+            "experience": 0.3,
+            "interaction": 0.95,
+            "planning": 0.35
+          }
         },
         {
           "text": "🏆 Uma disputa equilibrada em que todo mundo tem chance de vencer até o final.",
-          "axes": {"experience": 0.3, "interaction": 0.7, "planning": 0.4}
+          "axes": {
+            "experience": 0.3,
+            "interaction": 0.9,
+            "planning": 0.35
+          }
         }
       ]
     },
@@ -231,23 +339,33 @@
       "answers": [
         {
           "text": "🪙 Quero gastar pouco. Existem experiências excelentes sem precisar esvaziar a carteira.",
-          "axes": {"budget": -1}
+          "axes": {
+            "budget": -1
+          }
         },
         {
           "text": "🛍️ Posso investir um valor moderado se o jogo parecer interessante.",
-          "axes": {"budget": -0.3}
+          "axes": {
+            "budget": -0.1
+          }
         },
         {
           "text": "💎 Aceito pagar mais caro se for um jogo que ofereça bastante conteúdo e rejogabilidade.",
-          "axes": {"budget": 0.8}
+          "axes": {
+            "budget": 0.8
+          }
         },
         {
           "text": "📦 Se a caixa for enorme e vier cheia de componentes, já fico curioso.",
-          "axes": {"budget": 1}
+          "axes": {
+            "budget": 1
+          }
         },
         {
           "text": "🧠 O preço importa, mas prefiro encontrar algo que combine muito com o meu grupo.",
-          "axes": {"budget": 0.2}
+          "axes": {
+            "budget": 0.1
+          }
         }
       ]
     },
@@ -256,23 +374,43 @@
       "answers": [
         {
           "text": "🥇 A satisfação de perceber que meu planejamento funcionou.",
-          "axes": {"planning": 1, "interaction": 0.1, "experience": 0.2}
+          "axes": {
+            "planning": 1,
+            "interaction": 0.05,
+            "experience": 0.2
+          }
         },
         {
           "text": "🤯 A surpresa de descobrir que a partida tomou um rumo completamente inesperado.",
-          "axes": {"planning": -0.8, "interaction": 0.3, "experience": 0.2}
+          "axes": {
+            "planning": -0.8,
+            "interaction": 0.25,
+            "experience": 0.2
+          }
         },
         {
           "text": "❤️ A sensação de que o grupo enfrentou um desafio junto.",
-          "axes": {"planning": 0.2, "interaction": 0.8, "experience": 0.5}
+          "axes": {
+            "planning": 0.2,
+            "interaction": 0.8,
+            "experience": 0.5
+          }
         },
         {
           "text": "😈 O prazer de ter enganado, surpreendido ou superado os adversários.",
-          "axes": {"planning": 0.4, "interaction": 1, "experience": 0.2}
+          "axes": {
+            "planning": 0.4,
+            "interaction": 1,
+            "experience": 0.25
+          }
         },
         {
           "text": "🎨 A satisfação de ter construído algo interessante, mesmo que não tenha vencido.",
-          "axes": {"planning": 0.6, "interaction": -0.3, "experience": 0.3}
+          "axes": {
+            "planning": 0.6,
+            "interaction": -0.25,
+            "experience": 0.3
+          }
         }
       ]
     },
@@ -281,23 +419,43 @@
       "answers": [
         {
           "text": "📚 Um conjunto de regras extenso, mas com muitas possibilidades estratégicas.",
-          "axes": {"complexity": 1, "planning": 0.8, "interaction": -0.2}
+          "axes": {
+            "complexity": 1,
+            "planning": 0.8,
+            "interaction": -0.2
+          }
         },
         {
           "text": "🎭 Uma dinâmica social em que interpretar as pessoas é tão importante quanto conhecer as regras.",
-          "axes": {"complexity": 0.3, "planning": 0.3, "interaction": 1}
+          "axes": {
+            "complexity": 0.3,
+            "planning": 0.3,
+            "interaction": 1
+          }
         },
         {
           "text": "🧮 Muitas decisões pequenas que, juntas, determinam o resultado.",
-          "axes": {"complexity": 0.8, "planning": 1, "interaction": -0.2}
+          "axes": {
+            "complexity": 0.8,
+            "planning": 1,
+            "interaction": -0.2
+          }
         },
         {
           "text": "🌪️ Uma partida imprevisível, em que nem sempre dá para controlar o que acontece.",
-          "axes": {"complexity": -0.3, "planning": -1, "interaction": 0.3}
+          "axes": {
+            "complexity": -0.4,
+            "planning": -1,
+            "interaction": 0.25
+          }
         },
         {
-          "text": "🧑‍🤝‍🧑 A necessidade de coordenar estratégias com outras pessoas.",
-          "axes": {"complexity": 0.5, "planning": 0.5, "interaction": 1}
+          "text": "🧑🤝🧑 A necessidade de coordenar estratégias com outras pessoas.",
+          "axes": {
+            "complexity": 0.7,
+            "planning": 0.6,
+            "interaction": 1
+          }
         }
       ]
     },
@@ -306,23 +464,43 @@
       "answers": [
         {
           "text": "🏙️ Construir uma cidade, desenvolver uma civilização ou administrar um império.",
-          "axes": {"planning": 0.7, "interaction": 0.1, "complexity": 0.4}
+          "axes": {
+            "planning": 0.6,
+            "interaction": 0.1,
+            "complexity": 0.4
+          }
         },
         {
           "text": "🌿 Explorar uma paisagem natural e encontrar o melhor jeito de organizar seus recursos.",
-          "axes": {"planning": 0.5, "interaction": -0.5, "complexity": 0.2}
+          "axes": {
+            "planning": 0.5,
+            "interaction": -0.45,
+            "complexity": 0.2
+          }
         },
         {
           "text": "🚀 Enfrentar uma missão espacial com outras pessoas.",
-          "axes": {"planning": 0.3, "interaction": 0.7, "experience": 0.3}
+          "axes": {
+            "planning": 0.3,
+            "interaction": 0.7,
+            "experience": 0.3
+          }
         },
         {
           "text": "🕵️ Investigar um mistério, descobrir segredos e desconfiar de todo mundo.",
-          "axes": {"planning": 0.4, "interaction": 1, "complexity": 0.2}
+          "axes": {
+            "planning": 0.4,
+            "interaction": 1,
+            "complexity": 0.2
+          }
         },
         {
           "text": "🏰 Explorar um mundo fantástico, enfrentar desafios e descobrir o que vem pela frente.",
-          "axes": {"planning": -0.3, "interaction": 0.3, "experience": 0.8}
+          "axes": {
+            "planning": -0.3,
+            "interaction": 0.3,
+            "experience": 0.8
+          }
         }
       ]
     },
@@ -331,23 +509,43 @@
       "answers": [
         {
           "text": "🔄 Descobrir uma estratégia diferente e testar novas possibilidades.",
-          "axes": {"planning": 1, "interaction": -0.2, "experience": 0.3}
+          "axes": {
+            "planning": 1,
+            "interaction": -0.2,
+            "experience": 0.3
+          }
         },
         {
           "text": "👫 Reunir outro grupo e ver como a dinâmica muda com outras pessoas.",
-          "axes": {"planning": 0, "interaction": 1, "experience": -0.2}
+          "axes": {
+            "planning": 0,
+            "interaction": 1,
+            "experience": -0.3
+          }
         },
         {
           "text": "🏅 Tentar melhorar meu desempenho e superar meu próprio resultado.",
-          "axes": {"planning": 0.8, "interaction": -0.5, "experience": 0.1}
+          "axes": {
+            "planning": 0.8,
+            "interaction": -0.5,
+            "experience": 0.2
+          }
         },
         {
           "text": "🎲 Ver se a próxima partida será tão imprevisível quanto a anterior.",
-          "axes": {"planning": -0.8, "interaction": 0.3, "experience": -0.2}
+          "axes": {
+            "planning": -0.8,
+            "interaction": 0.3,
+            "experience": -0.2
+          }
         },
         {
           "text": "📖 Continuar explorando aquele universo e descobrir tudo o que o jogo tem a oferecer.",
-          "axes": {"planning": 0.3, "interaction": 0.1, "experience": 1}
+          "axes": {
+            "planning": 0.3,
+            "interaction": 0.1,
+            "experience": 1
+          }
         }
       ]
     }
@@ -358,168 +556,312 @@
       "emoji": "🐦",
       "subtitle": "O arquiteto do ecossistema",
       "text": "Você gosta de observar suas possibilidades crescerem aos poucos. Wingspan oferece uma experiência de construção de motores em que cada ave pode transformar suas próximas decisões. É um convite para planejar com calma, combinar habilidades e assistir ao seu pequeno ecossistema ganhar vida.",
-      "position": {"planning": 0.7, "interaction": -0.5, "complexity": 0.2, "experience": 0.1, "budget": 0.5}
+      "position": {
+        "planning": 0.3672,
+        "interaction": 0.3205,
+        "complexity": 0.5797,
+        "experience": 0.2261,
+        "budget": 0.2
+      }
     },
     "dune_imperium": {
       "title": "Dune: Imperium",
       "emoji": "🏜️",
       "subtitle": "O estrategista de Arrakis",
       "text": "Você gosta de construir planos, disputar oportunidades e adaptar sua estratégia quando o cenário muda. Dune: Imperium mistura construção de baralho, alocação de trabalhadores e disputa por influência em uma experiência competitiva cheia de decisões importantes.",
-      "position": {"planning": 0.9, "interaction": 0.6, "complexity": 0.8, "experience": 0.5, "budget": 0.8}
+      "position": {
+        "planning": 0.1925,
+        "interaction": 0.5456,
+        "complexity": -0.0709,
+        "experience": 0.2446,
+        "budget": -1
+      }
     },
     "7_wonders_duel": {
       "title": "7 Wonders Duel",
       "emoji": "🏛️",
       "subtitle": "O duelo de civilizações",
       "text": "Você prefere uma disputa estratégica em que cada escolha pode abrir uma oportunidade ou entregar uma vantagem ao adversário. Em 7 Wonders Duel, duas civilizações disputam o desenvolvimento de suas maravilhas em partidas compactas e cheias de tensão.",
-      "position": {"planning": 0.9, "interaction": 0.8, "complexity": 0.3, "experience": -0.6, "budget": -0.2}
+      "position": {
+        "planning": 0.0428,
+        "interaction": 0.4276,
+        "complexity": 0.0224,
+        "experience": 0.0671,
+        "budget": 0.9059
+      }
     },
     "spirit_island": {
       "title": "Spirit Island",
       "emoji": "🌋",
       "subtitle": "O guardião da ilha",
       "text": "Você gosta de desafios coletivos que exigem planejamento, coordenação e decisões cuidadosas. Em Spirit Island, cada espírito tem habilidades próprias e o grupo precisa combinar seus poderes para enfrentar ameaças crescentes. É uma experiência cooperativa profunda e exigente.",
-      "position": {"planning": 1, "interaction": 0.8, "complexity": 1, "experience": 0.8, "budget": 0.8}
+      "position": {
+        "planning": 0.3498,
+        "interaction": 0.3984,
+        "complexity": 0.5896,
+        "experience": 0.148,
+        "budget": -1
+      }
     },
     "cascadia": {
       "title": "Cascadia",
       "emoji": "🦌",
       "subtitle": "O paisagista da natureza",
       "text": "Você aprecia desafios tranquilos, decisões inteligentes e a satisfação de ver tudo se encaixar. Cascadia transforma a construção de habitats e a organização da vida selvagem em um quebra-cabeça acessível, relaxante e cheio de possibilidades.",
-      "position": {"planning": 0.5, "interaction": -0.8, "complexity": -0.5, "experience": -0.4, "budget": -0.1}
+      "position": {
+        "planning": 0.3497,
+        "interaction": 0.2987,
+        "complexity": 0.1422,
+        "experience": 0.3596,
+        "budget": 0.2
+      }
     },
     "the_crew": {
       "title": "The Crew",
       "emoji": "🚀",
       "subtitle": "A tripulação sincronizada",
       "text": "Você gosta de trabalhar em equipe e descobrir como pessoas diferentes podem se entender mesmo com informações limitadas. The Crew transforma pequenas missões de cartas em desafios cooperativos de comunicação, dedução e coordenação.",
-      "position": {"planning": 0.5, "interaction": 0.7, "complexity": -0.1, "experience": -0.8, "budget": -0.6}
+      "position": {
+        "planning": 0.2937,
+        "interaction": 0.41,
+        "complexity": 0.5241,
+        "experience": -0.0318,
+        "budget": -1
+      }
     },
     "ticket_to_ride": {
       "title": "Ticket to Ride",
       "emoji": "🚂",
       "subtitle": "O construtor de rotas",
       "text": "Você gosta de objetivos claros, decisões acessíveis e uma competição que cresce conforme o mapa vai sendo ocupado. Ticket to Ride é uma ótima porta de entrada para jogos modernos, combinando coleção de cartas, construção de rotas e disputa por espaço.",
-      "position": {"planning": 0.2, "interaction": 0.2, "complexity": -0.7, "experience": -0.3, "budget": 0.1}
+      "position": {
+        "planning": 0.3518,
+        "interaction": 0.3499,
+        "complexity": 0.1982,
+        "experience": 0.2744,
+        "budget": 0.8537
+      }
     },
     "catan": {
       "title": "Catan",
       "emoji": "🌾",
       "subtitle": "O negociador de recursos",
       "text": "Você gosta de conversar, negociar e aproveitar oportunidades que surgem durante a partida. Catan coloca os jogadores para desenvolver territórios, administrar recursos e negociar entre si. Aqui, uma boa conversa pode valer tanto quanto uma boa estratégia.",
-      "position": {"planning": 0.1, "interaction": 0.9, "complexity": -0.2, "experience": 0.1, "budget": 0.2}
+      "position": {
+        "planning": 0.0993,
+        "interaction": 0.5063,
+        "complexity": 0.3661,
+        "experience": 0.2182,
+        "budget": 0.8823
+      }
     },
     "azul": {
       "title": "Azul",
       "emoji": "🎨",
       "subtitle": "O mestre dos padrões",
       "text": "Você gosta de decisões elegantes, regras simples e oportunidades que precisam ser aproveitadas na hora certa. Azul é um jogo de seleção de peças e construção de padrões em que cada escolha também pode mudar os planos dos adversários.",
-      "position": {"planning": 0.5, "interaction": 0.1, "complexity": -0.7, "experience": -0.5, "budget": 0}
+      "position": {
+        "planning": -0.0189,
+        "interaction": 0.5403,
+        "complexity": -0.1793,
+        "experience": 0.1632,
+        "budget": -0.3
+      }
     },
     "7_wonders": {
       "title": "7 Wonders",
       "emoji": "🏗️",
       "subtitle": "O líder de uma civilização",
       "text": "Você gosta de desenvolver projetos em paralelo, escolher entre várias possibilidades e acompanhar o crescimento de algo maior. Em 7 Wonders, cada carta ajuda a construir uma civilização, enquanto você observa e disputa oportunidades com seus vizinhos.",
-      "position": {"planning": 0.7, "interaction": 0.3, "complexity": 0.2, "experience": -0.1, "budget": 0.2}
+      "position": {
+        "planning": 0.3858,
+        "interaction": 0.2978,
+        "complexity": 0.0934,
+        "experience": 0.353,
+        "budget": -0.3
+      }
     },
     "pandemic": {
       "title": "Pandemic",
       "emoji": "🧬",
       "subtitle": "O coordenador de crises",
       "text": "Você gosta de desafios coletivos em que cada pessoa tem um papel importante. Pandemic coloca o grupo diante de uma crise global que exige coordenação, planejamento e decisões compartilhadas. A vitória é coletiva, e ninguém resolve tudo sozinho.",
-      "position": {"planning": 0.7, "interaction": 0.8, "complexity": 0.1, "experience": 0.1, "budget": 0.2}
+      "position": {
+        "planning": 0.3239,
+        "interaction": 0.2647,
+        "complexity": 0.5866,
+        "experience": 0.3485,
+        "budget": 0.8981
+      }
     },
     "carcassonne": {
       "title": "Carcassonne",
       "emoji": "🏰",
       "subtitle": "O construtor de territórios",
       "text": "Você gosta de ver um cenário surgir a partir de pequenas decisões. Em Carcassonne, cada peça colocada transforma o mapa e abre novas possibilidades de pontuação. As regras são acessíveis, mas a disputa por territórios pode render boas surpresas.",
-      "position": {"planning": 0.4, "interaction": 0.1, "complexity": -0.6, "experience": -0.3, "budget": -0.3}
+      "position": {
+        "planning": 0.28,
+        "interaction": 0.5339,
+        "complexity": 0.183,
+        "experience": 0.3582,
+        "budget": -0.95
+      }
     },
     "terraforming_mars": {
       "title": "Terraforming Mars",
       "emoji": "🔴",
       "subtitle": "O engenheiro planetário",
       "text": "Você gosta de projetos ambiciosos, planejamento de longo prazo e sistemas que se desenvolvem ao longo da partida. Terraforming Mars coloca você no comando de uma corporação que precisa transformar Marte, combinando cartas, recursos e estratégias de crescimento.",
-      "position": {"planning": 1, "interaction": -0.2, "complexity": 0.9, "experience": 0.9, "budget": 0.8}
+      "position": {
+        "planning": 0.1903,
+        "interaction": 0.5312,
+        "complexity": 0.4078,
+        "experience": 0.2636,
+        "budget": -0.3
+      }
     },
     "splendor": {
       "title": "Splendor",
       "emoji": "💎",
       "subtitle": "O investidor de gemas",
       "text": "Você gosta de eficiência, desenvolvimento gradual e decisões que parecem pequenas, mas fazem diferença. Splendor transforma a administração de recursos em uma corrida por prestígio, com regras fáceis de aprender e escolhas que exigem atenção.",
-      "position": {"planning": 0.6, "interaction": -0.2, "complexity": -0.6, "experience": -0.5, "budget": 0}
+      "position": {
+        "planning": 0.0244,
+        "interaction": 0.3509,
+        "complexity": 0.3739,
+        "experience": 0.257,
+        "budget": -1
+      }
     },
     "codenames": {
       "title": "Codenames",
       "emoji": "🕵️",
       "subtitle": "O mestre das associações",
       "text": "Você gosta de comunicação, criatividade e interpretações inesperadas. Codenames coloca duas equipes para descobrir palavras a partir de pistas, transformando associações de ideias em momentos de tensão e boas risadas.",
-      "position": {"planning": 0.1, "interaction": 0.9, "complexity": -0.8, "experience": -0.8, "budget": -0.8}
+      "position": {
+        "planning": 0.2488,
+        "interaction": 0.3561,
+        "complexity": 0.1459,
+        "experience": -0.0451,
+        "budget": 0.8816
+      }
     },
     "7th_continent": {
       "title": "7th Continent",
       "emoji": "🗺️",
       "subtitle": "O explorador incansável",
       "text": "Você gosta de descobrir o desconhecido e acompanhar uma aventura que se desenvolve aos poucos. 7th Continent oferece exploração, sobrevivência e narrativa em uma experiência extensa, na qual cada descoberta pode abrir novos caminhos.",
-      "position": {"planning": 0.3, "interaction": -0.5, "complexity": 0.7, "experience": 1, "budget": 1}
+      "position": {
+        "planning": 0.0224,
+        "interaction": 0.4635,
+        "complexity": -0.119,
+        "experience": 0.2386,
+        "budget": 0.2
+      }
     },
     "telestrations": {
       "title": "Telestrations",
       "emoji": "✏️",
       "subtitle": "O artista da confusão",
       "text": "Você gosta de experiências sociais em que o resultado importa menos do que as histórias criadas no caminho. Telestrations mistura desenho e interpretação em uma sequência de mensagens que se transformam de maneira cada vez mais inesperada.",
-      "position": {"planning": -1, "interaction": 0.9, "complexity": -1, "experience": -0.9, "budget": -0.4}
+      "position": {
+        "planning": 0.3385,
+        "interaction": 0.3512,
+        "complexity": 0.5897,
+        "experience": 0.0698,
+        "budget": 0.9108
+      }
     },
     "next_station_london": {
       "title": "Next Station: London",
       "emoji": "🚇",
       "subtitle": "O planejador do metrô",
       "text": "Você gosta de otimizar caminhos e encontrar soluções inteligentes dentro de limitações. Next Station: London desafia você a desenhar linhas de metrô eficientes, conectando estações e aproveitando oportunidades em um quebra-cabeça estratégico de regras acessíveis.",
-      "position": {"planning": 0.8, "interaction": -0.9, "complexity": -0.3, "experience": -0.6, "budget": -0.4}
+      "position": {
+        "planning": 0.2671,
+        "interaction": 0.3274,
+        "complexity": 0.273,
+        "experience": -0.0388,
+        "budget": -0.3
+      }
     },
     "deception": {
       "title": "Deception: Murder in Hong Kong",
       "emoji": "🔎",
       "subtitle": "O investigador desconfiado",
       "text": "Você gosta de interpretar pistas, observar comportamentos e descobrir o que as outras pessoas estão tentando esconder. Deception mistura dedução social e investigação, colocando o grupo diante de um mistério em que nem todas as informações são confiáveis.",
-      "position": {"planning": 0.4, "interaction": 1, "complexity": 0.1, "experience": -0.3, "budget": 0.2}
+      "position": {
+        "planning": 0.4436,
+        "interaction": 0.1487,
+        "complexity": 0.2249,
+        "experience": 0.1348,
+        "budget": -1
+      }
     },
     "slay_the_spire": {
       "title": "Slay the Spire: The Board Game",
       "emoji": "🗡️",
       "subtitle": "O construtor de baralhos",
       "text": "Você gosta de experimentar combinações, aperfeiçoar estratégias e enfrentar desafios que se desenvolvem ao longo de uma aventura. Slay the Spire transforma a construção de baralhos em uma jornada cooperativa cheia de escolhas, riscos e possibilidades.",
-      "position": {"planning": 0.8, "interaction": 0.6, "complexity": 0.8, "experience": 0.9, "budget": 1}
+      "position": {
+        "planning": 0.0739,
+        "interaction": 0.4851,
+        "complexity": 0.3389,
+        "experience": 0.1471,
+        "budget": 0.2
+      }
     },
     "the_resistance": {
       "title": "The Resistance",
       "emoji": "🎭",
       "subtitle": "O agente infiltrado",
       "text": "Você gosta de blefe, suspeitas e conversas em que cada palavra pode mudar o rumo da partida. The Resistance coloca um grupo diante de missões secretas, com identidades ocultas e decisões coletivas que dependem da confiança entre os jogadores.",
-      "position": {"planning": 0.2, "interaction": 1, "complexity": -0.2, "experience": -0.7, "budget": -0.6}
+      "position": {
+        "planning": 0.1451,
+        "interaction": 0.3925,
+        "complexity": -0.037,
+        "experience": 0.3106,
+        "budget": 0.8941
+      }
     },
     "magical_athlete": {
       "title": "Magical Athlete",
       "emoji": "🏇",
       "subtitle": "O treinador do caos",
       "text": "Você gosta de competição, personagens imprevisíveis e partidas em que os planos podem mudar a qualquer momento. Magical Athlete coloca corredores com habilidades diferentes em uma disputa caótica, divertida e cheia de interferências entre os participantes.",
-      "position": {"planning": -0.9, "interaction": 0.9, "complexity": -0.8, "experience": -0.7, "budget": 0.1}
+      "position": {
+        "planning": 0.281,
+        "interaction": 0.2994,
+        "complexity": 0.1603,
+        "experience": -0.0553,
+        "budget": 0.2
+      }
     },
     "root": {
       "title": "Root",
       "emoji": "🦊",
       "subtitle": "O comandante da floresta",
       "text": "Você gosta de disputas estratégicas em que cada participante joga de maneira diferente. Root apresenta facções assimétricas, objetivos próprios e uma disputa constante pelo controle da floresta. Aprender o jogo é também aprender a entender os planos de quem está sentado à sua frente.",
-      "position": {"planning": 1, "interaction": 1, "complexity": 1, "experience": 0.7, "budget": 0.8}
+      "position": {
+        "planning": 0.1454,
+        "interaction": 0.4455,
+        "complexity": 0.1043,
+        "experience": -0.0329,
+        "budget": -1
+      }
     },
     "blood_on_the_clocktower": {
       "title": "Blood on the Clocktower",
       "emoji": "🩸",
       "subtitle": "O mestre da desconfiança",
       "text": "Você gosta de histórias coletivas, dedução social e situações em que ninguém tem todas as respostas. Blood on the Clocktower transforma uma conversa entre jogadores em um mistério cheio de informações contraditórias, blefes e reviravoltas. Aqui, até quem sai da disputa continua fazendo parte da experiência.",
-      "position": {"planning": 0.4, "interaction": 1, "complexity": 0.8, "experience": 0.8, "budget": 1}
+      "position": {
+        "planning": 0.3745,
+        "interaction": 0.2677,
+        "complexity": 0.6265,
+        "experience": 0.2128,
+        "budget": -0.3
+      }
     }
   }
 }
