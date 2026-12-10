@@ -78,6 +78,78 @@ test('limita explicitamente a enumeração de caminhos', () => {
     assert.throws(() => QuizAnalysis.analyze(data), /limite de 20000 caminhos/);
 });
 
+test('rebalanceamento pode amostrar caminhos grandes sem mudar a análise exata', () => {
+    const data = clone(pointsQuiz);
+    data.questions = Array.from({ length: 16 }, (_, index) => ({
+        question: `Pergunta ${index}`,
+        answers: index === 0
+            ? [{ text: 'Salta', points: { b: 1 }, nextQuestion: 'q15' }, { text: 'Segue', points: { a: 1 } }]
+            : [{ text: 'Um', points: {} }, { text: 'Dois', points: {} }]
+    }));
+    assert.throws(() => QuizAnalysis.rebalance(data), /limite de 20000 caminhos/);
+    const run = () => {
+        let stop = false;
+        return QuizAnalysis.rebalance(data, {
+            allowSampling: true,
+            shouldStop: () => stop,
+            onProgress: () => { stop = true; }
+        });
+    };
+    const result = run();
+    assert.equal(result.sampled, true);
+    assert.equal(result.timedOut, true);
+    assert.equal(result.before.total, 2000);
+    assert.ok(result.before.counts.b <= 5, 'caminhos finais devem ter pesos iguais, mesmo com saltos');
+    assert.deepEqual(run().before.counts, result.before.counts);
+});
+
+test('amostragem não oculta ciclos mesmo fora dos primeiros caminhos', () => {
+    const data = clone(pointsQuiz);
+    data.questions = Array.from({ length: 16 }, () => ({
+        question: 'Escolha',
+        answers: [{ text: 'Um', points: {} }, { text: 'Dois', points: {} }]
+    }));
+    data.questions[0].answers[1].nextQuestion = 'q0';
+    assert.throws(() => QuizAnalysis.rebalance(data, { allowSampling: true }), /ciclos/);
+});
+
+test('uma melhoria amostrada pode ser oferecida com resultados não observados', () => {
+    const data = clone(pointsQuiz);
+    data.descriptions.c = { title: 'C' };
+    data.questions[0].answers.forEach(answer => { answer.points.c = -100; });
+    data.questions.push(...Array.from({ length: 14 }, () => ({
+        question: 'Escolha',
+        answers: [{ text: 'Um', points: {} }, { text: 'Dois', points: {} }]
+    })));
+    let stop = false;
+    const result = QuizAnalysis.rebalance(data, {
+        allowSampling: true,
+        shouldStop: () => stop,
+        onProgress: evaluations => { if (evaluations >= 30) stop = true; }
+    });
+    assert.equal(result.status, 'changed');
+    assert.equal(result.sampled, true);
+    assert.deepEqual(result.after.missing, ['c']);
+    assert.ok(result.after.imbalance < result.before.imbalance);
+});
+
+test('quizzes por eixos também usam amostragem e respeitam a interrupção', () => {
+    const data = clone(require('../../quizzes/quizEstiloAventura.json'));
+    const originalQuestions = clone(data.questions);
+    data.questions = Array.from({ length: 15 }, (_, index) =>
+        clone(originalQuestions[index % originalQuestions.length]));
+    let stop = false;
+    const result = QuizAnalysis.rebalance(data, {
+        allowSampling: true,
+        shouldStop: () => stop,
+        onProgress: () => { stop = true; }
+    });
+    assert.equal(result.sampled, true);
+    assert.equal(result.timedOut, true);
+    assert.equal(result.before.total, 2000);
+    assert.equal(result.after.total, 2000);
+});
+
 test('rebalanceamento de pontos é determinístico, melhora a distribuição e não modifica a entrada', () => {
     const data = clone(pointsQuiz);
     const original = JSON.stringify(data);

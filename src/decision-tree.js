@@ -14,6 +14,7 @@ const quizState = {
 let questionTransitionTimer = null;
 let rebalanceProposal = null;
 let rebalanceWorker = null;
+let rebalanceTimer = null;
 
 const statisticsViews = {
     points: {
@@ -720,6 +721,10 @@ function toggleQuizSelection() {
 }
 
 function clearRebalanceResults() {
+    if (rebalanceTimer !== null) {
+        clearTimeout(rebalanceTimer);
+        rebalanceTimer = null;
+    }
     if (rebalanceWorker) {
         rebalanceWorker.terminate();
         rebalanceWorker = null;
@@ -743,6 +748,11 @@ function rebalanceCurrentQuiz() {
         return;
     }
 
+    const seconds = Number(document.getElementById('rebalance-time-limit').value);
+    if (!Number.isInteger(seconds) || seconds < 1 || seconds > 300) {
+        message.textContent = 'Informe um tempo inteiro entre 1 e 300 segundos.';
+        return;
+    }
     let worker;
     try {
         worker = new Worker('src/rebalance-worker.js');
@@ -756,6 +766,10 @@ function rebalanceCurrentQuiz() {
     message.textContent = 'Buscando uma proposta de rebalanceamento...';
     const quizData = quizState.sourceQuiz;
     const finish = () => {
+        if (rebalanceTimer !== null) {
+            clearTimeout(rebalanceTimer);
+            rebalanceTimer = null;
+        }
         worker.terminate();
         rebalanceWorker = null;
         document.getElementById('rebalance-button').disabled = false;
@@ -783,8 +797,13 @@ function rebalanceCurrentQuiz() {
         finish();
         message.textContent = `Não foi possível rebalancear: ${event.message || 'erro ao executar a busca.'}`;
     };
+    rebalanceTimer = setTimeout(() => {
+        if (rebalanceWorker !== worker) return;
+        finish();
+        message.textContent = 'Tempo máximo atingido antes de concluir uma proposta. Tente aumentar o limite.';
+    }, seconds * 1000);
     try {
-        worker.postMessage(quizData);
+        worker.postMessage({ quiz: quizData, timeLimitMs: seconds * 1000 });
     } catch (error) {
         finish();
         message.textContent = `Não foi possível iniciar o rebalanceamento: ${error.message}`;
@@ -794,7 +813,9 @@ function rebalanceCurrentQuiz() {
 function displayRebalanceResults(quizData, result) {
     const message = document.getElementById('rebalance-message');
     if (result.status === 'not_found') {
-        message.textContent = 'Nenhuma proposta completa encontrada. A tabela mostra a melhor tentativa, que não pode ser baixada porque nem todos os resultados são alcançáveis.';
+        message.textContent = result.sampled
+            ? 'Nenhuma proposta completa encontrada. Alguns resultados não apareceram na amostra; isso não prova que sejam inalcançáveis. A tentativa não pode ser baixada.'
+            : 'Nenhuma proposta completa encontrada. A tabela mostra a melhor tentativa, que não pode ser baixada porque nem todos os resultados são alcançáveis.';
     } else if (result.status === 'unchanged') {
         message.textContent = 'Nenhuma melhoria encontrada. O quiz já está tão equilibrado quanto a busca conseguiu encontrar.';
     } else {
@@ -802,13 +823,18 @@ function displayRebalanceResults(quizData, result) {
         rebalanceProposal = result.quiz;
         const issueUrl = 'https://github.com/lucianowxc/quizzes/issues/new?template=rebalancear-quiz.yml';
         const quizReference = quizState.sourceFile || quizData.title;
-        document.getElementById('rebalance-issue').href = `${issueUrl}&title=${encodeURIComponent(`[Rebalanceamento] ${quizData.title}`)}&quiz=${encodeURIComponent(quizReference)}`;
+        const analysisType = result.sampled ? 'Amostragem: cobertura completa não comprovada' : 'Análise exata dos caminhos';
+        document.getElementById('rebalance-issue').href = `${issueUrl}&title=${encodeURIComponent(`[Rebalanceamento] ${quizData.title}`)}&quiz=${encodeURIComponent(quizReference)}&analise=${encodeURIComponent(analysisType)}`;
         document.getElementById('rebalance-actions').classList.remove('hidden');
     }
 
+    document.getElementById('rebalance-notice').textContent = result.sampled
+        ? 'Estimativa baseada em amostra aleatória de caminhos finais, com reposição. A cobertura completa dos resultados não foi comprovada.' +
+            (result.after.missing.length ? ' Alguns resultados não apareceram na amostra.' : '')
+        : 'Análise exata dos caminhos finais.';
     document.getElementById('rebalance-summary').textContent =
-        `${result.before.total} caminhos. Busca: ${result.evaluations}/${result.maxEvaluations} avaliações.` +
-        (result.evaluations === result.maxEvaluations ? ' Limite atingido.' : '');
+        `${result.before.total} ${result.sampled ? 'caminhos amostrados' : 'caminhos'}. Busca: ${result.evaluations}/${result.maxEvaluations} avaliações.` +
+        (result.timedOut ? ' Busca encerrada ao se aproximar do limite de tempo.' : result.evaluations === result.maxEvaluations ? ' Limite de avaliações atingido.' : '');
     const tableBody = document.getElementById('rebalance-results');
     const formatCount = (count, total) => `${count} (${(count / total * 100).toFixed(2)}%)`;
     for (const key of Object.keys(quizData.descriptions)) {

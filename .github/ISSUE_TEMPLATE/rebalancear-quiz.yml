@@ -15,6 +15,13 @@ body:
       placeholder: quizzes/quizExemplo.json
     validations:
       required: true
+  - type: input
+    id: analise
+    attributes:
+      label: Tipo de análise
+      description: Informe se a proposta foi baseada em amostragem ou em análise exata.
+    validations:
+      required: true
   - type: textarea
     id: proposal
     attributes:

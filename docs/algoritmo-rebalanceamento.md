@@ -78,15 +78,7 @@ Para cada eixo, o algoritmo encontra o maior valor absoluto presente nas respost
 
 ## Segurança da proposta
 
-Uma proposta só é oferecida ou gravada quando:
-
-- o JSON continua válido;
-- todos os valores estão em `[-1, 1]`;
-- nenhum eixo omitido é criado;
-- todos os resultados são alcançáveis;
-- a proposta melhora a distribuição ou recupera cobertura.
-
-A ferramenta continua sendo heurística. Não altera o arquivo original no modo de prévia e permite baixar ou gravar uma proposta separadamente para revisão.
+O JSON da proposta é validado, as posições e contribuições dos eixos permanecem em `[-1, 1]` e nenhum eixo omitido é criado. Na análise exata, uma proposta só é oferecida quando todos os resultados são alcançáveis. A ferramenta é heurística e não altera o arquivo original no modo de prévia.
 
 ## Quizzes tradicionais por pontos
 
@@ -102,5 +94,13 @@ objetivo =
 
 Primeiro, o descenso por coordenadas testa ajustes de -0,1, +0,1, -0,2 e +0,2 e aceita melhorias. Ele usa no máximo metade do orçamento de avaliações, reservando o restante para recozimento simulado. A segunda fase altera uma contribuição por vez, com passos aleatórios limitados; pode aceitar estados iguais ou piores para atravessar platôs e escapar de mínimos locais. A temperatura diminui ao longo dessa fase e a seed fixa torna a busca reproduzível.
 
-A melhor distribuição encontrada é guardada separadamente do estado corrente, inclusive durante movimentos temporariamente piores. Se ela não melhorar o quiz original, nada é oferecido; se ainda houver resultados inalcançáveis, a melhor tentativa é exibida sem download. A busca termina ao atingir uma distribuição perfeitamente uniforme ou o limite de até 3.000 avaliações, reduzido para quizzes com muitos caminhos. Ela não garante o ótimo global.
+A melhor distribuição encontrada é guardada separadamente do estado corrente, inclusive durante movimentos temporariamente piores. Se ela não melhorar o quiz original, nada é oferecido; na análise exata, se ainda houver resultados inalcançáveis, a tentativa é exibida sem download. A busca termina ao atingir uma distribuição perfeitamente uniforme ou o limite de até 3.000 avaliações, reduzido para quizzes com muitos caminhos. Ela não garante o ótimo global.
+
+## Tempo e amostragem na página
+
+O rebalanceamento da página roda em segundo plano com limite configurável de 1 a 300 segundos, inicialmente 30. A busca tenta retornar o resultado disponível antes do prazo; se não conseguir concluir uma análise, o processamento é encerrado e nenhum arquivo é oferecido. O tempo efetivo pode variar conforme o dispositivo.
+
+Até 20.000 caminhos finais são enumerados exatamente. Acima desse limite, a página usa uma amostra de 2.000 caminhos finais, escolhidos uniformemente com reposição e seed fixa. Nos quizzes com ramificações, a escolha considera quantos caminhos finais existem após cada alternativa, para não favorecer ramificações mais curtas. A mesma amostra é usada para comparar todas as propostas.
+
+As contagens e porcentagens da amostra são estimativas, não totais exatos. Uma proposta com melhor distribuição na amostra pode ser baixada mesmo que alguns resultados não apareçam nela; isso não comprova cobertura completa nem demonstra que resultados ausentes sejam impossíveis. O formulário de issue identifica propostas amostradas para revisão. A análise de combinações e a ferramenta de linha de comando mantêm o limite exato de 20.000 caminhos.
 

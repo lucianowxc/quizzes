@@ -1,6 +1,9 @@
 const QuizAnalysis = (() => {
     const core = typeof module !== 'undefined' && module.exports ? require('./quiz-core.js') : QuizCore;
     const MAX_PATHS = 20000;
+    const SAMPLE_SIZE = 2000;
+
+    class PathLimitError extends Error {}
 
     function enumeratePaths(data) {
         core.createQuiz(data).validate();
@@ -11,7 +14,7 @@ const QuizAnalysis = (() => {
             if (state.index >= data.questions.length) {
                 paths.push({ answers: state.answers, indices: state.indices });
                 if (paths.length > MAX_PATHS) {
-                    throw new Error(`A análise excede o limite de ${MAX_PATHS} caminhos.`);
+                    throw new PathLimitError(`A análise excede o limite de ${MAX_PATHS} caminhos.`);
                 }
                 continue;
             }
@@ -100,7 +103,69 @@ const QuizAnalysis = (() => {
         };
     }
 
-    function rebalanceAxesHybrid(data, paths, before, onProgress) {
+    function samplePaths(data, shouldStop) {
+        const questions = data.questions;
+        const counts = new Map();
+        const visiting = new Set();
+        const targets = questions.map((question, index) => question.answers.map(answer => {
+            const target = answer.nextQuestion
+                ? questions.findIndex((q, i) => (q.id || `q${i}`) === answer.nextQuestion)
+                : -1;
+            return target === -1 ? index + 1 : target;
+        }));
+        function countPaths(index) {
+            if (shouldStop()) throw new Error('Tempo esgotado durante a preparação da amostra.');
+            if (index >= questions.length) return 1n;
+            if (visiting.has(index)) throw new Error('Não é possível analisar um quiz com ciclos nas perguntas.');
+            if (counts.has(index)) return counts.get(index);
+            visiting.add(index);
+            const count = targets[index].reduce((sum, target) => sum + countPaths(target), 0n);
+            visiting.delete(index);
+            counts.set(index, count);
+            return count;
+        }
+        countPaths(0);
+        const random = createSeededRandom(0x5ad30c1);
+        function randomBelow(limit) {
+            if (limit === 1n) return 0n;
+            const bits = (limit - 1n).toString(2).length;
+            const mask = (1n << BigInt(bits)) - 1n;
+            let value;
+            do {
+                if (shouldStop()) throw new Error('Tempo esgotado durante a preparação da amostra.');
+                value = 0n;
+                for (let i = 0; i < bits; i += 32) {
+                    value = (value << 32n) | BigInt(Math.floor(random() * 0x100000000));
+                }
+                value &= mask;
+            } while (value >= limit);
+            return value;
+        }
+        const paths = [];
+        for (let i = 0; i < SAMPLE_SIZE; i++) {
+            if (shouldStop()) throw new Error('Tempo esgotado durante a preparação da amostra.');
+            const answers = [];
+            const indices = [];
+            let index = 0;
+            while (index < questions.length) {
+                let choice = randomBelow(counts.get(index));
+                let answerIndex = 0;
+                for (; answerIndex < targets[index].length; answerIndex++) {
+                    const target = targets[index][answerIndex];
+                    const count = target >= questions.length ? 1n : counts.get(target);
+                    if (choice < count) break;
+                    choice -= count;
+                }
+                answers[index] = answerIndex;
+                indices.push(index);
+                index = targets[index][answerIndex];
+            }
+            paths.push({ answers, indices });
+        }
+        return paths;
+    }
+
+    function rebalanceAxesHybrid(data, paths, before, onProgress, shouldStop) {
         let copy = JSON.parse(JSON.stringify(data));
         const maxEvaluations = Math.min(3000, Math.max(1, Math.floor(2000000 / paths.length)));
         const resultKeys = Object.keys(copy.descriptions);
@@ -144,6 +209,7 @@ const QuizAnalysis = (() => {
         const axes = Object.keys(copy.axes);
         const profiles = [];
         for (const path of paths) {
+            if (shouldStop()) return { quiz: data, analysis: before, evaluations, maxEvaluations, timedOut: true };
             const sums = Object.fromEntries(axes.map(axis => [axis, 0]));
             const counts = Object.fromEntries(axes.map(axis => [axis, 0]));
             for (let questionIndex = 0; questionIndex < copy.questions.length; questionIndex++) {
@@ -163,6 +229,7 @@ const QuizAnalysis = (() => {
 
         const centroids = [Object.fromEntries(axes.map(axis => [axis, profiles[0][axis]]))];
         while (centroids.length < resultKeys.length) {
+            if (shouldStop()) return { quiz: data, analysis: before, evaluations, maxEvaluations, timedOut: true };
             let farthestProfile = profiles[0];
             let farthestDistance = -1;
             for (const profile of profiles) {
@@ -176,6 +243,7 @@ const QuizAnalysis = (() => {
         }
 
         for (let iteration = 0; iteration < 12; iteration++) {
+            if (shouldStop()) return { quiz: data, analysis: before, evaluations, maxEvaluations, timedOut: true };
             const groups = centroids.map(() => []);
             for (const profile of profiles) {
                 let nearestIndex = 0;
@@ -211,14 +279,15 @@ const QuizAnalysis = (() => {
         current = analyze(copy, paths);
         score = objective(current);
 
-        for (let pass = 0; pass < 3 && evaluations < maxEvaluations; pass++) {
+        for (let pass = 0; pass < 3 && evaluations < maxEvaluations && !shouldStop(); pass++) {
             for (const variable of variables) {
+                if (shouldStop()) break;
                 const old = variable.values[variable.key];
                 let bestCandidate = old;
                 let bestScore = score;
                 let bestAnalysis = current;
                 for (const adjustment of [-0.2, -0.1, -0.05, 0.05, 0.1, 0.2]) {
-                    if (evaluations >= maxEvaluations) break;
+                    if (evaluations >= maxEvaluations || shouldStop()) break;
                     const candidate = Number((old + adjustment).toFixed(4));
                     if (candidate < -1 || candidate > 1 ||
                         (answerVariables.includes(variable) &&
@@ -247,7 +316,7 @@ const QuizAnalysis = (() => {
         const random = createSeededRandom(0x5ad30c1);
 
         let annealingEvaluations = 0;
-        while (evaluations < maxEvaluations) {
+        while (evaluations < maxEvaluations && !shouldStop()) {
             const variable = variables[Math.floor(random() * variables.length)];
             const old = variable.values[variable.key];
             const adjustment = (random() < 0.5 ? -1 : 1) *
@@ -277,10 +346,10 @@ const QuizAnalysis = (() => {
         }
 
         core.createQuiz(copy).validate();
-        return { quiz: copy, analysis: current, evaluations, maxEvaluations };
+        return { quiz: copy, analysis: current, evaluations, maxEvaluations, timedOut: shouldStop() };
     }
 
-    function rebalancePointsHybrid(data, paths, before, onProgress) {
+    function rebalancePointsHybrid(data, paths, before, onProgress, shouldStop) {
         const copy = JSON.parse(JSON.stringify(data));
         const maxEvaluations = Math.min(3000, Math.max(1, Math.floor(2000000 / paths.length)));
         const resultKeys = Object.keys(copy.descriptions);
@@ -328,10 +397,11 @@ const QuizAnalysis = (() => {
 
         const coordinateLimit = Math.ceil(maxEvaluations / 2);
         let improved = true;
-        while (improved && evaluations < coordinateLimit && bestScore > 0) {
+        while (improved && evaluations < coordinateLimit && bestScore > 0 && !shouldStop()) {
             improved = false;
             for (const variable of variables) {
                 for (const adjustment of [-0.1, 0.1, -0.2, 0.2]) {
+                    if (shouldStop()) break;
                     const old = variable.values[variable.key] ?? 0;
                     const candidate = Number((old + adjustment).toFixed(4));
                     if (!valid(variable, candidate)) continue;
@@ -343,7 +413,7 @@ const QuizAnalysis = (() => {
                     } else {
                         setValue(variable, old);
                     }
-                    if (evaluations >= coordinateLimit || bestScore === 0) break;
+                    if (evaluations >= coordinateLimit || bestScore === 0 || shouldStop()) break;
                 }
                 if (evaluations >= coordinateLimit || bestScore === 0) break;
             }
@@ -351,7 +421,7 @@ const QuizAnalysis = (() => {
 
         const random = createSeededRandom(0x5ad30c1);
         const annealingStart = evaluations;
-        while (evaluations < maxEvaluations && bestScore > 0) {
+        while (evaluations < maxEvaluations && bestScore > 0 && !shouldStop()) {
             const variable = variables[Math.floor(random() * variables.length)];
             const old = variable.values[variable.key] ?? 0;
             const lower = variable.original < 0 ? variable.original - 0.2 : Math.max(0, variable.original - 0.2);
@@ -369,13 +439,23 @@ const QuizAnalysis = (() => {
                 setValue(variable, old);
             }
         }
-        return { quiz: bestQuiz, analysis: best, evaluations, maxEvaluations };
+        return { quiz: bestQuiz, analysis: best, evaluations, maxEvaluations, timedOut: shouldStop() };
     }
 
     function rebalance(data, options = {}) {
         core.createQuiz(data).validate();
-        const paths = enumeratePaths(data);
-        if (paths.length < Object.keys(data.descriptions).length) {
+        const shouldStop = options.shouldStop || (() => false);
+        let paths;
+        let sampled = false;
+        try {
+            paths = enumeratePaths(data);
+        } catch (error) {
+            if (!(error instanceof PathLimitError) || !options.allowSampling) throw error;
+            paths = samplePaths(data, shouldStop);
+            sampled = true;
+        }
+        if (shouldStop()) throw new Error('Tempo esgotado antes da análise inicial.');
+        if (!sampled && paths.length < Object.keys(data.descriptions).length) {
             throw new Error('Há menos caminhos finais que resultados; não é possível alcançar todos.');
         }
         let copy = JSON.parse(JSON.stringify(data));
@@ -384,29 +464,37 @@ const QuizAnalysis = (() => {
         const type = core.getQuizType(copy);
         let evaluations = 0;
         let maxEvaluations;
+        let timedOut;
 
         if (type === 'axes') {
-            const hybrid = rebalanceAxesHybrid(copy, paths, before, options.onProgress);
+            const hybrid = rebalanceAxesHybrid(copy, paths, before, options.onProgress, shouldStop);
             current = hybrid.analysis;
             copy = hybrid.quiz;
             evaluations = hybrid.evaluations;
             maxEvaluations = hybrid.maxEvaluations;
+            timedOut = hybrid.timedOut;
         } else {
-            const hybrid = rebalancePointsHybrid(copy, paths, before, options.onProgress);
+            const hybrid = rebalancePointsHybrid(copy, paths, before, options.onProgress, shouldStop);
             current = hybrid.analysis;
             copy = hybrid.quiz;
             evaluations = hybrid.evaluations;
             maxEvaluations = hybrid.maxEvaluations;
+            timedOut = hybrid.timedOut;
         }
-        if (current.missing.length) {
-            return { status: 'not_found', before, after: current, evaluations, maxEvaluations };
+        if (sampled && (current.missing.length > before.missing.length ||
+            (current.missing.length === before.missing.length && current.imbalance >= before.imbalance))) {
+            copy = JSON.parse(JSON.stringify(data));
+            current = before;
+        }
+        if (current.missing.length && (!sampled || JSON.stringify(copy) === JSON.stringify(data))) {
+            return { status: 'not_found', before, after: current, evaluations, maxEvaluations, sampled, timedOut };
         }
         let finalCopy = copy;
         if (options.rescaleAxes) {
             finalCopy = rescaleAxes(copy);
             const afterRescale = analyze(finalCopy, paths);
             if (afterRescale.missing.length) {
-                return { status: 'not_found', before, after: afterRescale, evaluations, maxEvaluations };
+                return { status: 'not_found', before, after: afterRescale, evaluations, maxEvaluations, sampled, timedOut };
             }
         }
         core.createQuiz(finalCopy).validate();
@@ -417,7 +505,9 @@ const QuizAnalysis = (() => {
             before,
             after: options.rescaleAxes ? analyze(finalCopy, paths) : current,
             evaluations,
-            maxEvaluations
+            maxEvaluations,
+            sampled,
+            timedOut
         };
     }
 

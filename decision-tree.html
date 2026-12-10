@@ -62,6 +62,8 @@
             <p>Compare a distribuição dos caminhos antes e depois de buscar uma proposta mais equilibrada. Cada caminho é considerado igualmente; as porcentagens não representam probabilidades de respostas reais.</p>
             <p>Em quizzes por eixos, a busca combina agrupamento de perfis, ajustes de coordenadas e recozimento simulado. Em quizzes por pontos, combina ajustes de pontuação e recozimento simulado. A busca prioriza resultados alcançáveis e uma distribuição mais uniforme, sem garantir uma solução ótima.</p>
             <p><a href="https://github.com/lucianowxc/quizzes/blob/main/docs/algoritmo-rebalanceamento.md" target="_blank" rel="noopener">Leia como funcionam os algoritmos de rebalanceamento</a></p>
+            <label for="rebalance-time-limit">Tempo máximo em segundos (1 a 300):</label>
+            <input id="rebalance-time-limit" type="number" min="1" max="300" step="1" value="30">
             <button id="rebalance-button" class="analysis-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz</button>
         </div>
         <div id="rebalance-section" class="tab-content hidden">
@@ -74,6 +76,7 @@
                 </div>
                 <div id="rebalance-comparison" class="hidden">
                     <h2>Distribuição dos Resultados</h2>
+                    <p id="rebalance-notice"></p>
                     <p id="rebalance-summary"></p>
                     <div class="rebalance-table-wrapper">
                         <table class="results-table">

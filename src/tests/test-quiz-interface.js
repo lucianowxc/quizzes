@@ -57,9 +57,11 @@ function createStatisticsContext() {
         ...Object.fromEntries([
             'rebalance-button', 'rebalance-progress', 'rebalance-progress-bar',
             'rebalance-progress-text', 'rebalance-message', 'rebalance-comparison',
-            'rebalance-actions', 'rebalance-issue', 'rebalance-results', 'rebalance-summary'
+            'rebalance-actions', 'rebalance-issue', 'rebalance-results', 'rebalance-summary',
+            'rebalance-time-limit', 'rebalance-notice'
         ].map(id => [id, element('div')]))
     };
+    elements['rebalance-time-limit'].value = '30';
     const analysisElements = {
         '.progress-fill': { style: {} },
         '.progress-text': { textContent: '' },
@@ -334,7 +336,7 @@ test('análise e rebalanceamento por eixos mostram distribuição sem alterar o 
     worker.onmessage({ data: { type: 'progress', evaluations: 10, maxEvaluations: 3000 } });
     assert.equal(elements['rebalance-progress-bar'].value, 10);
     assert.match(elements['rebalance-progress-text'].textContent, /10 de até 3000/);
-    context.workerQuiz = worker.data;
+    context.workerQuiz = worker.data.quiz;
     const result = vm.runInContext('QuizAnalysis.rebalance(workerQuiz)', context);
     worker.onmessage({ data: { type: 'result', result } });
     assert.equal(alerts.length, 0);
@@ -399,6 +401,41 @@ test('falhas do worker encerram a busca e não disponibilizam proposta', () => {
     assert.equal(elements['rebalance-button'].disabled, false);
     assert.equal(elements['rebalance-actions'].classList.contains('hidden'), true);
     assert.equal(workers[0].terminated, true);
+});
+
+test('proposta amostrada mantém aviso e identifica a issue como estimativa', () => {
+    const { context, elements, workers } = createStatisticsContext();
+    context.rebalanceCurrentQuiz();
+    workers[0].onmessage({ data: { type: 'result', result: {
+        status: 'changed', quiz: context.testQuiz, sampled: true, timedOut: true,
+        before: { total: 2, counts: { explorador: 2, companheiro: 0, contemplativo: 0 } },
+        after: { total: 2, counts: { explorador: 1, companheiro: 1, contemplativo: 0 }, missing: ['contemplativo'] },
+        evaluations: 10, maxEvaluations: 100
+    } } });
+    assert.match(elements['rebalance-notice'].textContent, /cobertura completa.*não foi comprovada/);
+    assert.match(elements['rebalance-notice'].textContent, /não apareceram na amostra/);
+    assert.match(elements['rebalance-summary'].textContent, /caminhos amostrados.*limite de tempo/);
+    assert.equal(elements['rebalance-actions'].classList.contains('hidden'), false);
+    assert.match(decodeURIComponent(elements['rebalance-issue'].href), /Amostragem: cobertura completa não comprovada/);
+});
+
+test('tempo inválido é rejeitado e o limite encerra o worker sem proposta', () => {
+    const { context, elements, workers } = createStatisticsContext();
+    elements['rebalance-time-limit'].value = '0';
+    context.rebalanceCurrentQuiz();
+    assert.match(elements['rebalance-message'].textContent, /entre 1 e 300/);
+    assert.equal(workers.length, 0);
+
+    let timer;
+    context.setTimeout = (callback, delay) => { timer = callback; assert.equal(delay, 1000); return 42; };
+    context.clearTimeout = () => {};
+    elements['rebalance-time-limit'].value = '1';
+    context.rebalanceCurrentQuiz();
+    assert.equal(workers[0].data.timeLimitMs, 1000);
+    timer();
+    assert.equal(workers[0].terminated, true);
+    assert.match(elements['rebalance-message'].textContent, /Tempo máximo atingido/);
+    assert.equal(elements['rebalance-actions'].classList.contains('hidden'), true);
 });
 
 test('rebalanceamento preserva perguntas que originalmente não tinham ID, mesmo após reiniciar', () => {
