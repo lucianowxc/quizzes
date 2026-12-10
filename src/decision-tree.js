@@ -27,7 +27,7 @@ function handleFileUpload(event) {
         const reader = new FileReader();
         reader.onload = function(event) {
             try {
-                const quizData = parseQuizJson(event.target.result);
+                const quizData = QuizCore.parseQuizJson(event.target.result);
                 initializeQuiz(quizData);
             } catch (error) {
                 alert(`Não foi possível carregar o quiz: ${error.message}`);
@@ -38,35 +38,6 @@ function handleFileUpload(event) {
     } else {
         alert('Por favor, selecione um arquivo JSON.');
     }
-}
-
-function parseQuizJson(contents) {
-    const data = JSON.parse(contents);
-    const descriptions = data?.descriptions;
-    const resultKeys = new Set(
-        descriptions && typeof descriptions === 'object' && !Array.isArray(descriptions)
-            ? Object.keys(descriptions)
-            : []
-    );
-    const validDescriptions = resultKeys.size > 0 && [...resultKeys].every(key =>
-        descriptions[key] && typeof descriptions[key].title === 'string'
-    );
-    const validQuestions = Array.isArray(data?.questions) && data.questions.length > 0 &&
-        data.questions.every(question =>
-            question && typeof question.question === 'string' && Array.isArray(question.answers) &&
-            question.answers.length > 0 && question.answers.every(answer =>
-                answer && typeof answer.text === 'string' && answer.points &&
-                typeof answer.points === 'object' && !Array.isArray(answer.points) &&
-                Object.entries(answer.points).every(([key, points]) =>
-                    resultKeys.has(key) && Number.isFinite(points)
-                )
-            )
-        );
-
-    if (!data || typeof data.title !== 'string' || !validDescriptions || !validQuestions) {
-        throw new Error('O arquivo não tem a estrutura esperada de um quiz.');
-    }
-    return data;
 }
 
 async function loadQuizList() {
@@ -258,21 +229,7 @@ function previousQuestion(quizData) {
 }
 
 function recalculateScores(quizData) {
-    // Reset scores
-    quizState.scores = Object.keys(quizData.descriptions).reduce((acc, key) => {
-        acc[key] = 0;
-        return acc;
-    }, {});
-
-    quizState.questionHistory.forEach(questionIndex => {
-        const answerIndex = quizState.selectedAnswers[questionIndex];
-        if (answerIndex === undefined) return;
-        const points = quizData.questions[questionIndex].answers[answerIndex].points;
-        for (const key in points) {
-            quizState.scores[key] = (quizState.scores[key] || 0) + points[key];
-        }
-    });
-
+    quizState.scores = QuizCore.calculateScores(quizData, quizState.selectedAnswers, quizState.questionHistory);
     updateScoreBars();
 }
 

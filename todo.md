@@ -2,18 +2,18 @@
 
 ## 🐛 Bugs (atacar primeiro)
 
-- [ ] **`script.js` carregado duas vezes no `index.html`**
-  - Remover a tag `<script src="script.js">` do `<head>` (linha 7)
+- [ ] **`src/quiz-app.js` carregado duas vezes no `index.html`**
+  - Remover a tag `<script src="src/quiz-app.js">` do `<head>` (linha 7)
   - Manter apenas a que está antes do `</body>`
   - _Risco atual: `DOMContentLoaded` dispara em duplicata, podendo causar comportamento imprevisível_
 
 - [ ] **Dark mode via JS é frágil**
-  - Remover a função `updateDarkModeStyles()` e todas as suas chamadas em `script.js`
+  - Remover a função `updateDarkModeStyles()` e todas as suas chamadas em `src/`
   - Substituir todas as regras `.elemento.dark-mode { }` no CSS por `body.dark-mode .elemento { }`
   - _Resultado: dark mode propaga automaticamente para elementos criados dinamicamente_
 
 - [ ] **`previousQuestion` em `decision-tree.js` ignora branching**
-  - Substituir `currentQuestionIndex--` por uma lógica de histórico como já existe em `script.js` (`questionHistory`)
+  - Substituir `currentQuestionIndex--` por uma lógica de histórico como já existe em `src/quiz-game.js` (`questionHistory`)
   - _Risco atual: em quizzes com branching, "Anterior" volta para a pergunta errada_
 
 ---
@@ -33,7 +33,7 @@
     `"${quizData.questions.length} perguntas, ${Object.keys(quizData.descriptions).length} resultados possíveis"`
   - Ou adicionar suporte a campo `listDescription` dedicado no JSON do quiz
 
-- [ ] **`updateProgress()` definida mas nunca chamada em `script.js`**
+- [ ] **`updateProgress()` definida mas nunca chamada em `src/quiz-game.js`**
   - Chamar `updateProgress()` dentro de `showQuestion()`
   - Ou remover a função se não for usar
 
@@ -41,14 +41,14 @@
 
 ## 🧹 Organização
 
-- [ ] **Duplicação entre `script.js` e `decision-tree.js`**
+- [ ] **Duplicação entre `src/quiz-game.js` e `src/decision-tree.js`**
   - Criar `quiz-utils.js` com as funções compartilhadas:
     - `generateQuestionIds(quizData)`
     - `getQuestionIndexById(quizData, id)`
     - lógica de branching do `selectAnswer`
   - Importar nos dois arquivos com `<script src="quiz-utils.js">`
 
-- [ ] **Variáveis globais em `script.js`**
+- [ ] **Variáveis globais em `src/quiz-app.js`**
   - Agrupar `quizData`, `currentQuestionIndex`, `scores`, `selectedAnswers`, `questionHistory` em um objeto `quizState`, igual ao padrão já adotado em `decision-tree.js`
 
 - [ ] **`sendSuggestion` tenta anexar arquivo via `mailto:`**

@@ -7,7 +7,7 @@
  * novos quizzes ao quizList.json baseado em metadados do JSON
  * 
  * Uso:
- *   node scripts/auto-add-quiz.js quizzes/meuQuiz.json
+ *   node tools/auto-add-quiz.js quizzes/meuQuiz.json
  */
 
 const fs = require('fs');
@@ -29,7 +29,7 @@ function log(msg, color = 'reset') {
 const quizFile = process.argv[2];
 
 if (!quizFile) {
-  log('❌ Uso: node scripts/auto-add-quiz.js quizzes/meuQuiz.json', 'red');
+  log('❌ Uso: node tools/auto-add-quiz.js quizzes/meuQuiz.json', 'red');
   process.exit(1);
 }
 

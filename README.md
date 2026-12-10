@@ -8,5 +8,14 @@
 
 - [Acesse aqui os quizzes!](https://lucianowxc.github.io/quizzes/)
 
+## Organização do código
+
+- `index.html` e `decision-tree.html` ficam na raiz para preservar os endereços do site; JavaScript e CSS ficam em `src/`.
+- `src/quiz-core.js` reúne a validação dos quizzes enviados por arquivo e o cálculo de pontuação usado pelas interfaces.
+- `src/quiz-app.js` inicializa a interface principal; `src/quiz-list.js`, `src/quiz-game.js`, `src/quiz-result.js`, `src/quiz-settings.js` e `src/quiz-sharing.js` organizam suas funcionalidades.
+- `src/decision-tree.js` controla a interface de análise. As duas páginas carregam `src/quiz-core.js` antes dos scripts de interface; a interface principal carrega `src/quiz-app.js` por último.
+- Ferramentas de desenvolvimento ficam em `tools/`; testes ficam em `src/tests/`.
+- Para executar os testes: `node --test src/tests/test-quiz-*.js`.
+
 Feito por: Luciano Cejnog
 Dezembro/2024

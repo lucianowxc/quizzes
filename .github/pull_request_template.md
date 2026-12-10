@@ -107,7 +107,7 @@ Testei o quiz e recebi: **[Nome do resultado]** 🎉
 
 Para rodar validação local antes de fazer push:
 ```bash
-node scripts/validate-quiz.js quizzes/nomeDoSeuQuiz.json
+node tools/validate-quiz.js quizzes/nomeDoSeuQuiz.json
 ```
 
 ---

@@ -60,7 +60,7 @@ jobs:
             echo "Validando: $FILE"
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             
-            if node scripts/validate-quiz.js "$FILE"; then
+            if node tools/validate-quiz.js "$FILE"; then
               echo "✅ $FILE passou na validação"
             else
               echo "❌ $FILE falhou na validação"
@@ -162,7 +162,7 @@ jobs:
           # Auto-adicionar cada novo quiz
           for FILE in $FILES; do
             echo "Adicionando: $FILE"
-            node scripts/auto-add-quiz.js "$FILE"
+            node tools/auto-add-quiz.js "$FILE"
           done
 
       - name: 📝 Criar/atualizar commit

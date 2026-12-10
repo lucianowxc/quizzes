@@ -4,8 +4,8 @@
  * Quiz Validation Script
  * 
  * Uso:
- *   node scripts/validate-quiz.js quizzes/meuQuiz.json
- *   node scripts/validate-quiz.js quizzes/meuQuiz.json --check-coverage
+ *   node tools/validate-quiz.js quizzes/meuQuiz.json
+ *   node tools/validate-quiz.js quizzes/meuQuiz.json --check-coverage
  * 
  * Validações:
  * - JSON válido
@@ -53,7 +53,7 @@ const filePath = args[0];
 const checkCoverage = args.includes('--check-coverage');
 
 if (!filePath) {
-  error('Uso: node scripts/validate-quiz.js <caminho-do-arquivo.json>');
+  error('Uso: node tools/validate-quiz.js <caminho-do-arquivo.json>');
   process.exit(1);
 }
 
