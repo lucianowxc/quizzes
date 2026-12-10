@@ -38,6 +38,13 @@
             <button id="analysis-tab" class="tab-button" onclick="switchTab('analysis')">Análise de Combinações</button>
             <button id="rebalance-button" class="tab-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz e Baixar</button>
         </div>
+        <section id="rebalance-status" class="rebalance-status hidden" role="status" aria-live="polite">
+            <div>
+                <h2 id="rebalance-status-title"></h2>
+                <pre id="rebalance-status-text"></pre>
+            </div>
+            <button type="button" id="rebalance-status-close" aria-label="Fechar resultado do rebalanceamento">Fechar</button>
+        </section>
         
         <!-- Explicações específicas para cada tab -->
         <div id="interactive-explanation" class="explanation-section">
@@ -51,21 +58,6 @@
             <button id="analysis-button" class="analysis-button" onclick="analyzeAllCombinations(quizState.currentQuiz)">
                 Analisar Todas as Combinações Possíveis
             </button>
-            <details class="rebalance-nerd-details">
-                <summary>Como funciona o rebalanceamento</summary>
-                <p>
-                    Para quizzes por eixos, o algoritmo transforma os caminhos finais em perfis,
-                    inicia os resultados em centróides distribuídos e usa descenso por coordenadas
-                    seguido de recozimento simulado com seed fixa. A função objetivo prioriza cobertura
-                    completa e aproxima a distribuição de resultados da divisão uniforme.
-                </p>
-                <p>
-                    Contribuições das respostas podem mudar em passos de até 0,2 sem inverter seus sinais.
-                    Posições dos resultados são limitadas a <code>[-1, 1]</code>. Uma proposta só é aceita
-                    depois da validação completa de cobertura e estrutura.
-                </p>
-                <p><a href="docs/algoritmo-rebalanceamento.md">Ler a descrição técnica completa em Markdown</a></p>
-            </details>
         </div>
 
         <div id="analysis-section" class="tab-content hidden">
@@ -86,7 +78,7 @@
         </div>
     </div>
     <div class="footer" role="contentinfo">
-        <p>Desenvolvido por: Luciano Cejnog - <a href='https://github.com/lucianowxc/quizzes'>Link do Repositório</a></p>
+        <p>Desenvolvido por: Luciano Cejnog - <a href='https://github.com/lucianowxc/quizzes'>Link do Repositório</a> - <a href="https://github.com/lucianowxc/quizzes/blob/main/prompts.md">Roteiro para criação de quiz no Copilot</a> - <a href="https://github.com/lucianowxc/quizzes/issues/new?template=novo-quiz.yml">Enviar novo quiz</a></p>
     </div>
 </body>
 </html>

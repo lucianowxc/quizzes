@@ -1,0 +1,35 @@
+name: Enviar novo quiz
+description: Envie um quiz para revisão automática por pull request
+title: "[Quiz] "
+labels:
+  - quiz-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este formulário para enviar um quiz JSON válido. Após a revisão automática,
+        uma pull request será criada com o arquivo e a entrada no catálogo.
+  - type: input
+    id: filename
+    attributes:
+      label: Nome do arquivo
+      description: Use o formato quizNomeDoTema.json
+      placeholder: quizTemaIncrivel.json
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Descrição do catálogo
+      description: Frase curta exibida na página inicial
+      placeholder: Descubra qual tema representa sua personalidade!
+    validations:
+      required: true
+  - type: textarea
+    id: quiz_json
+    attributes:
+      label: JSON do quiz
+      description: Cole apenas o objeto JSON completo do quiz
+      render: json
+    validations:
+      required: true

@@ -42,5 +42,17 @@ No terminal, `node tools/rebalance-quiz.js quizzes/nome.json` apresenta uma pré
 
 A descrição técnica completa do algoritmo está em [`docs/algoritmo-rebalanceamento.md`](docs/algoritmo-rebalanceamento.md).
 
+## Envio de quiz por issue
+
+Abra uma issue usando o template **Enviar novo quiz** em `.github/ISSUE_TEMPLATE/novo-quiz.yml`. Informe o nome do arquivo, uma descrição curta e cole o objeto JSON completo.
+
+A Action:
+
+1. importa o JSON da issue;
+2. valida o quiz e a cobertura dos resultados;
+3. adiciona uma entrada em `quizList.json`;
+4. cria uma branch e uma pull request para revisão;
+5. comenta o resultado na issue.
+
 Feito por: Luciano Cejnog
 Dezembro/2024

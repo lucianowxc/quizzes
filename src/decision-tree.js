@@ -731,7 +731,7 @@ function toggleQuizSelection() {
 // Add this new function
 function rebalanceCurrentQuiz() {
     if (!quizState.currentQuiz) {
-        alert('Nenhum quiz carregado para rebalancear.');
+        showRebalanceStatus('Nenhum quiz carregado', 'Selecione ou carregue um quiz antes de rebalancear.', 'warning');
         return;
     }
 
@@ -740,7 +740,7 @@ function rebalanceCurrentQuiz() {
     try {
         result = QuizAnalysis.rebalance(quizData);
     } catch (error) {
-        alert(`Não foi possível rebalancear: ${error.message}`);
+        showRebalanceStatus('Não foi possível rebalancear', error.message, 'warning');
         return;
     }
     const formatCount = count => `${count} (${(count / result.before.total * 100).toFixed(2)}%)`;
@@ -752,22 +752,111 @@ function rebalanceCurrentQuiz() {
         `Busca: ${result.evaluations}/${result.maxEvaluations} avaliações.` +
         (result.evaluations === result.maxEvaluations ? ' Limite atingido.' : '');
     if (result.status === 'not_found') {
-        alert(`${report}\nNão foi encontrada uma proposta com todos os resultados alcançáveis.`);
+        showRebalanceStatus(
+            'Nenhuma proposta completa encontrada',
+            `${report}\n\nNão foi encontrada uma proposta com todos os resultados alcançáveis.`,
+            'warning'
+        );
         return;
     }
     if (result.status === 'unchanged') {
-        alert(`${report}\nNenhuma melhoria foi encontrada.`);
+        showRebalanceStatus('Nenhuma melhoria encontrada', `${report}\n\nO quiz já está tão equilibrado quanto a busca conseguiu encontrar.`, 'neutral');
         return;
     }
-    if (!confirm(`${report}\nBaixar a proposta para revisão?`)) return;
+    showRebalanceDialog(report, result);
+}
 
-    const blob = new Blob([JSON.stringify(result.quiz, null, 2)], { type: 'application/json' });
+function showRebalanceDialog(report, result) {
+    if (!document.body || typeof document.body.appendChild !== 'function') {
+        if (!confirm(`${report}\nBaixar a proposta para revisão?`)) return;
+        downloadRebalanceProposal(result.quiz);
+        return;
+    }
+    const previousDialog = document.querySelector('.rebalance-dialog');
+    if (previousDialog) previousDialog.remove();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'rebalance-dialog-overlay';
+
+    const dialog = document.createElement('section');
+    dialog.className = 'rebalance-dialog';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'rebalance-dialog-title');
+    dialog.innerHTML = `
+        <h2 id="rebalance-dialog-title">Como funciona o rebalanceamento</h2>
+        <p>
+            Em quizzes por eixos, o algoritmo transforma os caminhos finais em perfis,
+            distribui os resultados por centróides, melhora as coordenadas e usa
+            recozimento simulado com seed fixa para escapar de mínimos locais.
+        </p>
+        <p>
+            A função objetivo penaliza resultados inacessíveis e aproxima as contagens
+            da divisão uniforme. Respostas não têm seus sinais invertidos e posições ficam em
+            <code>[-1, 1]</code>.
+        </p>
+        <p><a href="docs/algoritmo-rebalanceamento.md" target="_blank">Ler a descrição técnica completa</a></p>
+        <pre class="rebalance-report">${report.replace(/[&<>"']/g, character => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        })[character])}</pre>
+        <div class="rebalance-dialog-actions">
+            <button type="button" class="rebalance-cancel-button">Cancelar</button>
+            <button type="button" class="rebalance-download-button">Baixar proposta</button>
+        </div>
+    `;
+
+    const close = () => {
+        overlay.remove();
+        document.removeEventListener('keydown', onKeyDown);
+    };
+    const onKeyDown = event => {
+        if (event.key === 'Escape') close();
+    };
+    dialog.querySelector('.rebalance-cancel-button').addEventListener('click', close);
+    dialog.querySelector('.rebalance-download-button').addEventListener('click', () => {
+        close();
+        downloadRebalanceProposal(result.quiz);
+    });
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) close();
+    });
+    document.addEventListener('keydown', onKeyDown);
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+    dialog.querySelector('.rebalance-download-button').focus();
+}
+
+function downloadRebalanceProposal(quiz) {
+    const blob = new Blob([JSON.stringify(quiz, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${quizData.title.replace(/\s+/g, '_')}_rebalanceado.json`;
+    a.download = `${quizState.sourceQuiz.title.replace(/\s+/g, '_')}_rebalanceado.json`;
     a.click();
     URL.revokeObjectURL(url);
 
-    alert('Proposta rebalanceada baixada para revisão.');
+    showRebalanceStatus(
+        'Proposta pronta',
+        'A proposta rebalanceada foi baixada para revisão. O quiz aberto não foi alterado.',
+        'success'
+    );
+}
+
+function showRebalanceStatus(title, text, type = 'neutral') {
+    const status = document.getElementById && document.getElementById('rebalance-status');
+    if (!status) return;
+    const titleElement = document.getElementById('rebalance-status-title');
+    const textElement = document.getElementById('rebalance-status-text');
+    status.className = `rebalance-status ${type}`;
+    status.classList.remove('hidden');
+    if (titleElement) titleElement.textContent = title;
+    if (textElement) textElement.textContent = text;
+    if (!status.dataset.closeBound) {
+        const closeButton = document.getElementById('rebalance-status-close');
+        if (closeButton) closeButton.addEventListener('click', () => {
+            status.classList.add('hidden');
+        });
+        status.dataset.closeBound = 'true';
+    }
+    status.scrollIntoView && status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }

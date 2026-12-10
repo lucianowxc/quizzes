@@ -1,0 +1,92 @@
+name: Importar quiz de issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  import-quiz:
+    if: contains(github.event.issue.labels.*.name, 'quiz-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Importar quiz da issue
+        id: import
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node tools/import-issue-quiz.js
+
+      - name: Validar quiz e catálogo
+        env:
+          QUIZ_FILE: ${{ steps.import.outputs.quiz_file }}
+        run: |
+          set -euo pipefail
+          node tools/validate-quiz.js "$QUIZ_FILE" --check-coverage
+          node -e "
+            const fs = require('fs');
+            const list = JSON.parse(fs.readFileSync('quizList.json', 'utf8'));
+            const entry = list.quizzes[list.quizzes.length - 1];
+            if (!entry || entry.file !== process.env.QUIZ_FILE) process.exit(1);
+          "
+
+      - name: Criar branch e pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUIZ_FILE: ${{ steps.import.outputs.quiz_file }}
+          SLUG: ${{ steps.import.outputs.slug }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          set -euo pipefail
+          branch="quiz/issue-${ISSUE_NUMBER}-${SLUG}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- "$QUIZ_FILE" quizList.json
+          git diff --cached --check
+          git commit -m "Adiciona quiz enviado pela issue #${ISSUE_NUMBER}" \
+            -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git push origin "HEAD:refs/heads/$branch"
+
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Novo quiz: ${ISSUE_TITLE}" \
+            --body "## Novo quiz enviado por issue
+
+          Este PR foi criado automaticamente pela issue ${ISSUE_URL}.
+
+          - Arquivo: \`${QUIZ_FILE}\`
+          - Validação técnica e cobertura executadas
+
+          Revise o conteúdo, o tom e o catálogo antes do merge."
+
+      - name: Comentar sucesso na issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          QUIZ_FILE: ${{ steps.import.outputs.quiz_file }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Quiz recebido e validado. Uma branch e uma pull request foram criadas para revisão: \`${QUIZ_FILE}\`."
+
+      - name: Comentar falha na issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Não foi possível importar o quiz. Verifique o JSON, o nome do arquivo e a cobertura dos resultados nos logs da Action."

@@ -127,25 +127,102 @@ header h1 {
     margin-bottom: 20px;
 }
 
-.rebalance-nerd-details {
-    margin-top: 16px;
-    padding: 12px 16px;
-    border: 1px solid var(--input-border-color);
-    border-radius: 8px;
+.rebalance-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.rebalance-dialog {
+    width: min(680px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 10px;
+    background: var(--background-color);
+    color: var(--font-color);
+    text-align: left;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .rebalance-dialog {
+    background: var(--dark-background-color);
+    color: var(--dark-font-color);
+}
+
+.rebalance-dialog h2 {
+    margin-top: 0;
+}
+
+.rebalance-dialog code {
+    font-family: monospace;
+}
+
+.rebalance-report {
+    max-height: 220px;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.08);
+    white-space: pre-wrap;
     text-align: left;
 }
 
-.rebalance-nerd-details summary {
-    cursor: pointer;
-    font-weight: bold;
+.rebalance-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
 }
 
-.rebalance-nerd-details p {
-    margin: 10px 0 0;
+.rebalance-dialog-actions button {
+    margin-top: 10px;
 }
 
-.rebalance-nerd-details code {
-    font-family: monospace;
+.rebalance-status {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--input-border-color);
+    border-left: 5px solid var(--primary-color);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.04);
+    text-align: left;
+}
+
+.rebalance-status.hidden {
+    display: none;
+}
+
+.rebalance-status.success {
+    border-left-color: #2e7d32;
+}
+
+.rebalance-status.warning {
+    border-left-color: #ef6c00;
+}
+
+.rebalance-status h2 {
+    margin: 0 0 8px;
+}
+
+.rebalance-status pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: inherit;
+}
+
+.rebalance-status button {
+    flex: 0 0 auto;
+    margin-top: 0;
 }
 
 h2 {
