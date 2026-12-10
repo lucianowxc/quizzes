@@ -338,33 +338,33 @@
       "question": "Você está pensando em comprar um jogo novo. Qual seria sua relação com o preço?",
       "answers": [
         {
-          "text": "🪙 Quero gastar pouco. Existem experiências excelentes sem precisar esvaziar a carteira.",
+          "text": "🪙 Quero gastar o mínimo possível; preço baixo é prioridade.",
           "axes": {
             "budget": -1
           }
         },
         {
-          "text": "🛍️ Posso investir um valor moderado se o jogo parecer interessante.",
+          "text": "💸 Prefiro opções econômicas, mas aceito pagar um pouco mais por algo que me interesse.",
           "axes": {
-            "budget": -0.1
+            "budget": -0.5
           }
         },
         {
-          "text": "💎 Aceito pagar mais caro se for um jogo que ofereça bastante conteúdo e rejogabilidade.",
+          "text": "⚖️ Busco um meio-termo: nem muito barato, nem um grande investimento.",
           "axes": {
-            "budget": 0.8
+            "budget": 0
           }
         },
         {
-          "text": "📦 Se a caixa for enorme e vier cheia de componentes, já fico curioso.",
+          "text": "💎 Posso investir mais se o jogo realmente me conquistar.",
+          "axes": {
+            "budget": 0.5
+          }
+        },
+        {
+          "text": "🚀 Preço não é meu principal critério; topo investir bastante em um jogo que quero muito.",
           "axes": {
             "budget": 1
-          }
-        },
-        {
-          "text": "🧠 O preço importa, mas prefiro encontrar algo que combine muito com o meu grupo.",
-          "axes": {
-            "budget": 0.1
           }
         }
       ]
@@ -561,7 +561,7 @@
         "interaction": 0.3205,
         "complexity": 0.5797,
         "experience": 0.2261,
-        "budget": 0.2
+        "budget": -0.5479
       }
     },
     "dune_imperium": {
@@ -574,7 +574,7 @@
         "interaction": 0.5456,
         "complexity": -0.0709,
         "experience": 0.2446,
-        "budget": -1
+        "budget": -0.5844
       }
     },
     "7_wonders_duel": {
@@ -587,7 +587,7 @@
         "interaction": 0.4276,
         "complexity": 0.0224,
         "experience": 0.0671,
-        "budget": 0.9059
+        "budget": -0.9108
       }
     },
     "spirit_island": {
@@ -600,7 +600,7 @@
         "interaction": 0.3984,
         "complexity": 0.5896,
         "experience": 0.148,
-        "budget": -1
+        "budget": -0.2499
       }
     },
     "cascadia": {
@@ -613,7 +613,7 @@
         "interaction": 0.2987,
         "complexity": 0.1422,
         "experience": 0.3596,
-        "budget": 0.2
+        "budget": -0.6706
       }
     },
     "the_crew": {
@@ -626,7 +626,7 @@
         "interaction": 0.41,
         "complexity": 0.5241,
         "experience": -0.0318,
-        "budget": -1
+        "budget": -0.9843
       }
     },
     "ticket_to_ride": {
@@ -639,7 +639,7 @@
         "interaction": 0.3499,
         "complexity": 0.1982,
         "experience": 0.2744,
-        "budget": 0.8537
+        "budget": -0.6936
       }
     },
     "catan": {
@@ -652,7 +652,7 @@
         "interaction": 0.5063,
         "complexity": 0.3661,
         "experience": 0.2182,
-        "budget": 0.8823
+        "budget": -0.6904
       }
     },
     "azul": {
@@ -665,7 +665,7 @@
         "interaction": 0.5403,
         "complexity": -0.1793,
         "experience": 0.1632,
-        "budget": -0.3
+        "budget": -0.78
       }
     },
     "7_wonders": {
@@ -678,7 +678,7 @@
         "interaction": 0.2978,
         "complexity": 0.0934,
         "experience": 0.353,
-        "budget": -0.3
+        "budget": -0.8118
       }
     },
     "pandemic": {
@@ -691,7 +691,7 @@
         "interaction": 0.2647,
         "complexity": 0.5866,
         "experience": 0.3485,
-        "budget": 0.8981
+        "budget": -0.7945
       }
     },
     "carcassonne": {
@@ -704,7 +704,7 @@
         "interaction": 0.5339,
         "complexity": 0.183,
         "experience": 0.3582,
-        "budget": -0.95
+        "budget": -0.8304
       }
     },
     "terraforming_mars": {
@@ -717,7 +717,7 @@
         "interaction": 0.5312,
         "complexity": 0.4078,
         "experience": 0.2636,
-        "budget": -0.3
+        "budget": -0.4817
       }
     },
     "splendor": {
@@ -730,7 +730,7 @@
         "interaction": 0.3509,
         "complexity": 0.3739,
         "experience": 0.257,
-        "budget": -1
+        "budget": -0.7647
       }
     },
     "codenames": {
@@ -743,7 +743,7 @@
         "interaction": 0.3561,
         "complexity": 0.1459,
         "experience": -0.0451,
-        "budget": 0.8816
+        "budget": -0.8556
       }
     },
     "7th_continent": {
@@ -756,7 +756,7 @@
         "interaction": 0.4635,
         "complexity": -0.119,
         "experience": 0.2386,
-        "budget": 0.2
+        "budget": 0.09
       }
     },
     "telestrations": {
@@ -769,7 +769,7 @@
         "interaction": 0.3512,
         "complexity": 0.5897,
         "experience": 0.0698,
-        "budget": 0.9108
+        "budget": -0.8467
       }
     },
     "next_station_london": {
@@ -782,7 +782,7 @@
         "interaction": 0.3274,
         "complexity": 0.273,
         "experience": -0.0388,
-        "budget": -0.3
+        "budget": -0.9866
       }
     },
     "deception": {
@@ -795,7 +795,7 @@
         "interaction": 0.1487,
         "complexity": 0.2249,
         "experience": 0.1348,
-        "budget": -1
+        "budget": -0.7202
       }
     },
     "slay_the_spire": {
@@ -808,7 +808,7 @@
         "interaction": 0.4851,
         "complexity": 0.3389,
         "experience": 0.1471,
-        "budget": 0.2
+        "budget": 0.3331
       }
     },
     "the_resistance": {
@@ -821,7 +821,7 @@
         "interaction": 0.3925,
         "complexity": -0.037,
         "experience": 0.3106,
-        "budget": 0.8941
+        "budget": -1
       }
     },
     "magical_athlete": {
@@ -834,7 +834,7 @@
         "interaction": 0.2994,
         "complexity": 0.1603,
         "experience": -0.0553,
-        "budget": 0.2
+        "budget": -0.5585
       }
     },
     "root": {
@@ -847,7 +847,7 @@
         "interaction": 0.4455,
         "complexity": 0.1043,
         "experience": -0.0329,
-        "budget": -1
+        "budget": -0.1845
       }
     },
     "blood_on_the_clocktower": {
@@ -860,7 +860,7 @@
         "interaction": 0.2677,
         "complexity": 0.6265,
         "experience": 0.2128,
-        "budget": -0.3
+        "budget": 1
       }
     }
   }
