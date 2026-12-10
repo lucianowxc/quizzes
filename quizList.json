@@ -779,6 +779,11 @@
       "name": "Qual sanduíche de metro é você?",
       "file": "quizzes/quizSanduicheMetro.json",
       "description": "Escolha seus ingredientes, decisões e dramas para descobrir qual sanduíche de metro da Padaria Estrela representa você."
+    },
+    {
+      "name": "Qual é o próximo board game que você deveria aprender?",
+      "file": "quizzes/quizTabuleiro.json",
+      "description": "Descubra qual jogo de tabuleiro combina com seu jeito de jogar."
     }
   ]
 }
