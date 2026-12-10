@@ -524,16 +524,48 @@ test('carregador compartilhado preserva validação de eixos e erros de rede', a
     await assert.rejects(loader.fetchQuiz('axes.json'), /Quiz por eixos inválido/);
 });
 
-test('a busca considera título e descrição sem diferenciar maiúsculas', () => {
+test('a busca considera título e descrição sem diferenciar maiúsculas ou acentos', () => {
     const context = createInterfaceContext();
     const quizzes = [
         { name: 'Café', description: 'Um quiz sobre prosa' },
         { name: 'Gatos', description: 'Animais de estimação' }
     ];
 
-    assert.deepEqual(Array.from(context.filterQuizzes(quizzes, 'café')), [quizzes[0]]);
-    assert.deepEqual(Array.from(context.filterQuizzes(quizzes, 'animais')), [quizzes[1]]);
+    assert.deepEqual(Array.from(context.filterQuizzes(quizzes, 'CAFE')), [quizzes[0]]);
+    assert.deepEqual(Array.from(context.filterQuizzes(quizzes, 'ANIMÁIS')), [quizzes[1]]);
+    assert.deepEqual(Array.from(context.filterQuizzes(quizzes, 'estima\u0063\u0327a\u0303o')), [quizzes[1]]);
     assert.equal(context.filterQuizzes(quizzes, 'inexistente').length, 0);
+});
+
+test('voltar à seleção confirma a perda de respostas somente durante o quiz', () => {
+    const context = createInterfaceContext();
+    const elements = Object.fromEntries(['quiz-title', 'quiz', 'quiz-search-container', 'quiz-posts']
+        .map(id => [id, { classList: { remove() {} } }]));
+    context.document.getElementById = id => elements[id];
+    context.document.title = 'Quiz em andamento';
+    context.window.location.pathname = '/quizzes/';
+    context.window.history = { replaceState() {} };
+    let prompts = 0;
+    let confirmed = false;
+    context.confirm = () => { prompts++; return confirmed; };
+    vm.runInContext('loadQuizList = () => {}; updateDarkModeStyles = () => {}; questionHistory = [0];', context);
+
+    context.returnToQuizSelection();
+    assert.equal(prompts, 1);
+    assert.equal(context.document.title, 'Quiz em andamento');
+    assert.deepEqual(Array.from(vm.runInContext('questionHistory', context)), [0]);
+
+    confirmed = true;
+    context.returnToQuizSelection();
+    assert.equal(prompts, 2);
+    assert.equal(context.document.title, 'Quiz de Personalidade');
+    assert.equal(vm.runInContext('questionHistory.length', context), 0);
+
+    confirmed = false;
+    context.returnToQuizSelection();
+    vm.runInContext('questionHistory = [0]; quizResult = {};', context);
+    context.returnToQuizSelection();
+    assert.equal(prompts, 2);
 });
 
 test('a paginação respeita o total de quizzes filtrados', () => {

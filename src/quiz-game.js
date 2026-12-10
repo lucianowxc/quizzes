@@ -74,10 +74,7 @@ function showQuestion() {
     const backButton = document.createElement('button');
     backButton.textContent = '↺ Voltar ao Início';
     backButton.className = 'back-button';
-    backButton.onclick = () => {
-        document.title = 'Quiz de Personalidade'; // Revert page title
-        returnToQuizSelection();
-    };
+    backButton.onclick = () => returnToQuizSelection();
     buttonContainer.appendChild(backButton);
 
     questionContainer.appendChild(buttonContainer);
@@ -171,6 +168,11 @@ function restartQuiz() {
 }
 
 function returnToQuizSelection() {
+    if (!quizResult && questionHistory.length > 0 &&
+        !confirm('Voltar à seleção? Suas respostas serão perdidas.')) {
+        return;
+    }
+    document.title = 'Quiz de Personalidade';
     document.getElementById('quiz-title').textContent = 'Quiz de Personalidade';
     document.getElementById('quiz').innerHTML = '<p>Escolha um dos quizzes abaixo para descobrir mais sobre você!</p>';
     currentQuizFile = ''; // Reset current quiz file

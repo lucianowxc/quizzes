@@ -79,8 +79,10 @@ function prevPage() {
 }
 
 function filterQuizzes(quizzes, search) {
+    const normalizeSearch = text => text.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu, '');
+    const normalizedSearch = normalizeSearch(search);
     return quizzes.filter(quiz =>
-        `${quiz.name} ${quiz.description}`.toLocaleLowerCase('pt-BR').includes(search)
+        normalizeSearch(`${quiz.name} ${quiz.description}`).includes(normalizedSearch)
     );
 }
 
