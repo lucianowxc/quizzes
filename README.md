@@ -12,7 +12,7 @@
 
 - `index.html` e `decision-tree.html` ficam na raiz para preservar os endereços do site; JavaScript e CSS ficam em `src/`.
 - `src/quiz-core.js` seleciona a classe de quiz por meio de `QuizCore.createQuiz(data)`. `src/quiz-points.js` e `src/quiz-axes.js` implementam `validate()` e `calculate(respostas, indicesOpcionais)`; o resultado contém `type`, um `ranking` ordenado e `scores` para pontos ou `profile` para eixos.
-- A navegação, o progresso e o histórico de respostas são compartilhados por ambas as interfaces em `src/quiz-core.js`. Na análise por pontos, `calculateForAnalysis()` preserva a ordem das chaves encontradas e o desempate próprio das estatísticas.
+- A navegação, o progresso e o histórico de respostas são compartilhados por ambas as interfaces em `src/quiz-core.js`. `src/quiz-analysis.js` compartilha a análise de caminhos e o rebalanceamento entre a página e as ferramentas Node.
 - `src/quiz-loader.js` compartilha o carregamento do catálogo e dos quizzes entre as duas páginas.
 - A validação é explícita: chame `validate()` após criar a instância quando necessário. Em quizzes por eixos, `calculate()` exige contribuição para cada eixo; `calculatePartial()` usa zero para eixos sem resposta e informa as contagens em `counts`.
 - `src/quiz-app.js` inicializa a interface principal; `src/quiz-list.js`, `src/quiz-game.js`, `src/quiz-result.js`, `src/quiz-settings.js` e `src/quiz-sharing.js` organizam suas funcionalidades.
@@ -25,7 +25,15 @@
 
 Além dos quizzes de pontuação, o site aceita quizzes com `"type": "axes"`. Veja o exemplo completo em [`quizzes/quizEstiloAventura.json`](quizzes/quizEstiloAventura.json) e as regras de criação em [`prompts.md`](prompts.md#quizzes-por-eixos).
 
-A interface principal apresenta o perfil e o resultado mais próximo. Na página de estatísticas, o quiz interativo mostra o perfil parcial, a variação da última resposta e o resultado mais próximo; eixos sem resposta são tratados como zero. A análise de combinações, o rebalanceamento e a verificação de cobertura do validador ainda não oferecem suporte a esse formato.
+A interface principal apresenta o perfil e o resultado mais próximo. Na página de estatísticas, o quiz interativo mostra o perfil parcial, a variação da última resposta e o resultado mais próximo; eixos sem resposta são tratados como zero.
+
+## Análise e rebalanceamento
+
+A página de estatísticas analisa quizzes por pontos e por eixos, incluindo ramificações. Ela conta caminhos finais, considerando cada caminho igualmente; as porcentagens **não** são previsões de respostas reais. O cálculo e o desempate são os mesmos da interface principal (em empate, a ordem das chaves de `descriptions`). A análise e `node tools/validate-quiz.js quizzes/nome.json --check-coverage` verificam até 20.000 caminhos; se o limite for excedido ou houver ciclo, informam o erro em vez de declarar cobertura.
+
+O botão de rebalanceamento apresenta a distribuição antes e depois e permite baixar a proposta para revisão, sem alterar o quiz carregado. A busca é determinística e limitada a 300 avaliações e aproximadamente 2 milhões de cálculos de caminhos. Ela prioriza resultados alcançáveis e depois a proximidade entre as contagens; ajusta contribuições em passos de 0,1 ou 0,2, no máximo 0,2 em relação ao valor original. Não inverte o sinal de contribuições existentes nem altera eixos omitidos. Em quizzes por pontos, pode acrescentar uma contribuição a um resultado; por eixos, mantém valores entre -1 e 1. É uma heurística: não garante a melhor solução nem que a falta de uma proposta prove impossibilidade. Nenhuma proposta é oferecida se não alcançar todos os resultados ou se não houver melhoria.
+
+No terminal, `node tools/rebalance-quiz.js quizzes/nome.json` apresenta uma prévia; acrescente `--write` para gravar a proposta no arquivo, preservando a formatação fora dos objetos de contribuições alterados. O workflow **Rebalancear quiz** é acionado manualmente pelo GitHub Actions, recebe um caminho `quizzes/nome.json` já versionado, valida o quiz e publica um commit em uma branch `rebalance/...` apenas se houver uma proposta válida. Revise as mudanças antes de integrá-las; o workflow não altera `main` diretamente.
 
 Feito por: Luciano Cejnog
 Dezembro/2024

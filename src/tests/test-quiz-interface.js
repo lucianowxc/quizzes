@@ -24,18 +24,30 @@ function createStatisticsContext() {
     function element(tag) {
         return {
             tag, children: [], textContent: '', attributes: {},
-            set innerHTML(value) { this.children = []; },
+            set innerHTML(value) { this.html = value; this.children = []; },
+            get innerHTML() { return this.html || ''; },
             appendChild(child) { this.children.push(child); },
             append(...children) { this.children.push(...children); },
             setAttribute(key, value) { this.attributes[key] = value; },
+            contains() { return true; },
             querySelector() { return null; }
         };
     }
     const elements = {
         'scores-area': element('div'),
-        'question-area': element('div')
+        'question-area': element('div'),
+        'analysis-results': element('div'),
+        'interactive-description': element('p')
     };
+    const analysisElements = {
+        '.progress-fill': { style: {} },
+        '.progress-text': { textContent: '' },
+        '.results-table tbody': element('tbody'),
+        'h2': { textContent: '' }
+    };
+    elements['analysis-results'].querySelector = selector => analysisElements[selector];
     const alerts = [];
+    const confirmations = [];
     const context = vm.createContext({
         document: {
             addEventListener() {},
@@ -44,23 +56,25 @@ function createStatisticsContext() {
         },
         window: {},
         alert: message => alerts.push(message),
+        confirm: message => { confirmations.push(message); return false; },
         setTimeout,
         clearTimeout
     });
-    for (const file of ['quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-loader.js', 'decision-tree.js']) {
+    for (const file of ['quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-analysis.js', 'quiz-loader.js', 'decision-tree.js']) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
     }
     context.testQuiz = JSON.parse(fs.readFileSync(path.join(__dirname, '../../quizzes/quizEstiloAventura.json'), 'utf8'));
     vm.runInContext(`
         QuizCore.generateQuestionIds(testQuiz);
         quizState.currentQuiz = testQuiz;
+        quizState.sourceQuiz = JSON.parse(JSON.stringify(testQuiz));
         quizState.activeQuiz = QuizCore.createQuiz(testQuiz);
         quizState.format = 'axes';
         showQuestion = () => {};
         showResult = () => {};
         statisticsViews.axes.initialize(testQuiz);
     `, context);
-    return { context, elements, alerts };
+    return { context, elements, alerts, confirmations, analysisElements };
 }
 
 test('estatísticas de eixos mostram posição, última mudança e resultado parcial ao avançar e voltar', () => {
@@ -99,15 +113,31 @@ test('estatísticas por eixos descartam respostas de um caminho abandonado', () 
     assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(quizState.questionHistory)', context)), [0]);
 });
 
-test('análise e rebalanceamento rejeitam quizzes por eixos até serem suportados', () => {
-    const { context, alerts } = createStatisticsContext();
+test('análise e rebalanceamento por eixos mostram distribuição sem alterar o quiz', () => {
+    const { context, alerts, confirmations, analysisElements } = createStatisticsContext();
+    const original = JSON.stringify(context.testQuiz);
     context.analyzeAllCombinations(context.testQuiz);
-    context.switchTab('analysis');
+    assert.match(analysisElements['.progress-text'].textContent, /16 de 16 caminhos/);
+    assert.match(analysisElements['.results-table tbody'].innerHTML, /Companheiro de jornada/);
     context.rebalanceCurrentQuiz();
-    assert.equal(alerts.length, 3);
-    assert.match(alerts[0], /análise de combinações.*não está disponível/i);
-    assert.match(alerts[1], /análise de combinações.*não está disponível/i);
-    assert.match(alerts[2], /rebalanceamento.*não está disponível/i);
+    assert.equal(alerts.length, 0);
+    assert.match(confirmations[0], /16 caminhos/);
+    assert.match(confirmations[0], /Explorador.*4 \(25\.00%\) → 5 \(31\.25%\)/);
+    assert.equal(JSON.stringify(context.testQuiz), original);
+});
+
+test('rebalanceamento preserva perguntas que originalmente não tinham ID, mesmo após reiniciar', () => {
+    const { context } = createStatisticsContext();
+    context.inputQuiz = JSON.parse(JSON.stringify(context.testQuiz));
+    context.inputQuiz.questions.forEach(question => { delete question.id; });
+    vm.runInContext(`
+        statisticsViews.axes.initialize = () => {};
+        switchTab = () => {};
+        initializeQuiz(inputQuiz);
+        resetQuiz();
+    `, context);
+    assert.ok(context.inputQuiz.questions.every(question => question.id));
+    assert.ok(vm.runInContext('quizState.sourceQuiz.questions.every(question => !question.id)', context));
 });
 
 test('carregador compartilhado preserva validação de eixos e erros de rede', async () => {

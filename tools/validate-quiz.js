@@ -18,6 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const QuizCore = require('../src/quiz-core.js');
+const QuizAnalysis = require('../src/quiz-analysis.js');
 
 // Cores para terminal
 const colors = {
@@ -46,6 +47,20 @@ function warning(message) {
 
 function info(message) {
   log(`ℹ️  ${message}`, 'blue');
+}
+
+function validateCoverage(data) {
+  info('\n🌳 Analisando cobertura de resultados...');
+  try {
+    const analysis = QuizAnalysis.analyze(data);
+    for (const key of analysis.missing) error(`Resultado "${key}" é inalcançável`);
+    if (analysis.missing.length) return false;
+    success(`Todos os resultados são alcançáveis em ${analysis.total} caminhos`);
+    return true;
+  } catch (err) {
+    error(`Não foi possível verificar a cobertura: ${err.message}`);
+    return false;
+  }
 }
 
 // Parse arguments
@@ -81,10 +96,7 @@ try {
 try {
   if (QuizCore.getQuizType(quizData) === 'axes') {
     QuizCore.createQuiz(quizData).validate();
-    if (checkCoverage) {
-      error('A verificação de cobertura de resultados ainda não oferece suporte a quizzes por eixos.');
-      process.exit(1);
-    }
+    if (checkCoverage && !validateCoverage(quizData)) process.exit(1);
     success('Quiz por eixos validado.');
     process.exit(0);
   }
@@ -295,56 +307,8 @@ if (descriptionsValid) {
 // 6. COBERTURA DE RESULTADOS (Opcional)
 // ============================================================================
 if (checkCoverage) {
-  info('\n🌳 Analisando cobertura de resultados...');
-  
-  const resultScores = {};
-  resultKeys.forEach(key => {
-    resultScores[key] = 0;
-  });
-
-  // Gerar todas as combinações de respostas e calcular scores
-  function generateCombinations(questionIdx = 0, currentScores = {}) {
-    if (questionIdx === quizData.questions.length) {
-      // Registrar combinação
-      for (const key in currentScores) {
-        resultScores[key] = Math.max(resultScores[key], currentScores[key]);
-      }
-      return;
-    }
-
-    const q = quizData.questions[questionIdx];
-    q.answers.forEach(a => {
-      const newScores = { ...currentScores };
-      for (const key in a.points) {
-        newScores[key] = (newScores[key] || 0) + a.points[key];
-      }
-      generateCombinations(questionIdx + 1, newScores);
-    });
-  }
-
-  // Limitar a combinações se for muito grande
-  const totalCombinations = quizData.questions.reduce((acc, q) => acc * q.answers.length, 1);
-  if (totalCombinations > 100000) {
-    warning(`Muitas combinações (${totalCombinations}). Pulando análise de cobertura.`);
-  } else {
-    generateCombinations();
-    
-    // Verificar se todos os resultados são alcançáveis
-    let allReachable = true;
-    for (const key of resultKeys) {
-      if (resultScores[key] === 0) {
-        error(`Resultado "${key}" pode ser inalcançável`);
-        allReachable = false;
-      }
-    }
-    
-    if (allReachable) {
-      success('Todos os resultados são alcançáveis');
-      validationsPassed++;
-    } else {
-      validationsFailed++;
-    }
-  }
+  if (validateCoverage(quizData)) validationsPassed++;
+  else validationsFailed++;
 }
 
 // ============================================================================

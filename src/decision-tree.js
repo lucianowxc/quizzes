@@ -4,6 +4,7 @@ const quizState = {
     selectedAnswers: [],
     questionHistory: [],
     currentQuiz: null,
+    sourceQuiz: null,
     activeQuiz: null,
     format: null,
     result: null
@@ -18,7 +19,7 @@ const statisticsViews = {
             displayScoreBars(quizData);
         },
         update(quizData) {
-            quizState.scores = quizState.activeQuiz.calculate(quizState.selectedAnswers, quizState.questionHistory).scores;
+            quizState.scores = quizState.activeQuiz.calculate(quizState.selectedAnswers).scores;
             updateScoreBars();
         },
         showResult: showPointsResult
@@ -28,7 +29,7 @@ const statisticsViews = {
             this.update(quizData);
         },
         update(quizData) {
-            quizState.result = quizState.activeQuiz.calculatePartial(quizState.selectedAnswers, quizState.questionHistory);
+            quizState.result = quizState.activeQuiz.calculatePartial(quizState.selectedAnswers);
             displayAxisProfile(quizData);
         },
         showResult: showAxesResult
@@ -109,6 +110,7 @@ function loadSelectedQuiz() {
         quizState.selectedAnswers = [];
         quizState.questionHistory = [];
         quizState.currentQuiz = null;
+        quizState.sourceQuiz = null;
         quizState.activeQuiz = null;
         quizState.format = null;
         quizState.result = null;
@@ -129,6 +131,9 @@ async function loadQuiz(file) {
 }
 
 function initializeQuiz(quizData) {
+    if (quizState.currentQuiz !== quizData) {
+        quizState.sourceQuiz = JSON.parse(JSON.stringify(quizData));
+    }
     QuizCore.generateQuestionIds(quizData);
     clearQuestionTransition();
     quizState.currentQuestionIndex = 0;
@@ -141,9 +146,6 @@ function initializeQuiz(quizData) {
     quizState.scores = {};
 
     const axesQuiz = quizState.format === 'axes';
-    document.getElementById('analysis-tab').disabled = axesQuiz;
-    document.getElementById('rebalance-button').disabled = axesQuiz;
-    document.getElementById('axes-analysis-notice').classList.toggle('hidden', !axesQuiz);
     document.getElementById('interactive-description').textContent = axesQuiz
         ? 'Responda ao quiz, acompanhe o perfil nos eixos e altere respostas anteriores.'
         : 'Responda ao quiz, veja a pontuação em tempo real e altere respostas anteriores.';
@@ -305,7 +307,7 @@ function displayAxisProfile(quizData, isFinal = false) {
 
     const history = quizState.questionHistory;
     const previous = history.length
-        ? quizState.activeQuiz.calculatePartial(quizState.selectedAnswers, history.slice(0, -1))
+        ? quizState.activeQuiz.calculatePartial(quizState.selectedAnswers, history.slice(0, -1).sort((a, b) => a - b))
         : null;
     if (previous) {
         const lastQuestion = document.createElement('p');
@@ -358,7 +360,7 @@ function showResult(quizData) {
 }
 
 function showAxesResult(quizData) {
-    quizState.result = quizState.activeQuiz.calculate(quizState.selectedAnswers, quizState.questionHistory);
+    quizState.result = quizState.activeQuiz.calculate(quizState.selectedAnswers);
     const questionArea = document.getElementById('question-area');
     questionArea.innerHTML = '';
     const resultKey = quizState.result.ranking[0].key;
@@ -395,9 +397,7 @@ function showPointsResult(quizData) {
     scoresArea.innerHTML = '';
 
     // Encontrar o resultado com maior pontuação
-    const result = Object.keys(quizState.scores).reduce((a, b) => 
-        quizState.scores[a] > quizState.scores[b] ? a : b
-    );
+    const result = quizState.activeQuiz.calculate(quizState.selectedAnswers).ranking[0].key;
     const { emoji, title, subtitle, text } = quizData.descriptions[result];
 
     // Calcular porcentagens finais
@@ -478,6 +478,7 @@ function returnToQuizSelection() {
     quizState.selectedAnswers = [];
     quizState.questionHistory = [];
     quizState.currentQuiz = null;
+    quizState.sourceQuiz = null;
     quizState.activeQuiz = null;
     quizState.format = null;
     quizState.result = null;
@@ -501,46 +502,26 @@ const analysisCache = new Map();
 
 function analyzeAllCombinations(quizData) {
     if (!quizData) return;
-    if (QuizCore.getQuizType(quizData) === 'axes') {
-        alert('A análise de combinações ainda não está disponível para quizzes por eixos.');
+    const analysisResults = document.getElementById('analysis-results');
+    const quizId = JSON.stringify(quizData);
+    if (analysisCache.has(quizId)) {
+        displayCachedAnalysis(quizData, analysisCache.get(quizId));
         return;
     }
 
-    if (quizData.questions.length > 10) {
-        alert('A análise é complexa e pode demorar devido ao grande número de perguntas.');
-    }
-    
-    const analysisResults = document.getElementById('analysis-results');
-    
-    // ✨ FASE 2: Calcular combinações reais (branching vs linear)
-    const hasBranching = QuizCore.hasBranching(quizData);
-    let totalCombinations;
-    let combinationType = 'lineares';
-    
-    if (hasBranching) {
-        // Para branching, estimamos o máximo (pode ser menor)
-        totalCombinations = quizData.questions.reduce((acc, q) => acc * q.answers.length, 1);
-        combinationType = 'possíveis (branching detectado)';
-    } else {
-        totalCombinations = quizData.questions.reduce((acc, q) => acc * q.answers.length, 1);
-    }
-    
-    const quizId = quizData.title;
-    if (analysisCache.has(quizId)) {
-        const cachedData = analysisCache.get(quizId);
-        if (shouldUseCache(cachedData, quizState.selectedAnswers)) {
-            displayCachedAnalysis(quizData, cachedData);
-            return;
-        }
+    let paths;
+    try {
+        paths = QuizAnalysis.enumeratePaths(quizData);
+    } catch (error) {
+        analysisResults.textContent = `Não foi possível analisar o quiz: ${error.message}`;
+        return;
     }
 
-    // Estrutura de cache simplificada
     const cacheData = {
-        resultCounts: {},
-        totalCombinations: 0,
-        resultsByPath: new Map(),
-        timestamp: Date.now(),
-        hasBranching: hasBranching
+        resultCounts: Object.fromEntries(Object.keys(quizData.descriptions).map(key => [key, 0])),
+        totalCombinations: paths.length,
+        examples: {},
+        timestamp: Date.now()
     };
 
     analysisResults.innerHTML = `
@@ -550,7 +531,7 @@ function analyzeAllCombinations(quizData) {
                 <div class="progress-bar">
                     <div class="progress-fill"></div>
                 </div>
-                <p class="progress-text">0 de ${totalCombinations} combinações ${combinationType} analisadas (0%)</p>
+                <p class="progress-text">0 de ${paths.length} caminhos analisados (0%)</p>
             </div>
             <table class="results-table">
                 <thead>
@@ -571,59 +552,35 @@ function analyzeAllCombinations(quizData) {
     const progressText = analysisResults.querySelector('.progress-text');
     const tableBody = analysisResults.querySelector('.results-table tbody');
 
-    const resultCounts = {};
-    Object.keys(quizData.descriptions).forEach(key => {
-        resultCounts[key] = 0;
-    });
-
-    const combinations = getCombinations(quizData);
     const quiz = QuizCore.createQuiz(quizData);
-    const chunkSize = 500; // Aumentado devido à menor necessidade de memória
+    const chunkSize = 500;
     let processed = 0;
 
-    // ✨ FASE 2: Usar comprimento real de caminhos (não teórico)
-    const actualTotalCombinations = combinations.length;
-    cacheData.totalCombinations = actualTotalCombinations;
-
     function processChunk() {
-        const chunk = combinations.slice(processed, processed + chunkSize);
-        
-        chunk.forEach(combination => {
-            const combinationKey = combination.join(',');
-            const scores = quiz.calculateForAnalysis(combination);
-            const result = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
-            
-            resultCounts[result]++;
-            cacheData.resultsByPath.set(combinationKey, result);
+        if (quizState.currentQuiz !== quizData || !analysisResults.contains(progressText)) return;
+        const chunk = paths.slice(processed, processed + chunkSize);
+        chunk.forEach(path => {
+            const result = QuizAnalysis.evaluatePath(quiz, path);
+            cacheData.resultCounts[result]++;
+            if (!Object.hasOwn(cacheData.examples, result)) cacheData.examples[result] = path;
         });
 
         processed += chunk.length;
-        
-        const progress = (processed / actualTotalCombinations) * 100;
+        const progress = (processed / paths.length) * 100;
         progressFill.style.width = `${progress}%`;
-        progressText.textContent = `${processed} de ${actualTotalCombinations} combinações ${combinationType} analisadas (${Math.round(progress)}%)`;
+        progressText.textContent = `${processed} de ${paths.length} caminhos analisados (${Math.round(progress)}%)`;
 
-        updateResultsTable(quizData, resultCounts, processed, tableBody, cacheData.resultsByPath);
+        updateResultsTable(quizData, cacheData.resultCounts, processed, tableBody, cacheData.examples);
 
-        if (processed < actualTotalCombinations) {
+        if (processed < paths.length) {
             setTimeout(processChunk, 0);
         } else {
-            cacheData.resultCounts = { ...resultCounts };
+            analysisResults.querySelector('h2').textContent = 'Análise do Quiz';
             analysisCache.set(quizId, cacheData);
         }
     }
 
     processChunk();
-}
-
-// Nova função para verificar se devemos usar o cache
-function shouldUseCache(cachedData, currentAnswers) {
-    // Se não temos respostas selecionadas, sempre use o cache
-    if (!currentAnswers || currentAnswers.length === 0) return true;
-    
-    // Verifica se temos um caminho parcial que corresponde às respostas atuais
-    const partialPath = currentAnswers.join(',');
-    return cachedData.resultsByPath.has(partialPath);
 }
 
 // Função modificada para exibir análise em cache
@@ -633,7 +590,7 @@ function displayCachedAnalysis(quizData, cacheData) {
     analysisResults.innerHTML = `
         <div class="analysis-container">
             <h2>Análise do Quiz (Cache Otimizado)</h2>
-            <p>Análise baseada em ${cacheData.totalCombinations} combinações possíveis</p>
+            <p>Análise baseada em ${cacheData.totalCombinations} caminhos finais, igualmente considerados; não são probabilidades de respostas reais.</p>
             <p>Cache atualizado em: ${new Date(cacheData.timestamp).toLocaleString()}</p>
             <table class="results-table">
                 <thead>
@@ -651,15 +608,15 @@ function displayCachedAnalysis(quizData, cacheData) {
     `;
 
     const tableBody = analysisResults.querySelector('.results-table tbody');
-    updateResultsTable(quizData, cacheData.resultCounts, cacheData.totalCombinations, tableBody, cacheData.resultsByPath);
+    updateResultsTable(quizData, cacheData.resultCounts, cacheData.totalCombinations, tableBody, cacheData.examples);
 }
 
-function updateResultsTable(quizData, resultCounts, totalProcessed, tableBody, resultsByPath) {
+function updateResultsTable(quizData, resultCounts, totalProcessed, tableBody, examples) {
     // Criar array de resultados com suas contagens para ordenação
     const sortedResults = Object.keys(resultCounts)
         .map(result => {
             // Encontrar o primeiro caminho que leva a este resultado
-            const path = findFirstPathToResult(result, quizData, resultsByPath);
+            const path = examples[result];
             const pathDescription = path ? formatPath(path, quizData) : "Caminho não encontrado";
             
             return {
@@ -686,170 +643,17 @@ function updateResultsTable(quizData, resultCounts, totalProcessed, tableBody, r
         .join('');
 }
 
-// Função auxiliar para encontrar o primeiro caminho que leva a um resultado
-function findFirstPathToResult(targetResult, quizData, resultsByPath) {
-    for (const [path, result] of resultsByPath) {
-        if (result === targetResult) {
-            return path.split(',').map(Number);
-        }
-    }
-    return null;
-}
-
 // Função auxiliar para formatar o caminho de forma legível
 function formatPath(path, quizData) {
-    return path
-        .map((answerIndex, questionIndex) => {
+    return path.indices
+        .map(questionIndex => {
+            const answerIndex = path.answers[questionIndex];
             const answer = quizData.questions[questionIndex].answers[answerIndex];
             // Extrair emoji se existir (assumindo que está no início do texto)
             const emojiMatch = answer.text.match(/^([\u{1F300}-\u{1F9FF}]|[\u{2700}-\u{27BF}])/u);
-            return emojiMatch ? emojiMatch[0] : `${answerIndex + 1}`;
+            return `Q${questionIndex + 1}: ${emojiMatch ? emojiMatch[0] : answerIndex + 1}`;
         })
         .join(' → ');
-}
-
-function getCombinations(quizData) {
-    // ✨ FASE 2: Detectar se é branching
-    const hasBranching = QuizCore.hasBranching(quizData);
-    
-    if (hasBranching) {
-        // Para branching: explorar recursivamente todos os caminhos possíveis
-        return getPathCombinations(quizData);
-    }
-    
-    // Linear: usar combinações cartesianas
-    const combinations = [];
-    const totalQuestions = quizData.questions.length;
-    const totalCombinations = quizData.questions.reduce((acc, q) => acc * q.answers.length, 1);
-
-    for (let i = 0; i < totalCombinations; i++) {
-        const combination = [];
-        let temp = i;
-        for (let q = 0; q < totalQuestions; q++) {
-            const answerCount = quizData.questions[q].answers.length;
-            combination.push(temp % answerCount);
-            temp = Math.floor(temp / answerCount);
-        }
-        combinations.push(combination);
-    }
-
-    return combinations;
-}
-
-// ✨ FASE 2: Explorar caminhos em branching
-function getPathCombinations(quizData) {
-    const paths = [];
-    
-    function explorePath(questionIndex, answers) {
-        if (questionIndex >= quizData.questions.length) {
-            paths.push([...answers]);
-            return;
-        }
-        
-        const question = quizData.questions[questionIndex];
-        question.answers.forEach((answer, answerIdx) => {
-            answers[questionIndex] = answerIdx;
-            
-            // Se há nextQuestion, pula para ela
-            if (answer.nextQuestion) {
-                const nextIdx = QuizCore.getQuestionIndexById(quizData, answer.nextQuestion);
-                if (nextIdx !== -1) {
-                    explorePath(nextIdx, answers);
-                } else {
-                    explorePath(questionIndex + 1, answers);
-                }
-            } else {
-                explorePath(questionIndex + 1, answers);
-            }
-        });
-    }
-    
-    explorePath(0, []);
-    return paths;
-}
-
-function displayAnalysis(quizData, results) {
-    const container = document.getElementById('quiz-container');
-    const totalCombinations = results.length;
-    const resultCounts = {};
-    const resultPercentages = {};
-
-    // Count occurrences of each result
-    results.forEach(r => {
-        resultCounts[r.result] = (resultCounts[r.result] || 0) + 1;
-    });
-
-    // Calculate percentages
-    Object.keys(resultCounts).forEach(result => {
-        resultPercentages[result] = (resultCounts[result] / totalCombinations * 100).toFixed(2);
-    });
-
-    // Create analysis display
-    const analysisHTML = `
-        <div class="analysis-container">
-            <h2>Análise do Quiz</h2>
-            <p>Total de combinações possíveis: ${totalCombinations}</p>
-            <table class="results-table">
-                <thead>
-                    <tr>
-                        <th>Resultado</th>
-                        <th>Ocorrências</th>
-                        <th>Porcentagem</th>
-                        <th>Exemplo de Caminho</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${Object.keys(resultCounts).map(result => `
-                        <tr>
-                            <td>${quizData.descriptions[result].title} ${quizData.descriptions[result].emoji}</td>
-                            <td>${resultCounts[result]}</td>
-                            <td>${resultPercentages[result]}%</td>
-                            <td class="path-column"><small>${findFirstPathToResult(result, quizData, resultsByPath)}</small></td>
-                        </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-
-            <h3>Todas as Combinações</h3>
-            <div class="combinations-list">
-                ${results.map((r, index) => `
-                    <div class="combination-item">
-                        <strong>Combinação ${index + 1}:</strong>
-                        ${r.combination.map((answer, qIndex) => `
-                            Q${qIndex + 1}: ${quizData.questions[qIndex].answers[answer].text}
-                        `).join(' → ')}
-                        <br>
-                        <strong>Resultado:</strong> ${quizData.descriptions[r.result].title} ${quizData.descriptions[r.result].emoji}
-                    </div>
-                `).join('')}
-            </div>
-            
-            <button onclick="closeAnalysis()" class="close-button">Voltar ao Quiz</button>
-        </div>
-    `;
-
-    // Store current quiz state
-    const currentState = {
-        question: quizState.currentQuestionIndex,
-        scores: {...quizState.scores},
-        answers: [...quizState.selectedAnswers]
-    };
-
-    container.innerHTML = analysisHTML;
-
-    // Add event listener to close button
-    const closeButton = container.querySelector('.close-button');
-    closeButton.onclick = () => {
-        // Restore quiz state
-        quizState.currentQuestionIndex = currentState.question;
-        quizState.scores = currentState.scores;
-        quizState.selectedAnswers = currentState.answers;
-        
-        // Restore quiz display
-        initializeQuiz(quizData);
-        showQuestion(quizData);
-        updateScoreBars();
-    };
 }
 
 // Add this new function
@@ -860,10 +664,6 @@ function closeAnalysis() {
 }
 
 function switchTab(tabName) {
-    if (tabName === 'analysis' && quizState.format === 'axes') {
-        alert('A análise de combinações ainda não está disponível para quizzes por eixos.');
-        return;
-    }
     // Atualizar botões
     const buttons = document.querySelectorAll('.tab-button');
     buttons.forEach(button => {
@@ -928,93 +728,33 @@ function rebalanceCurrentQuiz() {
         return;
     }
 
-    const quizData = quizState.currentQuiz;
-    if (QuizCore.getQuizType(quizData) === 'axes') {
-        alert('O rebalanceamento ainda não está disponível para quizzes por eixos.');
+    const quizData = quizState.sourceQuiz;
+    let result;
+    try {
+        result = QuizAnalysis.rebalance(quizData);
+    } catch (error) {
+        alert(`Não foi possível rebalancear: ${error.message}`);
         return;
     }
-
-    // Função para calcular a média de pontos para cada linha
-    function calculateAverages(quiz) {
-        const averages = {};
-        const count = quiz.questions.length;
-
-        quiz.questions.forEach(question => {
-            question.answers.forEach(answer => {
-                Object.keys(answer.points).forEach(line => {
-                    if (!averages[line]) {
-                        averages[line] = 0;
-                    }
-                    averages[line] += answer.points[line];
-                });
-            });
-        });
-
-        Object.keys(averages).forEach(line => {
-            averages[line] /= count;
-        });
-
-        return averages;
+    const formatCount = count => `${count} (${(count / result.before.total * 100).toFixed(2)}%)`;
+    const distribution = Object.keys(quizData.descriptions).map(key =>
+        `${quizData.descriptions[key].title}: ${formatCount(result.before.counts[key])} → ${formatCount(result.after.counts[key])}`
+    ).join('\n');
+    const report = `${result.before.total} caminhos (não probabilidades reais)\n` +
+        (result.status === 'not_found' ? 'Melhor tentativa, não gravada:\n' : '') + `${distribution}\n` +
+        `Busca: ${result.evaluations}/${result.maxEvaluations} avaliações.` +
+        (result.evaluations === result.maxEvaluations ? ' Limite atingido.' : '');
+    if (result.status === 'not_found') {
+        alert(`${report}\nNão foi encontrada uma proposta com todos os resultados alcançáveis.`);
+        return;
     }
-
-    // Função para ajustar os pontos de cada resposta para equilibrar as médias
-    function adjustPoints(quiz, targetAverage, tolerance = 0.01, maxIterations = 1000) {
-        // Adicionar uma pequena quantidade de pontos a cada linha em todas as respostas
-        const lines = Object.keys(quiz.descriptions);
-        const smallBonus = 0.01; // Pequena quantidade de pontos a ser adicionada
-
-        quiz.questions.forEach(question => {
-            question.answers.forEach(answer => {
-                lines.forEach(line => {
-                    if (!answer.points[line]) {
-                        answer.points[line] = smallBonus;
-                    } else {
-                        answer.points[line] += smallBonus;
-                    }
-                });
-            });
-        });
-
-        for (let iteration = 0; iteration < maxIterations; iteration++) {
-            const averages = calculateAverages(quiz);
-            let allWithinTolerance = true;
-
-            Object.keys(averages).forEach(line => {
-                if (Math.abs(averages[line] - targetAverage) >= tolerance) {
-                    allWithinTolerance = false;
-                }
-            });
-
-            if (allWithinTolerance) {
-                break;
-            }
-
-            quiz.questions.forEach(question => {
-                question.answers.forEach(answer => {
-                    const totalPoints = Object.values(answer.points).reduce((sum, points) => sum + points, 0);
-
-                    Object.keys(answer.points).forEach(line => {
-                        const currentAvg = averages[line];
-                        const adjustmentFactor = currentAvg !== 0 ? targetAverage / currentAvg : 1;
-                        let newPoints = answer.points[line] * adjustmentFactor;
-                        // Normalizar os pontos para manter a soma constante
-                        newPoints *= totalPoints / Object.values(answer.points).reduce((sum, points) => sum + points, 0);
-                        answer.points[line] = parseFloat(newPoints.toFixed(4));
-                    });
-                });
-            });
-        }
-
-        return quiz;
+    if (result.status === 'unchanged') {
+        alert(`${report}\nNenhuma melhoria foi encontrada.`);
+        return;
     }
+    if (!confirm(`${report}\nBaixar a proposta para revisão?`)) return;
 
-    const numLines = Object.keys(quizData.descriptions).length;
-    const targetAverage = 1.0 / numLines;
-
-    const balancedQuiz = adjustPoints(quizData, targetAverage);
-
-    // Permitir download do novo arquivo JSON
-    const blob = new Blob([JSON.stringify(balancedQuiz, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(result.quiz, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1022,5 +762,5 @@ function rebalanceCurrentQuiz() {
     a.click();
     URL.revokeObjectURL(url);
 
-    alert('Quiz rebalanceado e pronto para download.');
+    alert('Proposta rebalanceada baixada para revisão.');
 }

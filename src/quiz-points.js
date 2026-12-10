@@ -38,32 +38,20 @@ class QuizPorPontos {
             return acc;
         }, {});
 
-        this.addPoints(scores, selectedAnswers, questionIndices, false);
+        this.addPoints(scores, selectedAnswers, questionIndices);
         const ranking = Object.entries(scores)
             .map(([key, score]) => ({ key, score }))
             .sort((a, b) => b.score - a.score);
         return { type: 'points', scores, ranking };
     }
 
-    calculateForAnalysis(selectedAnswers) {
-        // Analysis preserves the order of encountered keys for its existing tie-breaking rule.
-        const indices = Array.from(selectedAnswers.keys()).slice(0, this.data.questions.length);
-        const scores = {};
-        this.addPoints(scores, selectedAnswers, indices, true);
-        return scores;
-    }
-
-    addPoints(scores, selectedAnswers, questionIndices, initializeMissing) {
+    addPoints(scores, selectedAnswers, questionIndices) {
         for (const questionIndex of questionIndices) {
             const answerIndex = selectedAnswers[questionIndex];
             if (answerIndex === undefined) continue;
             const points = this.data.questions[questionIndex].answers[answerIndex].points;
             for (const key in points) {
-                if (initializeMissing) {
-                    scores[key] = (scores[key] || 0) + points[key];
-                } else {
-                    scores[key] += points[key];
-                }
+                scores[key] += points[key];
             }
         }
     }

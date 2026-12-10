@@ -42,23 +42,6 @@ test('considera somente as perguntas do histórico informado', () => {
     assert.deepEqual({ ...QuizCore.createQuiz(quiz).calculate(selected, [2, 0, 2]).scores }, { a: 1, b: 4.5 });
 });
 
-test('a análise mantém apenas chaves encontradas e a ordem usada no desempate', () => {
-    const data = {
-        descriptions: { a: {}, b: {}, c: {}, semPontos: {} },
-        questions: [
-            { answers: [{ points: { b: 0, a: -1 } }] },
-            { answers: [{ points: { a: 1, c: 0 } }] }
-        ]
-    };
-    const instance = QuizCore.createQuiz(data);
-    const scores = instance.calculateForAnalysis([0, 0, 0]);
-    assert.deepEqual(scores, { b: 0, a: 0, c: 0 });
-    assert.deepEqual(Object.keys(scores), ['b', 'a', 'c']);
-    assert.equal(Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b), 'c');
-    assert.equal(instance.calculate([0, 0]).ranking[0].key, 'a');
-    assert.deepEqual(instance.calculateForAnalysis([undefined, 0]), { a: 1, c: 0 });
-});
-
 test('navegação compartilhada preserva ramificações, progresso e histórico', () => {
     const data = {
         questions: [
@@ -190,12 +173,12 @@ test('valida cobertura de eixos em ramificações e rejeita ciclos', () => {
     assert.throws(() => QuizCore.createQuiz(branching).validate(), /ciclos/);
 });
 
-test('validador aceita quiz por eixos e informa que cobertura ainda não é suportada', () => {
+test('validador verifica cobertura real de quiz por eixos', () => {
     const validator = path.join(__dirname, '../../tools/validate-quiz.js');
     const file = path.join(__dirname, '../../quizzes/quizEstiloAventura.json');
     const valid = spawnSync(process.execPath, [validator, file], { encoding: 'utf8' });
     assert.equal(valid.status, 0, valid.stdout + valid.stderr);
     const coverage = spawnSync(process.execPath, [validator, file, '--check-coverage'], { encoding: 'utf8' });
-    assert.equal(coverage.status, 1);
-    assert.match(coverage.stdout, /cobertura.*ainda não oferece suporte/);
+    assert.equal(coverage.status, 0, coverage.stdout + coverage.stderr);
+    assert.match(coverage.stdout, /Todos os resultados são alcançáveis em 16 caminhos/);
 });

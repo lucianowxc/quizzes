@@ -10,6 +10,7 @@
     <script src="src/quiz-points.js"></script>
     <script src="src/quiz-axes.js"></script>
     <script src="src/quiz-core.js"></script>
+    <script src="src/quiz-analysis.js"></script>
     <script src="src/quiz-loader.js"></script>
     <script src="src/decision-tree.js"></script>
 </head>
@@ -36,7 +37,6 @@
             <button id="analysis-tab" class="tab-button" onclick="switchTab('analysis')">Análise de Combinações</button>
             <button id="rebalance-button" class="tab-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz e Baixar</button>
         </div>
-        <p id="axes-analysis-notice" class="hidden">A análise de combinações e o rebalanceamento ainda não estão disponíveis para quizzes por eixos.</p>
         
         <!-- Explicações específicas para cada tab -->
         <div id="interactive-explanation" class="explanation-section">
@@ -46,7 +46,7 @@
         
         <div id="analysis-explanation" class="explanation-section hidden">
             <h2>Modo Análise de Combinações</h2>
-            <p>Veja todas as combinações possíveis de respostas e a distribuição dos resultados.</p>
+            <p>Veja os caminhos finais e a distribuição dos resultados. As porcentagens consideram caminhos igualmente, não a probabilidade de respostas reais.</p>
             <button id="analysis-button" class="analysis-button" onclick="analyzeAllCombinations(quizState.currentQuiz)">
                 Analisar Todas as Combinações Possíveis
             </button>

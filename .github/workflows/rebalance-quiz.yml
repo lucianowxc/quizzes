@@ -1,0 +1,46 @@
+name: Rebalancear quiz
+
+on:
+  workflow_dispatch:
+    inputs:
+      quiz:
+        description: 'Arquivo do quiz, por exemplo quizzes/quizEstiloAventura.json'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  rebalance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Validar, rebalancear e criar branch para revisão
+        env:
+          QUIZ_FILE: ${{ inputs.quiz }}
+          BRANCH: rebalance/${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$QUIZ_FILE" =~ ^quizzes/[A-Za-z0-9_-]+\.json$ ]]; then
+            echo "Caminho inválido: use quizzes/nome.json."
+            exit 1
+          fi
+          git ls-files --error-unmatch -- "$QUIZ_FILE" > /dev/null
+          node tools/validate-quiz.js "$QUIZ_FILE"
+          node tools/rebalance-quiz.js "$QUIZ_FILE" --write | tee -a "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- "$QUIZ_FILE"; then
+            echo "Nenhuma alteração para publicar." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node tools/validate-quiz.js "$QUIZ_FILE" --check-coverage
+          git switch -c "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- "$QUIZ_FILE"
+          git commit -m "Rebalancear $QUIZ_FILE" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "Branch criada para revisão: $BRANCH" | tee -a "$GITHUB_STEP_SUMMARY"
