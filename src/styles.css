@@ -127,6 +127,27 @@ header h1 {
     margin-bottom: 20px;
 }
 
+.rebalance-nerd-details {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.rebalance-nerd-details summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.rebalance-nerd-details p {
+    margin: 10px 0 0;
+}
+
+.rebalance-nerd-details code {
+    font-family: monospace;
+}
+
 h2 {
     font-size: 20px;
     color: var(--font-color);

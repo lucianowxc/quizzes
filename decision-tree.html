@@ -51,6 +51,21 @@
             <button id="analysis-button" class="analysis-button" onclick="analyzeAllCombinations(quizState.currentQuiz)">
                 Analisar Todas as Combinações Possíveis
             </button>
+            <details class="rebalance-nerd-details">
+                <summary>Como funciona o rebalanceamento</summary>
+                <p>
+                    Para quizzes por eixos, o algoritmo transforma os caminhos finais em perfis,
+                    inicia os resultados em centróides distribuídos e usa descenso por coordenadas
+                    seguido de recozimento simulado com seed fixa. A função objetivo prioriza cobertura
+                    completa e aproxima a distribuição de resultados da divisão uniforme.
+                </p>
+                <p>
+                    Contribuições das respostas podem mudar em passos de até 0,2 sem inverter seus sinais.
+                    Posições dos resultados são limitadas a <code>[-1, 1]</code>. Uma proposta só é aceita
+                    depois da validação completa de cobertura e estrutura.
+                </p>
+                <p><a href="docs/algoritmo-rebalanceamento.md">Ler a descrição técnica completa em Markdown</a></p>
+            </details>
         </div>
 
         <div id="analysis-section" class="tab-content hidden">

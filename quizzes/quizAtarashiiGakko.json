@@ -44,17 +44,17 @@
     {
       "question": "A diretora entrega um uniforme igual para todo mundo. Qual é a sua primeira reação?",
       "answers": [
-        { "text": "Uso exatamente como veio. Até o casaco precisa passar no teste da etiqueta. 👔", "axes": { "palco": -0.2, "rebeldia": -0.9, "grupo": 0.6, "ritmo": -0.7 } },
-        { "text": "Acerto os detalhes, mas desenho uma entrada dramatúrgica para a troca de uniforme. ✨", "axes": { "palco": 0.8, "rebeldia": 0.2, "grupo": 0.4, "ritmo": -0.3 } },
-        { "text": "Transformo o uniforme em outra coisa e começo uma nova tendência no corredor. 🎭", "axes": { "palco": 0.9, "rebeldia": 0.9, "grupo": 0.2, "ritmo": 0.6 } },
-        { "text": "Pergunto se posso usar meu próprio uniforme. Não precisa ser igual, só precisa fazer sentido. 🪞", "axes": { "palco": 0.1, "rebeldia": 0.7, "grupo": -0.6, "ritmo": 0.2 } }
+        { "text": "Uso exatamente como veio. Até o casaco precisa passar no teste da etiqueta. 👔", "axes": {"palco":-0.4,"rebeldia":-1,"grupo":0.4,"ritmo":-0.9} },
+        { "text": "Acerto os detalhes, mas desenho uma entrada dramatúrgica para a troca de uniforme. ✨", "axes": {"palco":0.6,"rebeldia":0,"grupo":0.35,"ritmo":-0.5} },
+        { "text": "Transformo o uniforme em outra coisa e começo uma nova tendência no corredor. 🎭", "axes": {"palco":0.7,"rebeldia":0.7,"grupo":0.15,"ritmo":0.6} },
+        { "text": "Pergunto se posso usar meu próprio uniforme. Não precisa ser igual, só precisa fazer sentido. 🪞", "axes": {"palco":0.2,"rebeldia":0.75,"grupo":-0.5,"ritmo":0.2} }
       ]
     },
     {
       "question": "No ensaio, o relógio para de funcionar no meio da música. O que acontece?",
       "answers": [
-        { "text": "Continuo no mesmo pulso, olho para os colegas e mantenho todos juntos. 🥁", "axes": { "palco": 0.2, "rebeldia": -0.2, "grupo": 0.9, "ritmo": 0.7 } },
-        { "text": "Anoto a hora em que tudo travou e mando reiniciar o ensaio desde o compasso correto. 📝", "axes": { "palco": -0.3, "rebeldia": -0.6, "grupo": 0.4, "ritmo": -0.9 } },
+        { "text": "Continuo no mesmo pulso, olho para os colegas e mantenho todos juntos. 🥁", "axes": {"palco":0,"rebeldia":-0.25,"grupo":0.9,"ritmo":0.6} },
+        { "text": "Anoto a hora em que tudo travou e mando reiniciar o ensaio desde o compasso correto. 📝", "axes": {"palco":-0.4,"rebeldia":-0.8,"grupo":0.4,"ritmo":-0.9} },
         { "text": "Aproveito para inventar uma pausa absurda e fazer parecer parte da coreografia. 🎪", "axes": { "palco": 1, "rebeldia": 0.8, "grupo": 0.3, "ritmo": 0.9 } },
         { "text": "Assumo o silêncio por três segundos dramáticos e depois improviso o próximo movimento. ⏳", "axes": { "palco": 0.5, "rebeldia": 0.5, "grupo": -0.2, "ritmo": 0.8 } }
       ]
@@ -111,28 +111,28 @@
       "emoji": "🌙",
       "subtitle": "Presença silenciosa, impacto inesperado",
       "text": "Você não precisa ser o barulho maior da sala para mudar a atmosfera dela. Sua força está no timing, na curiosidade e em entrar no momento exato em que todos acham que já descobriram o plano.",
-      "position": { "palco": -0.38, "rebeldia": 0.55, "grupo": 0.18, "ritmo": 0.69 }
+      "position": {"palco":0.0876,"rebeldia":-0.0735,"grupo":0.3171,"ritmo":-0.2228}
     },
     "rin": {
       "title": "Rin",
       "emoji": "🧊",
       "subtitle": "Foco afiado com um sorriso estranho",
       "text": "Você observa antes de agir e prefere controlar o próprio ritmo, mesmo quando tudo ao redor vira bagunça. Quando decide participar, sua precisão e seu humor seco tornam a diferença impossível de ignorar.",
-      "position": { "palco": -0.48, "rebeldia": -0.12, "grupo": -0.22, "ritmo": -0.64 }
+      "position": {"palco":0.4826,"rebeldia":0.4764,"grupo":0.1451,"ritmo":0.3035}
     },
     "kanon": {
       "title": "KANON",
       "emoji": "🧩",
       "subtitle": "Energia coletiva com liberdade própria",
       "text": "Você tem facilidade para criar clima, unir pessoas e transformar um desafio em algo divertido. Mesmo cercado por regras e coreografias, você encontra espaço para manter identidade, leveza e uma ideia própria.",
-      "position": { "palco": 0.12, "rebeldia": 0.48, "grupo": 0.76, "ritmo": -0.46 }
+      "position": {"palco":0.1792,"rebeldia":0.2244,"grupo":0.0424,"ritmo":0.0441}
     },
     "suzuka": {
       "title": "SUZUKA",
       "emoji": "⚡",
       "subtitle": "O centro da cena quando a energia estala",
       "text": "Você combina coragem, intensidade e uma capacidade quase alarmante de ocupar a frente do palco. Sabe liderar sem apagar os outros e encara limites como pequenos obstáculos coreográficos.",
-      "position": { "palco": 0.72, "rebeldia": 0.82, "grupo": 0.64, "ritmo": 0.48 }
+      "position": {"palco":0.3638,"rebeldia":0.2104,"grupo":0.3502,"ritmo":0.0568}
     }
   }
 }

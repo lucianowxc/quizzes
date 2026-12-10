@@ -61,7 +61,7 @@ const QuizAnalysis = (() => {
     }
 
     function rescaleAxes(data) {
-        const copy = JSON.parse(JSON.stringify(data));
+        let copy = JSON.parse(JSON.stringify(data));
         for (const axis of Object.keys(copy.axes)) {
             let maxAbsolute = 0;
             for (const question of copy.questions) {
@@ -90,30 +90,223 @@ const QuizAnalysis = (() => {
         return copy;
     }
 
+    function rebalanceAxesHybrid(data, paths, before) {
+        let copy = JSON.parse(JSON.stringify(data));
+        const maxEvaluations = Math.min(3000, Math.max(1, Math.floor(2000000 / paths.length)));
+        const resultKeys = Object.keys(copy.descriptions);
+        const ideal = paths.length / resultKeys.length;
+        let evaluations = 0;
+        let current = before;
+
+        const objective = analysis => {
+            const missingPenalty = analysis.missing.length * 1000000;
+            const imbalance = resultKeys.reduce((sum, key) =>
+                sum + ((analysis.counts[key] - ideal) / ideal) ** 2, 0);
+            return missingPenalty + imbalance;
+        };
+
+        let score = objective(current);
+        const answerVariables = [];
+        for (const question of copy.questions) {
+            for (const answer of question.answers) {
+                if (!answer.axes) continue;
+                for (const [axis, value] of Object.entries(answer.axes)) {
+                    answerVariables.push({
+                        values: answer.axes,
+                        key: axis,
+                        original: value
+                    });
+                }
+            }
+        }
+        const positionVariables = [];
+        for (const result of Object.values(copy.descriptions)) {
+            for (const [axis, value] of Object.entries(result.position)) {
+                positionVariables.push({
+                    values: result.position,
+                    key: axis,
+                    original: value
+                });
+            }
+        }
+        const variables = [...answerVariables, ...positionVariables];
+
+        const axes = Object.keys(copy.axes);
+        const profiles = [];
+        for (const path of paths) {
+            const sums = Object.fromEntries(axes.map(axis => [axis, 0]));
+            const counts = Object.fromEntries(axes.map(axis => [axis, 0]));
+            for (let questionIndex = 0; questionIndex < copy.questions.length; questionIndex++) {
+                const answerIndex = path.answers[questionIndex];
+                if (answerIndex === undefined) continue;
+                for (const [axis, value] of Object.entries(copy.questions[questionIndex].answers[answerIndex].axes || {})) {
+                    sums[axis] += value;
+                    counts[axis]++;
+                }
+            }
+            profiles.push(Object.fromEntries(axes.map(axis =>
+                [axis, counts[axis] ? sums[axis] / counts[axis] : 0])));
+        }
+
+        const distance = (profile, position) =>
+            axes.reduce((sum, axis) => sum + (profile[axis] - position[axis]) ** 2, 0);
+
+        const centroids = [Object.fromEntries(axes.map(axis => [axis, profiles[0][axis]]))];
+        while (centroids.length < resultKeys.length) {
+            let farthestProfile = profiles[0];
+            let farthestDistance = -1;
+            for (const profile of profiles) {
+                const nearest = Math.min(...centroids.map(centroid => distance(profile, centroid)));
+                if (nearest > farthestDistance) {
+                    farthestDistance = nearest;
+                    farthestProfile = profile;
+                }
+            }
+            centroids.push(Object.fromEntries(axes.map(axis => [axis, farthestProfile[axis]])));
+        }
+
+        for (let iteration = 0; iteration < 12; iteration++) {
+            const groups = centroids.map(() => []);
+            for (const profile of profiles) {
+                let nearestIndex = 0;
+                let nearestDistance = Infinity;
+                centroids.forEach((centroid, index) => {
+                    const candidateDistance = distance(profile, centroid);
+                    if (candidateDistance < nearestDistance) {
+                        nearestDistance = candidateDistance;
+                        nearestIndex = index;
+                    }
+                });
+                groups[nearestIndex].push(profile);
+            }
+            const nextCentroids = centroids.map((centroid, index) => {
+                if (!groups[index].length) return centroid;
+                return Object.fromEntries(axes.map(axis => [
+                    axis,
+                    Math.max(-1, Math.min(1,
+                        groups[index].reduce((sum, profile) => sum + profile[axis], 0) /
+                        groups[index].length))
+                ]));
+            });
+            if (nextCentroids.every((centroid, index) =>
+                axes.every(axis => Math.abs(centroid[axis] - centroids[index][axis]) < 1e-8))) break;
+            nextCentroids.forEach((centroid, index) => centroids[index] = centroid);
+        }
+
+        Object.values(copy.descriptions).forEach((result, index) => {
+            for (const axis of axes) {
+                result.position[axis] = Number(centroids[index][axis].toFixed(4));
+            }
+        });
+        current = analyze(copy, paths);
+        score = objective(current);
+
+        for (let pass = 0; pass < 3 && evaluations < maxEvaluations; pass++) {
+            for (const variable of variables) {
+                const old = variable.values[variable.key];
+                let bestCandidate = old;
+                let bestScore = score;
+                let bestAnalysis = current;
+                for (const adjustment of [-0.2, -0.1, -0.05, 0.05, 0.1, 0.2]) {
+                    if (evaluations >= maxEvaluations) break;
+                    const candidate = Number((old + adjustment).toFixed(4));
+                    if (candidate < -1 || candidate > 1 ||
+                        (answerVariables.includes(variable) &&
+                            Math.abs(candidate - variable.original) > 0.2000000001 ||
+                            ((variable.original > 0 && candidate < 0) ||
+                             (variable.original < 0 && candidate > 0)))) continue;
+                    variable.values[variable.key] = candidate;
+                    evaluations++;
+                    const next = analyze(copy, paths);
+                    const nextScore = objective(next);
+                    if (nextScore < bestScore) {
+                        bestCandidate = candidate;
+                        bestScore = nextScore;
+                        bestAnalysis = next;
+                    }
+                }
+                variable.values[variable.key] = bestCandidate;
+                if (bestCandidate !== old) {
+                    score = bestScore;
+                    current = bestAnalysis;
+                }
+            }
+        }
+
+        let seed = 0x5ad30c1;
+        const random = () => {
+            seed |= 0;
+            seed = seed + 0x6d2b79f5 | 0;
+            let value = Math.imul(seed ^ seed >>> 15, 1 | seed);
+            value = value + Math.imul(value ^ value >>> 7, 61 | value) ^ value;
+            return ((value ^ value >>> 14) >>> 0) / 4294967296;
+        };
+
+        let annealingEvaluations = 0;
+        while (evaluations < maxEvaluations) {
+            const variable = variables[Math.floor(random() * variables.length)];
+            const old = variable.values[variable.key];
+            const adjustment = (random() < 0.5 ? -1 : 1) *
+                (0.05 + random() * 0.15);
+            const candidate = Number((old + adjustment).toFixed(4));
+            if (candidate < -1 || candidate > 1 ||
+                (answerVariables.includes(variable) &&
+                    Math.abs(candidate - variable.original) > 0.2000000001 ||
+                    ((variable.original > 0 && candidate < 0) ||
+                     (variable.original < 0 && candidate > 0)))) continue;
+
+            variable.values[variable.key] = candidate;
+            evaluations++;
+            annealingEvaluations++;
+            const next = analyze(copy, paths);
+            const nextScore = objective(next);
+            const progress = annealingEvaluations / Math.max(1, maxEvaluations);
+            const temperature = 12 * (1 - progress) + 0.5;
+            if (nextScore < score ||
+                (nextScore > score && random() < Math.exp((score - nextScore) / temperature))) {
+                score = nextScore;
+                current = next;
+            } else {
+                variable.values[variable.key] = old;
+            }
+        }
+
+        core.createQuiz(copy).validate();
+        return { quiz: copy, analysis: current, evaluations, maxEvaluations };
+    }
+
     function rebalance(data, options = {}) {
         core.createQuiz(data).validate();
         const paths = enumeratePaths(data);
         if (paths.length < Object.keys(data.descriptions).length) {
             throw new Error('Há menos caminhos finais que resultados; não é possível alcançar todos.');
         }
-        const copy = JSON.parse(JSON.stringify(data));
+        let copy = JSON.parse(JSON.stringify(data));
         const before = analyze(copy, paths);
         let current = before;
         const type = core.getQuizType(copy);
+        let evaluations = 0;
+        let maxEvaluations = Math.min(300, Math.max(1, Math.floor(2000000 / paths.length)));
+
+        if (type === 'axes') {
+            const hybrid = rebalanceAxesHybrid(copy, paths, before);
+            current = hybrid.analysis;
+            copy = hybrid.quiz;
+            evaluations = hybrid.evaluations;
+            maxEvaluations = hybrid.maxEvaluations;
+        } else {
         const variables = [];
         for (const question of copy.questions) {
             for (const answer of question.answers) {
-                const values = type === 'axes' ? answer.axes : answer.points;
+                const values = answer.points;
                 if (!values) continue;
-                const keys = type === 'axes' ? Object.keys(values) : Object.keys(copy.descriptions);
+                const keys = Object.keys(copy.descriptions);
                 for (const key of keys) {
                     const exists = Object.hasOwn(values, key);
                     variables.push({ values, key, exists, original: exists ? values[key] : 0 });
                 }
             }
         }
-        const maxEvaluations = Math.min(300, Math.max(1, Math.floor(2000000 / paths.length)));
-        let evaluations = 0;
         let improved = true;
         while (improved && evaluations < maxEvaluations) {
             improved = false;
@@ -142,6 +335,7 @@ const QuizAnalysis = (() => {
                 }
                 if (evaluations >= maxEvaluations) break;
             }
+        }
         }
         if (current.missing.length) {
             return { status: 'not_found', before, after: current, evaluations, maxEvaluations };

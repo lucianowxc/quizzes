@@ -1,0 +1,88 @@
+# Algoritmo de rebalanceamento de quizzes por eixos
+
+O rebalanceamento busca uma proposta que distribua os caminhos finais de um quiz por eixos de forma mais uniforme entre os resultados, sem alterar perguntas, respostas, textos ou a estrutura do arquivo.
+
+## Objetivo
+
+Para um quiz com `R` resultados e `C` caminhos finais, o ideal é que cada resultado receba aproximadamente `C / R` caminhos.
+
+A busca é feita em duas dimensões:
+
+- posições dos resultados em `descriptions[*].position`;
+- contribuições das respostas em `questions[*].answers[*].axes`.
+
+## Inicialização
+
+Para iniciar longe de um mínimo local, o algoritmo transforma todos os caminhos finais em perfis médios nos eixos disponíveis.
+
+Em seguida:
+
+1. escolhe o primeiro perfil como centro inicial;
+2. acrescenta iterativamente o perfil mais distante dos centros existentes;
+3. agrupa todos os perfis pelos centros;
+4. substitui cada centro pela média dos perfis do grupo;
+5. repete o agrupamento até a estabilização.
+
+Esse procedimento começa com uma distribuição espacialmente ampla dos resultados no espaço dos eixos.
+
+## Função objetivo
+
+Para uma distribuição `contagens`, o objetivo normalizado usa a distância relativa da distribuição perfeita:
+
+```text
+objetivo =
+  Σ ((contagem[r] - C/R) / (C/R))²
+  + 1.000.000 × quantidade_de_resultados_inalcançáveis
+```
+
+A penalidade de cobertura domina a busca. Assim, uma distribuição mais uniforme só é considerada quando todos os resultados continuam alcançáveis.
+
+O algoritmo mantém os pontos da proposta dentro do intervalo `[-1, 1]`. Contribuições positivas e negativas das respostas não são invertidas, e eixos omitidos continuam omitidos.
+
+## Descenso por coordenadas
+
+Depois da inicialização, o algoritmo visita posições e contribuições uma a uma.
+
+Para cada variável:
+
+1. testa ajustes pequenos em torno do valor atual;
+2. calcula a distribuição completa após cada candidato;
+3. avalia a função objetivo;
+4. conserva o melhor candidato.
+
+Isso é repetido em algumas passagens. Cada passagem melhora uma coordenada por vez e evita mudanças simultâneas difíceis de prever.
+
+## Recozimento simulado
+
+O descenso por coordenadas pode ficar preso em mínimos locais. Para escapar deles, o algoritmo usa recozimento simulado com uma sequência pseudoaleatória determinística.
+
+A temperatura começa em um valor moderado e diminui até quase zero. Em cada tentativa:
+
+- escolhe uma variável aleatória;
+- altera seu valor em um passo pequeno;
+- calcula novamente toda a distribuição;
+- aceita o candidato se melhorar o objetivo;
+- pode aceitar temporariamente uma proposta pior conforme a temperatura.
+
+Como a sequência usa uma seed fixa, o resultado é reproduzível.
+
+No estado atual, a busca possui um limite máximo de avaliações e não promete encontrar o ótimo global.
+
+## Reescala opcional
+
+Depois do rebalanceamento, `--rescale` pode ampliar cada eixo separadamente.
+
+Para cada eixo, o algoritmo encontra o maior valor absoluto presente nas respostas ou posições dos resultados e divide todos os valores desse eixo por esse máximo. Assim, o eixo passa a usar a faixa disponível sem alterar sinais, ordem relativa ou proporções.
+
+## Segurança da proposta
+
+Uma proposta só é oferecida ou gravada quando:
+
+- o JSON continua válido;
+- todos os valores estão em `[-1, 1]`;
+- nenhum eixo omitido é criado;
+- todos os resultados são alcançáveis;
+- a proposta melhora a distribuição ou recupera cobertura.
+
+A ferramenta continua sendo heurística. Não altera o arquivo original no modo de prévia e permite baixar ou gravar uma proposta separadamente para revisão.
+

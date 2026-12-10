@@ -53,44 +53,44 @@
     {
       "question": "Você chega para o almoço com fome de...",
       "answers": [
-        { "text": "Algo fresco, simples e fácil de comer. 🥬", "axes": { "intensidade": -0.9, "criatividade": -0.3, "companheiro": 0.2, "temperamento": -0.5, "estilo": -0.7 } },
-        { "text": "Um clássico que sempre dá certo. 🧀", "axes": { "intensidade": -0.1, "criatividade": -0.8, "companheiro": 0.5, "temperamento": -0.4, "estilo": -0.2 } },
-        { "text": "Uma combinação poderosa que mande o recado. 🥩", "axes": { "intensidade": 0.9, "criatividade": 0.1, "companheiro": 0.3, "temperamento": 0.7, "estilo": 0.2 } },
-        { "text": "Um sabor estranho o suficiente para virar assunto. 🎭", "axes": { "intensidade": 0.2, "criatividade": 0.9, "companheiro": 0.7, "temperamento": 0.9, "estilo": 0.6 } }
+        { "text": "Algo fresco, simples e fácil de comer. 🥬", "axes": {"intensidade":-1,"criatividade":-0.4,"companheiro":0,"temperamento":-0.7,"estilo":-0.65} },
+        { "text": "Um clássico que sempre dá certo. 🧀", "axes": {"intensidade":-0.3,"criatividade":-1,"companheiro":0.45,"temperamento":-0.6,"estilo":-0.4} },
+        { "text": "Uma combinação poderosa que mande o recado. 🥩", "axes": {"intensidade":0.85,"criatividade":0.3,"companheiro":0.35,"temperamento":0.9,"estilo":0.4} },
+        { "text": "Um sabor estranho o suficiente para virar assunto. 🎭", "axes": {"intensidade":0.15,"criatividade":0.9,"companheiro":0.7,"temperamento":0.9,"estilo":0.8} }
       ]
     },
     {
       "question": "Qual ingrediente de personalidade combina mais com você?",
       "answers": [
-        { "text": "Queijo branco, rúcula ou tomate seco: refined, fresh. 🌿", "axes": { "intensidade": -0.8, "criatividade": 0.1, "companheiro": -0.2, "temperamento": -0.4, "estilo": 0.8 } },
-        { "text": "Presunto, peru ou frango: confiável e preparado para tudo. 🥪", "axes": { "intensidade": -0.1, "criatividade": -0.7, "companheiro": 0.8, "temperamento": -0.2, "estilo": -0.1 } },
-        { "text": "Salame, pastrami ou copa: personalidade em cada fatia. 🥓", "axes": { "intensidade": 0.7, "criatividade": -0.2, "companheiro": 0.1, "temperamento": 0.7, "estilo": 0.5 } },
-        { "text": "Carpaccio, roast beef ou pimentão: dramaticamente diferente. 🔥", "axes": { "intensidade": 0.9, "criatividade": 0.8, "companheiro": -0.2, "temperamento": 0.9, "estilo": 0.9 } }
+        { "text": "Queijo branco, rúcula ou tomate seco: refined, fresh. 🌿", "axes": {"intensidade":-1,"criatividade":0.05,"companheiro":-0.4,"temperamento":-0.5,"estilo":0.75} },
+        { "text": "Presunto, peru ou frango: confiável e preparado para tudo. 🥪", "axes": {"intensidade":-0.3,"criatividade":-0.9,"companheiro":1,"temperamento":-0.4,"estilo":-0.3} },
+        { "text": "Salame, pastrami ou copa: personalidade em cada fatia. 🥓", "axes": {"intensidade":0.9,"criatividade":-0.1,"companheiro":0.15,"temperamento":0.75,"estilo":0.5} },
+        { "text": "Carpaccio, roast beef ou pimentão: dramaticamente diferente. 🔥", "axes": {"intensidade":0.8,"criatividade":0.85,"companheiro":-0.3,"temperamento":0.9,"estilo":1} }
       ]
     },
     {
       "question": "Sua mesa ideal teria...",
       "answers": [
-        { "text": "Poucos elementos, bem escolhidos e nada fora do lugar. 📏", "axes": { "intensidade": -0.5, "criatividade": -0.8, "companheiro": -0.1, "temperamento": -0.7, "estilo": 0.5 } },
-        { "text": "Uma mistura honesta de queijo, salada e conforto. 🧀", "axes": { "intensidade": 0.1, "criatividade": -0.4, "companheiro": 0.8, "temperamento": -0.2, "estilo": -0.2 } },
-        { "text": "Carnes fortes, molhos intensos e ninguém pedindo dieta. 🍖", "axes": { "intensidade": 0.9, "criatividade": -0.1, "companheiro": 0.4, "temperamento": 0.8, "estilo": 0.1 } },
-        { "text": "Passas, alcaparras, mostarda e pelo menos uma dúvida. 🎲", "axes": { "intensidade": 0.3, "criatividade": 0.9, "companheiro": 0.2, "temperamento": 0.9, "estilo": 0.8 } }
+        { "text": "Poucos elementos, bem escolhidos e nada fora do lugar. 📏", "axes": {"intensidade":-0.7,"criatividade":-1,"companheiro":-0.3,"temperamento":-0.9,"estilo":0.3} },
+        { "text": "Uma mistura honesta de queijo, salada e conforto. 🧀", "axes": {"intensidade":0.1,"criatividade":-0.4,"companheiro":1,"temperamento":-0.4,"estilo":-0.2} },
+        { "text": "Carnes fortes, molhos intensos e ninguém pedindo dieta. 🍖", "axes": {"intensidade":0.9,"criatividade":-0.15,"companheiro":0.4,"temperamento":0.8,"estilo":0.2} },
+        { "text": "Passas, alcaparras, mostarda e pelo menos uma dúvida. 🎲", "axes": {"intensidade":0.3,"criatividade":0.9,"companheiro":0.25,"temperamento":0.9,"estilo":0.85} }
       ]
     },
     {
       "question": "Quando surge uma ideia diferente no grupo, você...",
       "answers": [
-        { "text": "Prefere testar antes de assumir responsabilidade pela loucura. 🕶️", "axes": { "intensidade": -0.4, "criatividade": 0.1, "companheiro": -0.7, "temperamento": -0.5, "estilo": 0.2 } },
-        { "text": "Ajuda a organizar a ideia para ela parecer sensata. 📋", "axes": { "intensidade": 0, "criatividade": -0.4, "companheiro": 0.8, "temperamento": -0.3, "estilo": 0.3 } },
-        { "text": "Vira o primeiro apoiador e já pensa na apresentação. 🎤", "axes": { "intensidade": 0.6, "criatividade": 0.7, "companheiro": 0.9, "temperamento": 0.7, "estilo": 0.5 } },
-        { "text": "Sugere uma versão três vezes mais ousada. ⚡", "axes": { "intensidade": 0.9, "criatividade": 0.9, "companheiro": 0.2, "temperamento": 0.9, "estilo": 0.7 } }
+        { "text": "Prefere testar antes de assumir responsabilidade pela loucura. 🕶️", "axes": {"intensidade":-0.4,"criatividade":0.1,"companheiro":-0.75,"temperamento":-0.7,"estilo":0.25} },
+        { "text": "Ajuda a organizar a ideia para ela parecer sensata. 📋", "axes": {"intensidade":0,"criatividade":-0.4,"companheiro":0.8,"temperamento":-0.5,"estilo":0.1} },
+        { "text": "Vira o primeiro apoiador e já pensa na apresentação. 🎤", "axes": {"intensidade":0.6,"criatividade":0.7,"companheiro":0.9,"temperamento":0.9,"estilo":0.6} },
+        { "text": "Sugere uma versão três vezes mais ousada. ⚡", "axes": {"intensidade":0.95,"criatividade":1,"companheiro":0,"temperamento":1,"estilo":0.75} }
       ]
     },
     {
       "question": "Qual qualidade define seu jeito de se apresentar?",
       "answers": [
-        { "text": "Discrição: presença sem barulho. 🌙", "axes": { "intensidade": -0.8, "criatividade": -0.2, "companheiro": -0.8, "temperamento": -0.6, "estilo": 0.2 } },
-        { "text": "Confiabilidade: você sabe o que vai receber. 🏠", "axes": { "intensidade": -0.2, "criatividade": -0.8, "companheiro": 0.5, "temperamento": -0.5, "estilo": -0.3 } },
+        { "text": "Discrição: presença sem barulho. 🌙", "axes": {"intensidade":-0.85,"criatividade":-0.2,"companheiro":-0.8,"temperamento":-0.8,"estilo":0.1} },
+        { "text": "Confiabilidade: você sabe o que vai receber. 🏠", "axes": {"intensidade":-0.4,"criatividade":-0.8,"companheiro":0.5,"temperamento":-0.5,"estilo":-0.3} },
         { "text": "Carisma: generoso, aberto e fácil de gostar. ☀️", "axes": { "intensidade": 0.3, "criatividade": 0.2, "companheiro": 0.9, "temperamento": 0.2, "estilo": 0.1 } },
         { "text": "Magnetismo: existe um ponto de vista, e é o seu. 👑", "axes": { "intensidade": 0.9, "criatividade": 0.8, "companheiro": 0.1, "temperamento": 0.8, "estilo": 0.9 } }
       ]
@@ -111,140 +111,140 @@
       "emoji": "🌿",
       "subtitle": "Leve, direto e mineiramente equilibrado",
       "text": "Queijo branco, tomate, alface, orégano e azeite fazem de você alguém fresco, simples e difícil de complicar.",
-      "position": { "intensidade": -0.8, "criatividade": -0.5, "companheiro": 0.1, "temperamento": -0.7, "estilo": -0.3 }
+      "position": {"intensidade":-0.3822,"criatividade":-0.1898,"companheiro":-0.0595,"temperamento":-0.3148,"estilo":0.1537}
     },
     "estoril": {
       "title": "Sanduíche de Metro Estoril",
       "emoji": "🧀",
       "subtitle": "Clássico com conforto extra",
       "text": "Presunto cozido, queijo prato e catupiry traduzem seu jeito acolhedor e confiável.",
-      "position": { "intensidade": 0.1, "criatividade": -0.7, "companheiro": 0.8, "temperamento": -0.2, "estilo": -0.2 }
+      "position": {"intensidade":0.544,"criatividade":0.5345,"companheiro":0.2993,"temperamento":0.6725,"estilo":0.6008}
     },
     "genova": {
       "title": "Sanduíche de Metro Genova",
       "emoji": "🍄",
       "subtitle": "Refinado, fresco e discretamente aventureiro",
       "text": "Tomate seco, rúcula e champignon revelam sua elegância sem barulho.",
-      "position": { "intensidade": -0.5, "criatividade": 0.3, "companheiro": -0.1, "temperamento": 0.1, "estilo": 0.8 }
+      "position": {"intensidade":0.2263,"criatividade":-0.1171,"companheiro":0.5508,"temperamento":0.1424,"estilo":0.1606}
     },
     "hamburgo": {
       "title": "Sanduíche de Metro Hamburgo",
       "emoji": "🥩",
       "subtitle": "Direto ao ponto, com creme no coração",
       "text": "Salame, queijo minas e maionese mostram alguém prático e generoso.",
-      "position": { "intensidade": 0.5, "criatividade": -0.4, "companheiro": 0.5, "temperamento": 0.3, "estilo": -0.2 }
+      "position": {"intensidade":0.0048,"criatividade":0.2252,"companheiro":0.1078,"temperamento":0.1673,"estilo":0.4177}
     },
     "istambul": {
       "title": "Sanduíche de Metro Istambul",
       "emoji": "🛣️",
       "subtitle": "Confortável com ar cosmopolita",
       "text": "Peru, provolone e catupiry descrevem alguém sociável e bem equilibrado.",
-      "position": { "intensidade": 0.1, "criatividade": -0.2, "companheiro": 0.8, "temperamento": 0.1, "estilo": 0.3 }
+      "position": {"intensidade":-0.1244,"criatividade":-0.4006,"companheiro":0.441,"temperamento":-0.2348,"estilo":0.005}
     },
     "marselha": {
       "title": "Sanduíche de Metro Marselha",
       "emoji": "🍇",
       "subtitle": "Afetuoso, doce e surpreendente",
       "text": "Frango, catupiry e uvas passas representam seu calor humano e gosto por contrastes.",
-      "position": { "intensidade": 0.2, "criatividade": 0.8, "companheiro": 0.8, "temperamento": 0.5, "estilo": 0.2 }
+      "position": {"intensidade":0.4195,"criatividade":0.1464,"companheiro":0.2894,"temperamento":0.385,"estilo":0.3691}
     },
     "milao": {
       "title": "Sanduíche de Metro Milão",
       "emoji": "🇮🇹",
       "subtitle": "Tradicional com autoridade",
       "text": "Salame italiano e maionese fazem de você seguro e familiar.",
-      "position": { "intensidade": 0.4, "criatividade": -0.8, "companheiro": 0.2, "temperamento": 0.2, "estilo": 0.1 }
+      "position": {"intensidade":-0.0311,"criatividade":-0.1745,"companheiro":0.1514,"temperamento":-0.0664,"estilo":0.1619}
     },
     "aruba": {
       "title": "Sanduíche de Metro Aruba",
       "emoji": "🏝️",
       "subtitle": "Leve na conversa, forte na personalidade",
       "text": "Atum, maionese e cebola mostram seu espírito direto e descontraído.",
-      "position": { "intensidade": -0.717, "criatividade": -0.25, "companheiro": -0.3, "temperamento": -0.567, "estilo": 0.1 }
+      "position": {"intensidade":0.1902,"criatividade":0.2389,"companheiro":0.4185,"temperamento":0.3135,"estilo":0.3932}
     },
     "bruxelas": {
       "title": "Sanduíche de Metro Bruxelas",
       "emoji": "📜",
       "subtitle": "Sofisticado, intenso e bem resolvido",
       "text": "Copa maturada e provolone combinam com seu bom gosto firme.",
-      "position": { "intensidade": 0.7, "criatividade": -0.2, "companheiro": 0.1, "temperamento": 0.6, "estilo": 0.7 }
+      "position": {"intensidade":-0.0489,"criatividade":0.0444,"companheiro":0.3129,"temperamento":0.0427,"estilo":0.2705}
     },
     "montreal": {
       "title": "Sanduíche de Metro Montreal",
       "emoji": "🏔️",
       "subtitle": "Quente no coração e firme na decisão",
       "text": "Lombo, provolone e catupiry formam um perfil acolhedor e resoluto.",
-      "position": { "intensidade": 0.5, "criatividade": -0.5, "companheiro": 0.8, "temperamento": 0.1, "estilo": 0.2 }
+      "position": {"intensidade":0.2218,"criatividade":0.0189,"companheiro":0.3515,"temperamento":0.1982,"estilo":0.2739}
     },
     "california": {
       "title": "Sanduíche de Metro California",
       "emoji": "🌞",
       "subtitle": "Solar, criativo e cheio de contrastes",
       "text": "Peru, passas e milho fazem de você uma pessoa criativa e surpreendente.",
-      "position": { "intensidade": 0.7, "criatividade": 0.133, "companheiro": 0.55, "temperamento": 0.6, "estilo": 0.3 }
+      "position": {"intensidade":0.2804,"criatividade":0.4231,"companheiro":0.2437,"temperamento":0.4564,"estilo":0.5264}
     },
     "veneza": {
       "title": "Sanduíche de Metro Veneza",
       "emoji": "🎭",
       "subtitle": "Dramático, sedutor e cheio de detalhes",
       "text": "Pastrami, molho rose e alcaparras fazem de você alguém memorável.",
-      "position": { "intensidade": 0.6, "criatividade": 0.7, "companheiro": 0.1, "temperamento": 0.8, "estilo": 0.9 }
+      "position": {"intensidade":-0.2125,"criatividade":-0.1989,"companheiro":0.227,"temperamento":-0.2025,"estilo":0.1242}
     },
     "sevilha": {
       "title": "Sanduíche de Metro Sevilha",
       "emoji": "🔥",
       "subtitle": "Intenso, ousado e impossível de resumir",
       "text": "Presunto cru, passas e alcaparras revelam um temperamento contraditório e fascinante.",
-      "position": { "intensidade": 0.6, "criatividade": 0.867, "companheiro": 0.233, "temperamento": 0.883, "estilo": 0.8 }
+      "position": {"intensidade":0.0503,"criatividade":-0.2787,"companheiro":0.5197,"temperamento":-0.0588,"estilo":0.0704}
     },
     "berlim": {
       "title": "Sanduíche de Metro Berlim",
       "emoji": "🚂",
       "subtitle": "Rústico, direto e cheio de poder",
       "text": "Pernil com pimentão descreve sua eficiência emocional e seu jeito intenso.",
-      "position": { "intensidade": 0.75, "criatividade": 0.1667, "companheiro": 0.4333, "temperamento": 0.6333, "estilo": 0.3333 }
+      "position": {"intensidade":-0.1777,"criatividade":0.024,"companheiro":0.0124,"temperamento":-0.0636,"estilo":0.2827}
     },
     "florenca": {
       "title": "Sanduíche de Metro Florença",
       "emoji": "🎨",
       "subtitle": "Artesanal, ácido e elegante",
       "text": "Carpaccio, parmesão e mostarda representam seu olhar refinado para detalhes.",
-      "position": { "intensidade": 0.2, "criatividade": 0.5, "companheiro": -0.4, "temperamento": 0.3, "estilo": 0.9 }
+      "position": {"intensidade":0.5216,"criatividade":0.3,"companheiro":0.4361,"temperamento":0.543,"estilo":0.4318}
     },
     "baviera": {
       "title": "Sanduíche de Metro Baviera",
       "emoji": "🍺",
       "subtitle": "Robusto, organizado e generoso",
       "text": "Roast beef, estepe e molho mostarda mostram seu jeito confiável e prático.",
-      "position": { "intensidade": 0.8, "criatividade": -0.3, "companheiro": 0.6, "temperamento": 0.4, "estilo": 0.4 }
+      "position": {"intensidade":0.3979,"criatividade":0.0583,"companheiro":0.5383,"temperamento":0.3428,"estilo":0.2692}
     },
     "sicilia": {
       "title": "Sanduíche de Metro Sicília",
       "emoji": "🏛️",
       "subtitle": "Tradicional com personalidade própria",
       "text": "Mortadela, mussarela e azeite fazem de você direto e caloroso.",
-      "position": { "intensidade": 0.1, "criatividade": -0.7, "companheiro": 0.2, "temperamento": -0.2, "estilo": -0.4 }
+      "position": {"intensidade":0.0667,"criatividade":-0.1406,"companheiro":0.3654,"temperamento":0.0172,"estilo":0.1737}
     },
     "munique": {
       "title": "Sanduíche de Metro Munique",
       "emoji": "🧭",
       "subtitle": "Aventureiro, técnico e bem temperado",
       "text": "Roast beef, tomate seco e parmesão mostram seu lado explorador planejado.",
-      "position": { "intensidade": 0.6, "criatividade": 0.6, "companheiro": -0.2, "temperamento": 0.5, "estilo": 0.8 }
+      "position": {"intensidade":0.2413,"criatividade":0.2487,"companheiro":0.1166,"temperamento":0.3223,"estilo":0.409}
     },
     "york": {
       "title": "Sanduíche de Metro York",
       "emoji": "☕",
       "subtitle": "Simples, seguro e elegantemente prático",
       "text": "Presunto Royale, provolone e mostarda traduzem sua praticidade refinada.",
-      "position": { "intensidade": -0.1, "criatividade": -0.6, "companheiro": 0.3, "temperamento": -0.3, "estilo": 0.3 }
+      "position": {"intensidade":-0.3383,"criatividade":-0.3991,"companheiro":0.1928,"temperamento":-0.3786,"estilo":0.0123}
     },
     "genebra": {
       "title": "Sanduíche de Metro Genebra",
       "emoji": "💎",
       "subtitle": "O clássico que resolveu dar um bônus",
       "text": "Uma seleção generosa de queijos representa você em modo estável e premium.",
-      "position": { "intensidade": -0.067, "criatividade": -0.633, "companheiro": 0.717, "temperamento": -0.333, "estilo": -0.1 }
+      "position": {"intensidade":0.1266,"criatividade":0.0151,"companheiro":0.1137,"temperamento":0.1251,"estilo":0.2813}
     }
   }
 }
