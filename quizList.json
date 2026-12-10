@@ -759,6 +759,11 @@
       "name": "Qual proparoxítona dramática você é?",
       "file": "quizzes/quizProparoxitona.json",
       "description": "A gramática nunca foi tão pessoal."
+    },
+    {
+      "name": "Qual é seu estilo de aventura?",
+      "file": "quizzes/quizEstiloAventura.json",
+      "description": "Descubra seu perfil de exploração em três eixos."
     }
   ]
 }

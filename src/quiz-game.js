@@ -3,6 +3,7 @@ function initializeQuiz() {
     
     document.getElementById('quiz-title').textContent = quizData.title;
     scores = Object.keys(quizData.descriptions).reduce((acc, key) => ({ ...acc, [key]: 0 }), {});
+    axisResult = null;
     currentQuestionIndex = 0; // Reset question index
     selectedAnswers = []; // Reset selected answers
     questionHistory = [];
@@ -123,7 +124,14 @@ function selectAnswer(answerIndex) {
         showQuestion();
         showSelectedAnswerEmojis(answerEmoji);
     } else {
-        calculateScores();
+        try {
+            calculateScores();
+        } catch (error) {
+            console.error('Erro ao calcular o resultado:', error);
+            alert(`Não foi possível calcular o resultado: ${error.message}`);
+            previousQuestion();
+            return;
+        }
         showResult();
     }
 }
@@ -184,7 +192,11 @@ function previousQuestion() {
 }
 
 function calculateScores() {
-    scores = QuizCore.calculateScores(quizData, selectedAnswers);
+    if (QuizCore.getQuizType(quizData) === 'axes') {
+        axisResult = QuizCore.calculateAxisResult(quizData, selectedAnswers);
+    } else {
+        scores = QuizCore.calculateScores(quizData, selectedAnswers);
+    }
 }
 
 function restartQuiz() {
@@ -192,6 +204,7 @@ function restartQuiz() {
     selectedAnswers = []; // Reset selected answers
     questionHistory = [];
     scores = Object.keys(quizData.descriptions).reduce((acc, key) => ({ ...acc, [key]: 0 }), {});
+    axisResult = null;
     showQuestion();
 }
 

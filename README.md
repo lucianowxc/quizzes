@@ -17,5 +17,11 @@
 - Ferramentas de desenvolvimento ficam em `tools/`; testes ficam em `src/tests/`.
 - Para executar os testes: `node --test src/tests/test-quiz-*.js`.
 
+## Quizzes por eixos
+
+Além dos quizzes de pontuação, o site aceita quizzes com `"type": "axes"`. Veja o exemplo completo em [`quizzes/quizEstiloAventura.json`](quizzes/quizEstiloAventura.json) e as regras de criação em [`prompts.md`](prompts.md#quizzes-por-eixos).
+
+A interface principal apresenta o perfil e o resultado mais próximo. A página de estatísticas e a verificação de cobertura do validador ainda não oferecem suporte a esse formato.
+
 Feito por: Luciano Cejnog
 Dezembro/2024

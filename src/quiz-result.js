@@ -10,7 +10,9 @@ function showResult() {
         })
         .filter(Boolean);
 
-    const rankedResults = Object.entries(scores).sort(([, scoreA], [, scoreB]) => scoreB - scoreA);
+    const rankedResults = axisResult
+        ? axisResult.ranking.map(({ key, distance }) => [key, distance])
+        : Object.entries(scores).sort(([, scoreA], [, scoreB]) => scoreB - scoreA);
     const result = rankedResults[0][0];
     const { emoji, title, subtitle, text } = quizData.descriptions[result];
     const resultEmojis = [...selectedAnswerEmojis, emoji].filter(Boolean).slice(-12);
@@ -18,7 +20,7 @@ function showResult() {
     const otherResults = rankedResults.slice(1, 3);
     const otherResultsMarkup = alternativeResultsEnabled && otherResults.length > 0 ? `
         <p class="nearby-results">Outras possibilidades: ${otherResults.map(([key, score]) =>
-            `${quizData.descriptions[key].title} ${quizData.descriptions[key].emoji || ''} (${maxScore > 0 ? Math.round(score / maxScore * 100) : 0}%)`
+            `${quizData.descriptions[key].title} ${quizData.descriptions[key].emoji || ''}${axisResult ? '' : ` (${maxScore > 0 ? Math.round(score / maxScore * 100) : 0}%)`}`
         ).join(' · ')}</p>
     ` : '';
 
@@ -35,6 +37,48 @@ function showResult() {
             <button class="share-button" onclick="shareResult('${title}', '${emoji}')">🔗</button>
         </div>
     `;
+
+    if (axisResult) {
+        const profile = document.createElement('section');
+        profile.className = 'axis-profile';
+        const heading = document.createElement('h3');
+        heading.textContent = 'Seu perfil';
+        profile.appendChild(heading);
+        const explanation = document.createElement('p');
+        explanation.textContent = 'Compare seu perfil com o resultado: -1 fica à esquerda e 1 à direita.';
+        profile.appendChild(explanation);
+
+        Object.entries(quizData.axes).forEach(([key, axis]) => {
+            const row = document.createElement('div');
+            row.className = 'axis-profile-row';
+            const labels = document.createElement('div');
+            labels.className = 'axis-profile-labels';
+            const negative = document.createElement('span');
+            const positive = document.createElement('span');
+            negative.textContent = axis.negative;
+            positive.textContent = axis.positive;
+            labels.append(negative, positive);
+            row.appendChild(labels);
+
+            [['Você', axisResult.profile[key]], [title, quizData.descriptions[result].position[key]]]
+                .forEach(([label, value]) => {
+                    const line = document.createElement('div');
+                    line.className = 'axis-profile-line';
+                    const text = document.createElement('span');
+                    text.textContent = `${label}: ${value.toFixed(2)}`;
+                    const meter = document.createElement('meter');
+                    meter.min = -1;
+                    meter.max = 1;
+                    meter.value = value;
+                    meter.setAttribute('aria-label', `${label}: ${axis.negative} a ${axis.positive}`);
+                    line.append(text, meter);
+                    row.appendChild(line);
+                });
+            profile.appendChild(row);
+        });
+        const details = resultContainer.querySelector('#result-details');
+        details.insertBefore(profile, details.querySelector('button'));
+    }
 
     if (animationEnabled) {
         const celebration = document.createElement('div');

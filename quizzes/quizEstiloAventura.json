@@ -1,0 +1,63 @@
+{
+  "type": "axes",
+  "title": "Qual é seu estilo de aventura?",
+  "subtitle": "Descubra como você gosta de explorar o mundo.",
+  "axes": {
+    "energia": { "negative": "Calmo", "positive": "Intenso" },
+    "ritmo": { "negative": "Planejado", "positive": "Espontâneo" },
+    "companhia": { "negative": "Independente", "positive": "Sociável" }
+  },
+  "questions": [
+    {
+      "question": "Como seria seu passeio ideal?",
+      "answers": [
+        { "text": "Uma trilha cheia de desafios e histórias para contar 🥾", "axes": { "energia": 0.9, "companhia": 0.3 } },
+        { "text": "Uma caminhada tranquila para observar a paisagem 🌿", "axes": { "energia": -0.8, "companhia": -0.3 } }
+      ]
+    },
+    {
+      "question": "Como você prepara a viagem?",
+      "answers": [
+        { "text": "Organizo um roteiro, mas deixo espaço para surpresas 🗺️", "axes": { "ritmo": -0.7 } },
+        { "text": "Escolho o destino e resolvo o resto pelo caminho 🎲", "axes": { "ritmo": 0.9, "energia": 0.3 } }
+      ]
+    },
+    {
+      "question": "Quem vai com você?",
+      "answers": [
+        { "text": "Uma turma animada: quanto mais histórias, melhor 🧑‍🤝‍🧑", "axes": { "companhia": 0.9, "energia": 0.4 } },
+        { "text": "Eu mesmo, para seguir meu próprio ritmo 🎒", "axes": { "companhia": -0.9, "energia": -0.3 } }
+      ]
+    },
+    {
+      "question": "Uma descoberta inesperada aparece no caminho. E agora?",
+      "answers": [
+        { "text": "Investigo na hora e vejo onde isso vai dar 🔎", "axes": { "ritmo": 0.7, "energia": 0.5 } },
+        { "text": "Observo com calma antes de decidir o próximo passo ☕", "axes": { "ritmo": -0.5, "energia": -0.5 } }
+      ]
+    }
+  ],
+  "descriptions": {
+    "explorador": {
+      "title": "Explorador",
+      "emoji": "🧭",
+      "subtitle": "Energia com direção",
+      "text": "Você gosta de desafios e descobertas, especialmente quando há um plano para orientar a aventura.",
+      "position": { "energia": 0.8, "ritmo": -0.6, "companhia": 0.1 }
+    },
+    "companheiro": {
+      "title": "Companheiro de jornada",
+      "emoji": "🎉",
+      "subtitle": "A melhor parte é compartilhar",
+      "text": "Você gosta de experiências animadas e sabe que as melhores histórias ficam ainda melhores em boa companhia.",
+      "position": { "energia": 0.5, "ritmo": 0.6, "companhia": 0.9 }
+    },
+    "contemplativo": {
+      "title": "Viajante contemplativo",
+      "emoji": "🌄",
+      "subtitle": "Sem pressa para descobrir",
+      "text": "Você encontra aventura nos detalhes e prefere explorar com tranquilidade, no seu próprio ritmo.",
+      "position": { "energia": -0.8, "ritmo": -0.2, "companhia": -0.7 }
+    }
+  }
+}

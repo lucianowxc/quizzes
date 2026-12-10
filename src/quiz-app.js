@@ -1,6 +1,7 @@
 let quizData;
 let currentQuestionIndex = 0;
 let scores = {};
+let axisResult = null;
 let currentPage = 1;
 const quizzesPerPage = 14;
 let currentQuizSearch = '';

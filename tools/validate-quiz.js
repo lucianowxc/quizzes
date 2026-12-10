@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const QuizCore = require('../src/quiz-core.js');
 
 // Cores para terminal
 const colors = {
@@ -74,6 +75,21 @@ try {
   success('JSON válido');
 } catch (err) {
   error(`JSON inválido: ${err.message}`);
+  process.exit(1);
+}
+
+try {
+  if (QuizCore.getQuizType(quizData) === 'axes') {
+    QuizCore.validateQuiz(quizData);
+    if (checkCoverage) {
+      error('A verificação de cobertura de resultados ainda não oferece suporte a quizzes por eixos.');
+      process.exit(1);
+    }
+    success('Quiz por eixos validado.');
+    process.exit(0);
+  }
+} catch (err) {
+  error(err.message);
   process.exit(1);
 }
 

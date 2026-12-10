@@ -92,14 +92,19 @@ async function loadQuiz(file) {
         const response = await fetch(file);
         if (!response.ok) throw new Error('Network response was not ok');
         const quizData = await response.json();
+        if (QuizCore.getQuizType(quizData) === 'axes') QuizCore.validateQuiz(quizData);
         initializeQuiz(quizData);
     } catch (error) {
         console.error('Erro ao carregar o quiz:', error);
-        alert('Erro ao carregar o quiz. Por favor, tente novamente mais tarde.');
+        alert(`Erro ao carregar o quiz: ${error.message}`);
     }
 }
 
 function initializeQuiz(quizData) {
+    if (QuizCore.getQuizType(quizData) === 'axes') {
+        alert('A página de estatísticas ainda não oferece suporte a quizzes por eixos. Você pode responder a este quiz na página inicial.');
+        return;
+    }
     // ✨ FASE 2: Gerar IDs de perguntas se ausentes
     generateQuestionIds(quizData);
     

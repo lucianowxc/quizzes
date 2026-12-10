@@ -87,6 +87,30 @@ test('ramificações e retorno consideram apenas as respostas do caminho atual',
     assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(questionHistory)', context)), [0, 1, 2, 3]);
 });
 
+test('quiz por eixos recalcula o perfil depois de voltar e mudar uma resposta', () => {
+    const context = createInterfaceContext();
+    context.testQuiz = JSON.parse(fs.readFileSync(path.join(__dirname, '../../quizzes/quizEstiloAventura.json'), 'utf8'));
+    vm.runInContext(`
+        quizData = testQuiz;
+        showQuestion = () => {};
+        showSelectedAnswerEmojis = () => {};
+        showResult = () => {};
+    `, context);
+
+    context.selectAnswer(0);
+    context.selectAnswer(1);
+    context.selectAnswer(0);
+    context.previousQuestion();
+    context.selectAnswer(1);
+    context.selectAnswer(0);
+
+    const profile = JSON.parse(vm.runInContext('JSON.stringify(axisResult.profile)', context));
+    assert.ok(Math.abs(profile.energia - 0.35) < 1e-10);
+    assert.ok(Math.abs(profile.ritmo - 0.8) < 1e-10);
+    assert.ok(Math.abs(profile.companhia + 0.3) < 1e-10);
+    assert.equal(vm.runInContext('axisResult.ranking.length', context), 3);
+});
+
 test('emoji explícito tem prioridade e o último emoji do texto é preservado', () => {
     const context = createInterfaceContext();
     assert.equal(context.getAnswerEmoji({ emoji: ' 🎯 ', text: 'Texto 🚀' }), '🎯');

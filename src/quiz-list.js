@@ -98,14 +98,16 @@ async function loadQuizFromPost(file) {
         showLoadingIndicator();
         const response = await fetch(file);
         if (!response.ok) throw new Error('Network response was not ok');
-        quizData = await response.json();
+        const data = await response.json();
+        if (QuizCore.getQuizType(data) === 'axes') QuizCore.validateQuiz(data);
+        quizData = data;
         currentQuizFile = file; // Store the current quiz file name
         document.title = quizData.title || 'Quiz'; // Update page title
         window.history.pushState({}, quizData.title, `?quiz=${file}`); // Update URL
         initializeQuiz();
     } catch (error) {
         console.error('Erro ao carregar o quiz selecionado:', error);
-        alert('Erro ao carregar o quiz selecionado. Por favor, tente novamente mais tarde.');
+        alert(`Erro ao carregar o quiz selecionado: ${error.message}`);
     } finally {
         hideLoadingIndicator();
     }
