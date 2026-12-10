@@ -3,7 +3,36 @@ const quizState = {
     scores: {},
     selectedAnswers: [],
     questionHistory: [],
-    currentQuiz: null
+    currentQuiz: null,
+    activeQuiz: null,
+    format: null,
+    result: null
+};
+
+let questionTransitionTimer = null;
+
+const statisticsViews = {
+    points: {
+        initialize(quizData) {
+            quizState.scores = Object.fromEntries(Object.keys(quizData.descriptions).map(key => [key, 0]));
+            displayScoreBars(quizData);
+        },
+        update(quizData) {
+            quizState.scores = quizState.activeQuiz.calculate(quizState.selectedAnswers, quizState.questionHistory).scores;
+            updateScoreBars();
+        },
+        showResult: showPointsResult
+    },
+    axes: {
+        initialize(quizData) {
+            this.update(quizData);
+        },
+        update(quizData) {
+            quizState.result = quizState.activeQuiz.calculatePartial(quizState.selectedAnswers, quizState.questionHistory);
+            displayAxisProfile(quizData);
+        },
+        showResult: showAxesResult
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -42,9 +71,7 @@ function handleFileUpload(event) {
 
 async function loadQuizList() {
     try {
-        const response = await fetch('quizList.json');
-        if (!response.ok) throw new Error('Network response was not ok');
-        const data = await response.json();
+        const data = await QuizLoader.fetchJson('quizList.json');
         populateQuizSelect(data.quizzes);
     } catch (error) {
         console.error('Erro ao carregar a lista de quizzes:', error);
@@ -66,6 +93,7 @@ function loadSelectedQuiz() {
     const quizSelect = document.getElementById('quiz-select');
     const selectedFile = quizSelect.value;
     if (selectedFile) {
+        clearQuestionTransition();
         // Limpar todas as áreas do quiz
         const questionArea = document.getElementById('question-area');
         const scoresArea = document.getElementById('scores-area');
@@ -81,6 +109,9 @@ function loadSelectedQuiz() {
         quizState.selectedAnswers = [];
         quizState.questionHistory = [];
         quizState.currentQuiz = null;
+        quizState.activeQuiz = null;
+        quizState.format = null;
+        quizState.result = null;
 
         // Carregar o novo quiz
         loadQuiz(selectedFile);
@@ -89,10 +120,7 @@ function loadSelectedQuiz() {
 
 async function loadQuiz(file) {
     try {
-        const response = await fetch(file);
-        if (!response.ok) throw new Error('Network response was not ok');
-        const quizData = await response.json();
-        if (QuizCore.getQuizType(quizData) === 'axes') QuizCore.validateQuiz(quizData);
+        const quizData = await QuizLoader.fetchQuiz(file);
         initializeQuiz(quizData);
     } catch (error) {
         console.error('Erro ao carregar o quiz:', error);
@@ -101,44 +129,30 @@ async function loadQuiz(file) {
 }
 
 function initializeQuiz(quizData) {
-    if (QuizCore.getQuizType(quizData) === 'axes') {
-        alert('A página de estatísticas ainda não oferece suporte a quizzes por eixos. Você pode responder a este quiz na página inicial.');
-        return;
-    }
-    // ✨ FASE 2: Gerar IDs de perguntas se ausentes
-    generateQuestionIds(quizData);
-    
+    QuizCore.generateQuestionIds(quizData);
+    clearQuestionTransition();
     quizState.currentQuestionIndex = 0;
     quizState.selectedAnswers = [];
     quizState.questionHistory = [];
     quizState.currentQuiz = quizData;
-    quizState.scores = Object.keys(quizData.descriptions).reduce((acc, key) => {
-        acc[key] = 0;
-        return acc;
-    }, {});
+    quizState.activeQuiz = QuizCore.createQuiz(quizData);
+    quizState.format = QuizCore.getQuizType(quizData);
+    quizState.result = null;
+    quizState.scores = {};
 
-    // Mostrar a seção interativa
+    const axesQuiz = quizState.format === 'axes';
+    document.getElementById('analysis-tab').disabled = axesQuiz;
+    document.getElementById('rebalance-button').disabled = axesQuiz;
+    document.getElementById('axes-analysis-notice').classList.toggle('hidden', !axesQuiz);
+    document.getElementById('interactive-description').textContent = axesQuiz
+        ? 'Responda ao quiz, acompanhe o perfil nos eixos e altere respostas anteriores.'
+        : 'Responda ao quiz, veja a pontuação em tempo real e altere respostas anteriores.';
+    document.getElementById('analysis-results').innerHTML = '';
+    document.getElementById('question-area').innerHTML = '';
+    document.getElementById('scores-area').innerHTML = '';
+    showQuestion(quizData);
+    statisticsViews[quizState.format].initialize(quizData);
     switchTab('interactive');
-    
-    // Inicializar interface apenas se necessário
-    const questionArea = document.getElementById('question-area');
-    if (!questionArea.hasChildNodes()) {
-        showQuestion(quizData);
-        displayScoreBars(quizData);
-    }
-}
-
-// ✨ FASE 2: Funções de Branching
-function generateQuestionIds(quizData) {
-    quizData.questions.forEach((q, idx) => {
-        if (!q.id) {
-            q.id = `q${idx}`;
-        }
-    });
-}
-
-function getQuestionIndexById(quizData, id) {
-    return quizData.questions.findIndex(q => q.id === id);
 }
 
 function displayScoreBars(quizData) {
@@ -162,18 +176,16 @@ function displayScoreBars(quizData) {
 }
 
 function showQuestion(quizData) {
+    clearQuestionTransition();
     const questionArea = document.getElementById('question-area');
     const oldQuestionContainer = questionArea.querySelector('.question-container');
     const newQuestionContainer = document.createElement('div');
     newQuestionContainer.className = 'question-container';
     
     // Prepare new question content
-    const hasBranching = quizData.questions.some(question =>
-        question.answers.some(answer => answer.nextQuestion)
-    );
-    const progressText = hasBranching
-        ? `Pergunta ${quizState.questionHistory.length + 1} · ${quizState.questionHistory.length} respondidas`
-        : `Pergunta ${quizState.currentQuestionIndex + 1} de ${quizData.questions.length}`;
+    const progressText = QuizCore.getProgress(
+        quizData, quizState.currentQuestionIndex, quizState.questionHistory
+    ).text;
 
     newQuestionContainer.innerHTML = `
         <p class="progress-text">${progressText}</p>
@@ -199,7 +211,8 @@ function showQuestion(quizData) {
         oldQuestionContainer.style.opacity = '0';
         oldQuestionContainer.style.transform = 'translateX(-20px)';
         
-        setTimeout(() => {
+        questionTransitionTimer = setTimeout(() => {
+            questionTransitionTimer = null;
             oldQuestionContainer.remove();
             questionArea.appendChild(newQuestionContainer);
             
@@ -224,43 +237,35 @@ function showQuestion(quizData) {
     }
 }
 
+function clearQuestionTransition() {
+    if (questionTransitionTimer !== null) {
+        clearTimeout(questionTransitionTimer);
+        questionTransitionTimer = null;
+    }
+}
+
 function previousQuestion(quizData) {
-    if (quizState.questionHistory.length > 0) {
-        quizState.currentQuestionIndex = quizState.questionHistory.pop();
-        delete quizState.selectedAnswers[quizState.currentQuestionIndex];
+    const previousIndex = QuizCore.previousQuestion(quizState.selectedAnswers, quizState.questionHistory);
+    if (previousIndex !== null) {
+        quizState.currentQuestionIndex = previousIndex;
         recalculateScores(quizData);
+        const questionArea = document.getElementById('question-area');
+        if (questionArea.querySelector('.result-container')) questionArea.innerHTML = '';
         showQuestion(quizData);
     }
 }
 
 function recalculateScores(quizData) {
-    quizState.scores = QuizCore.calculateScores(quizData, quizState.selectedAnswers, quizState.questionHistory);
-    updateScoreBars();
+    statisticsViews[quizState.format].update(quizData);
 }
 
 function selectAnswer(quizData, answerIndex) {
-    quizState.selectedAnswers[quizState.currentQuestionIndex] = answerIndex;
-    quizState.questionHistory.push(quizState.currentQuestionIndex);
-    const activePath = new Set(quizState.questionHistory);
-    quizState.selectedAnswers.forEach((selectedAnswer, questionIndex) => {
-        if (selectedAnswer !== undefined && !activePath.has(questionIndex)) {
-            delete quizState.selectedAnswers[questionIndex];
-        }
-    });
+    const { nextQuestionIndex } = QuizCore.selectAnswer(
+        quizData, quizState.currentQuestionIndex, answerIndex,
+        quizState.selectedAnswers, quizState.questionHistory
+    );
     recalculateScores(quizData);
-    
-    // ✨ FASE 2: Verificar nextQuestion
-    const answer = quizData.questions[quizState.currentQuestionIndex].answers[answerIndex];
-    if (answer.nextQuestion) {
-        const nextIndex = getQuestionIndexById(quizData, answer.nextQuestion);
-        if (nextIndex !== -1) {
-            quizState.currentQuestionIndex = nextIndex;
-        } else {
-            quizState.currentQuestionIndex++;
-        }
-    } else {
-        quizState.currentQuestionIndex++;
-    }
+    quizState.currentQuestionIndex = nextQuestionIndex;
     
     // Show next question or result
     if (quizState.currentQuestionIndex < quizData.questions.length) {
@@ -288,7 +293,100 @@ function updateScoreBars() {
     }
 }
 
+function displayAxisProfile(quizData, isFinal = false) {
+    const container = document.getElementById('scores-area');
+    container.innerHTML = '';
+    const heading = document.createElement('h3');
+    heading.textContent = 'Perfil nos eixos';
+    container.appendChild(heading);
+    const explanation = document.createElement('p');
+    explanation.textContent = 'Eixos sem resposta são considerados 0 no resultado parcial.';
+    container.appendChild(explanation);
+
+    const history = quizState.questionHistory;
+    const previous = history.length
+        ? quizState.activeQuiz.calculatePartial(quizState.selectedAnswers, history.slice(0, -1))
+        : null;
+    if (previous) {
+        const lastQuestion = document.createElement('p');
+        lastQuestion.textContent = `Última resposta: ${quizData.questions[history[history.length - 1]].question}`;
+        container.appendChild(lastQuestion);
+    }
+
+    Object.entries(quizData.axes).forEach(([key, axis]) => {
+        const row = document.createElement('div');
+        row.className = 'axis-profile-row';
+        const name = document.createElement('strong');
+        name.textContent = key;
+        const labels = document.createElement('div');
+        labels.className = 'axis-profile-labels';
+        const negative = document.createElement('span');
+        negative.textContent = axis.negative;
+        const positive = document.createElement('span');
+        positive.textContent = axis.positive;
+        labels.append(negative, positive);
+
+        const value = quizState.result.profile[key];
+        const text = document.createElement('p');
+        const difference = previous ? value - previous.profile[key] : null;
+        const roundedDifference = difference === null ? null : Number(difference.toFixed(2));
+        const change = roundedDifference === null ? '' :
+            ` · alteração: ${roundedDifference > 0 ? '+' : ''}${roundedDifference.toFixed(2)}`;
+        text.textContent = `Valor: ${value.toFixed(2)}${quizState.result.counts[key] ? '' : ' (sem resposta)'}${change}`;
+        const meter = document.createElement('meter');
+        meter.min = -1;
+        meter.max = 1;
+        meter.value = value;
+        meter.setAttribute('aria-label', `${key}: ${axis.negative} a ${axis.positive}`);
+        meter.className = 'statistics-axis-meter';
+        row.append(name, labels, text, meter);
+        container.appendChild(row);
+    });
+
+    const closest = quizState.result.ranking[0];
+    const description = quizData.descriptions[closest.key];
+    const resultHeading = document.createElement('h3');
+    resultHeading.textContent = isFinal ? 'Resultado mais próximo' : 'Resultado parcial mais próximo';
+    const nearest = document.createElement('p');
+    nearest.textContent = `${description.title} ${description.emoji || ''} · distância: ${closest.distance.toFixed(2)}`;
+    container.append(resultHeading, nearest);
+}
+
 function showResult(quizData) {
+    clearQuestionTransition();
+    statisticsViews[quizState.format].showResult(quizData);
+}
+
+function showAxesResult(quizData) {
+    quizState.result = quizState.activeQuiz.calculate(quizState.selectedAnswers, quizState.questionHistory);
+    const questionArea = document.getElementById('question-area');
+    questionArea.innerHTML = '';
+    const resultKey = quizState.result.ranking[0].key;
+    const { emoji, title, subtitle, text } = quizData.descriptions[resultKey];
+    const container = document.createElement('div');
+    container.className = 'result-container show';
+    const heading = document.createElement('h2');
+    heading.textContent = `Você é ${title} ${emoji}`;
+    const details = document.createElement('h3');
+    details.textContent = subtitle;
+    const description = document.createElement('p');
+    description.textContent = text;
+    const buttons = document.createElement('div');
+    buttons.className = 'result-buttons';
+    const previous = document.createElement('button');
+    previous.className = 'previous-button';
+    previous.textContent = 'Anterior';
+    previous.onclick = () => previousQuestion(quizData);
+    const restart = document.createElement('button');
+    restart.textContent = 'Recomeçar';
+    restart.onclick = resetQuiz;
+    buttons.append(previous, restart);
+    container.append(heading, details, description, buttons);
+    questionArea.appendChild(container);
+    displayAxisProfile(quizData, true);
+}
+
+function showPointsResult(quizData) {
     const questionArea = document.getElementById('question-area');
     const scoresArea = document.getElementById('scores-area');
     
@@ -359,27 +457,12 @@ function showResult(quizData) {
 // Nova função para resetar o quiz
 function resetQuiz() {
     if (quizState.currentQuiz) {
-        // Reset do estado
-        quizState.currentQuestionIndex = 0;
-        quizState.selectedAnswers = [];
-        quizState.questionHistory = [];
-        quizState.scores = Object.keys(quizState.currentQuiz.descriptions).reduce((acc, key) => {
-            acc[key] = 0;
-            return acc;
-        }, {});
-
-        // Limpar áreas antigas e mostrar nova interface
-        const questionArea = document.getElementById('question-area');
-        const scoresArea = document.getElementById('scores-area');
-        questionArea.innerHTML = '';
-        scoresArea.innerHTML = '';
-
-        showQuestion(quizState.currentQuiz);
-        displayScoreBars(quizState.currentQuiz);
+        initializeQuiz(quizState.currentQuiz);
     }
 }
 
 function returnToQuizSelection() {
+    clearQuestionTransition();
     // Limpar todas as áreas do quiz
     const questionArea = document.getElementById('question-area');
     const scoresArea = document.getElementById('scores-area');
@@ -395,6 +478,9 @@ function returnToQuizSelection() {
     quizState.selectedAnswers = [];
     quizState.questionHistory = [];
     quizState.currentQuiz = null;
+    quizState.activeQuiz = null;
+    quizState.format = null;
+    quizState.result = null;
 
     // Limpar cache de análise
     analysisCache.clear();
@@ -415,6 +501,10 @@ const analysisCache = new Map();
 
 function analyzeAllCombinations(quizData) {
     if (!quizData) return;
+    if (QuizCore.getQuizType(quizData) === 'axes') {
+        alert('A análise de combinações ainda não está disponível para quizzes por eixos.');
+        return;
+    }
 
     if (quizData.questions.length > 10) {
         alert('A análise é complexa e pode demorar devido ao grande número de perguntas.');
@@ -423,9 +513,7 @@ function analyzeAllCombinations(quizData) {
     const analysisResults = document.getElementById('analysis-results');
     
     // ✨ FASE 2: Calcular combinações reais (branching vs linear)
-    const hasBranching = quizData.questions.some(q => 
-        q.answers.some(a => a.nextQuestion)
-    );
+    const hasBranching = QuizCore.hasBranching(quizData);
     let totalCombinations;
     let combinationType = 'lineares';
     
@@ -489,6 +577,7 @@ function analyzeAllCombinations(quizData) {
     });
 
     const combinations = getCombinations(quizData);
+    const quiz = QuizCore.createQuiz(quizData);
     const chunkSize = 500; // Aumentado devido à menor necessidade de memória
     let processed = 0;
 
@@ -501,7 +590,7 @@ function analyzeAllCombinations(quizData) {
         
         chunk.forEach(combination => {
             const combinationKey = combination.join(',');
-            const scores = calculateScoresForCombination(quizData, combination);
+            const scores = quiz.calculateForAnalysis(combination);
             const result = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
             
             resultCounts[result]++;
@@ -535,23 +624,6 @@ function shouldUseCache(cachedData, currentAnswers) {
     // Verifica se temos um caminho parcial que corresponde às respostas atuais
     const partialPath = currentAnswers.join(',');
     return cachedData.resultsByPath.has(partialPath);
-}
-
-// Função otimizada para calcular pontuações
-function calculateScoresForCombination(quizData, combination) {
-    const scores = {};
-    
-    // ✨ FASE 2: Apenas somar respostas que existem no caminho
-    combination.forEach((answerIndex, questionIndex) => {
-        if (answerIndex !== undefined && questionIndex < quizData.questions.length) {
-            const points = quizData.questions[questionIndex].answers[answerIndex].points;
-            for (const key in points) {
-                scores[key] = (scores[key] || 0) + points[key];
-            }
-        }
-    });
-    
-    return scores;
 }
 
 // Função modificada para exibir análise em cache
@@ -638,9 +710,7 @@ function formatPath(path, quizData) {
 
 function getCombinations(quizData) {
     // ✨ FASE 2: Detectar se é branching
-    const hasBranching = quizData.questions.some(q => 
-        q.answers.some(a => a.nextQuestion)
-    );
+    const hasBranching = QuizCore.hasBranching(quizData);
     
     if (hasBranching) {
         // Para branching: explorar recursivamente todos os caminhos possíveis
@@ -682,7 +752,7 @@ function getPathCombinations(quizData) {
             
             // Se há nextQuestion, pula para ela
             if (answer.nextQuestion) {
-                const nextIdx = getQuestionIndexById(quizData, answer.nextQuestion);
+                const nextIdx = QuizCore.getQuestionIndexById(quizData, answer.nextQuestion);
                 if (nextIdx !== -1) {
                     explorePath(nextIdx, answers);
                 } else {
@@ -790,6 +860,10 @@ function closeAnalysis() {
 }
 
 function switchTab(tabName) {
+    if (tabName === 'analysis' && quizState.format === 'axes') {
+        alert('A análise de combinações ainda não está disponível para quizzes por eixos.');
+        return;
+    }
     // Atualizar botões
     const buttons = document.querySelectorAll('.tab-button');
     buttons.forEach(button => {
@@ -821,10 +895,11 @@ function switchTab(tabName) {
             if (!questionArea.hasChildNodes()) {
                 if (quizState.currentQuestionIndex < quizState.currentQuiz.questions.length) {
                     showQuestion(quizState.currentQuiz);
+                    statisticsViews[quizState.format].initialize(quizState.currentQuiz);
+                    statisticsViews[quizState.format].update(quizState.currentQuiz);
                 } else {
                     showResult(quizState.currentQuiz);
                 }
-                displayScoreBars(quizState.currentQuiz);
             }
         }
     } else if (tabName === 'analysis') {
@@ -854,6 +929,10 @@ function rebalanceCurrentQuiz() {
     }
 
     const quizData = quizState.currentQuiz;
+    if (QuizCore.getQuizType(quizData) === 'axes') {
+        alert('O rebalanceamento ainda não está disponível para quizzes por eixos.');
+        return;
+    }
 
     // Função para calcular a média de pontos para cada linha
     function calculateAverages(quiz) {

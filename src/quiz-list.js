@@ -1,9 +1,7 @@
 async function loadQuizList() {
     try {
         showLoadingIndicator();
-        const response = await fetch('quizList.json');
-        if (!response.ok) throw new Error('Network response was not ok');
-        const data = await response.json();
+        const data = await QuizLoader.fetchJson('quizList.json');
         window.quizzes = data.quizzes.slice().reverse(); // Store quizzes globally in reverse order
         displayQuizzes();
     } catch (error) {
@@ -96,10 +94,7 @@ function nextPage() {
 async function loadQuizFromPost(file) {
     try {
         showLoadingIndicator();
-        const response = await fetch(file);
-        if (!response.ok) throw new Error('Network response was not ok');
-        const data = await response.json();
-        if (QuizCore.getQuizType(data) === 'axes') QuizCore.validateQuiz(data);
+        const data = await QuizLoader.fetchQuiz(file);
         quizData = data;
         currentQuizFile = file; // Store the current quiz file name
         document.title = quizData.title || 'Quiz'; // Update page title

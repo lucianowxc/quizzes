@@ -1,12 +1,9 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
 
-const source = fs.readFileSync(path.join(__dirname, '../quiz-core.js'), 'utf8');
-const QuizCore = vm.runInNewContext(`${source}\nQuizCore;`);
+const QuizCore = require('../quiz-core.js');
 
 const quiz = {
     title: 'Teste',
@@ -29,14 +26,62 @@ test('valida quizzes enviados e rejeita pontos para resultados desconhecidos', (
 
 test('soma respostas selecionadas e mantém resultados sem pontos', () => {
     const selected = [0, undefined, 0];
-    assert.deepEqual({ ...QuizCore.calculateScores(quiz, selected) }, { a: 1, b: 2.5 });
-    assert.deepEqual({ ...QuizCore.calculateScores(quiz, []) }, { a: 0, b: 0 });
+    assert.deepEqual({ ...QuizCore.createQuiz(quiz).calculate(selected).scores }, { a: 1, b: 2.5 });
+    assert.deepEqual({ ...QuizCore.createQuiz(quiz).calculate([]).scores }, { a: 0, b: 0 });
+});
+
+test('ordena resultados por pontos preservando a ordem dos empates', () => {
+    const result = QuizCore.createQuiz(quiz).calculate([0, undefined, 0]);
+    assert.deepEqual(result.ranking, [{ key: 'b', score: 2.5 }, { key: 'a', score: 1 }]);
+    assert.deepEqual(QuizCore.createQuiz(quiz).calculate([]).ranking.map(item => item.key), ['a', 'b']);
 });
 
 test('considera somente as perguntas do histórico informado', () => {
     const selected = [0, 0, 0];
-    assert.deepEqual({ ...QuizCore.calculateScores(quiz, selected, [0, 2]) }, { a: 1, b: 2.5 });
-    assert.deepEqual({ ...QuizCore.calculateScores(quiz, selected, [2, 0, 2]) }, { a: 1, b: 4.5 });
+    assert.deepEqual({ ...QuizCore.createQuiz(quiz).calculate(selected, [0, 2]).scores }, { a: 1, b: 2.5 });
+    assert.deepEqual({ ...QuizCore.createQuiz(quiz).calculate(selected, [2, 0, 2]).scores }, { a: 1, b: 4.5 });
+});
+
+test('a análise mantém apenas chaves encontradas e a ordem usada no desempate', () => {
+    const data = {
+        descriptions: { a: {}, b: {}, c: {}, semPontos: {} },
+        questions: [
+            { answers: [{ points: { b: 0, a: -1 } }] },
+            { answers: [{ points: { a: 1, c: 0 } }] }
+        ]
+    };
+    const instance = QuizCore.createQuiz(data);
+    const scores = instance.calculateForAnalysis([0, 0, 0]);
+    assert.deepEqual(scores, { b: 0, a: 0, c: 0 });
+    assert.deepEqual(Object.keys(scores), ['b', 'a', 'c']);
+    assert.equal(Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b), 'c');
+    assert.equal(instance.calculate([0, 0]).ranking[0].key, 'a');
+    assert.deepEqual(instance.calculateForAnalysis([undefined, 0]), { a: 1, c: 0 });
+});
+
+test('navegação compartilhada preserva ramificações, progresso e histórico', () => {
+    const data = {
+        questions: [
+            { id: 'inicio', answers: [{ nextQuestion: 'fim' }, {}] },
+            { answers: [{}] },
+            { id: 'fim', answers: [{ nextQuestion: 'inexistente' }] }
+        ]
+    };
+    QuizCore.generateQuestionIds(data);
+    const answers = [];
+    const history = [];
+    assert.deepEqual(QuizCore.getProgress(data, 0, history), { number: 1, text: 'Pergunta 1 · 0 respondidas' });
+    assert.equal(QuizCore.selectAnswer(data, 0, 0, answers, history).nextQuestionIndex, 2);
+    assert.equal(QuizCore.getProgress(data, 2, history).text, 'Pergunta 2 · 1 respondidas');
+    assert.equal(QuizCore.selectAnswer(data, 2, 0, answers, history).nextQuestionIndex, 3);
+    assert.equal(QuizCore.previousQuestion(answers, history), 2);
+    assert.equal(QuizCore.previousQuestion(answers, history), 0);
+    assert.equal(QuizCore.previousQuestion(answers, history), null);
+    assert.equal(QuizCore.selectAnswer(data, 0, 1, answers, history).nextQuestionIndex, 1);
+    assert.equal(answers[2], undefined);
+    assert.deepEqual(history, [0]);
+    const linear = { questions: [{ answers: [{}] }] };
+    assert.equal(QuizCore.getProgress(linear, 0, []).text, 'Pergunta 1 de 1');
 });
 
 const axesQuiz = {
@@ -64,24 +109,57 @@ const axesQuiz = {
 
 test('calcula médias por eixo e ordena resultados pela distância', () => {
     assert.equal(QuizCore.parseQuizJson(JSON.stringify(axesQuiz)).type, 'axes');
-    const result = QuizCore.calculateAxisResult(axesQuiz, [0, 0]);
+    const result = QuizCore.createQuiz(axesQuiz).calculate([0, 0]);
     assert.deepEqual({ ...result.profile }, { energia: 0, ritmo: 0 });
     assert.equal(result.ranking[0].key, 'centro');
     assert.equal(result.ranking[0].distance, 0);
     assert.equal(result.ranking[1].distance, Math.sqrt(2));
 
-    const multipleAxes = QuizCore.calculateAxisResult(axesQuiz, [0, 1]);
+    const multipleAxes = QuizCore.createQuiz(axesQuiz).calculate([0, 1]);
     assert.deepEqual({ ...multipleAxes.profile }, { energia: 0.75, ritmo: -0.5 });
     assert.equal(multipleAxes.ranking[0].key, 'extremo');
 
     const tied = JSON.parse(JSON.stringify(axesQuiz));
     tied.descriptions.extremo.position = { energia: 0, ritmo: 0 };
-    assert.deepEqual(Array.from(QuizCore.calculateAxisResult(tied, [0, 0]).ranking, item => item.key), ['centro', 'extremo']);
-    assert.throws(() => QuizCore.calculateAxisResult(axesQuiz, []), /Não há respostas para o eixo/);
+    assert.deepEqual(Array.from(QuizCore.createQuiz(tied).calculate([0, 0]).ranking, item => item.key), ['centro', 'extremo']);
+    assert.throws(() => QuizCore.createQuiz(axesQuiz).calculate([]), /Não há respostas para o eixo/);
+});
+
+test('perfil parcial usa zero apenas para eixos sem resposta e mantém a contagem real', () => {
+    const instance = QuizCore.createQuiz(axesQuiz);
+    const initial = instance.calculatePartial([]);
+    assert.deepEqual(initial.profile, { energia: 0, ritmo: 0 });
+    assert.deepEqual(initial.counts, { energia: 0, ritmo: 0 });
+    assert.equal(initial.ranking[0].key, 'centro');
+    assert.equal(initial.ranking[0].distance, 0);
+
+    const omitted = instance.calculatePartial([0, 0], [1]);
+    assert.deepEqual(omitted.profile, { energia: -1, ritmo: 0 });
+    assert.deepEqual(omitted.counts, { energia: 1, ritmo: 0 });
+    assert.throws(() => instance.calculate([0, 0], [1]), /ritmo/);
+
+    const neutral = instance.calculatePartial([0, 0]);
+    assert.deepEqual(neutral.profile, { energia: 0, ritmo: 0 });
+    assert.deepEqual(neutral.counts, { energia: 2, ritmo: 1 });
+    assert.deepEqual(neutral, instance.calculate([0, 0]));
+});
+
+test('a fábrica seleciona o formato e oferece o mesmo contrato para ambos', () => {
+    for (const [data, answers, type, className] of [
+        [quiz, [0, 0, 0], 'points', 'QuizPorPontos'],
+        [{ ...quiz, type: 'points' }, [0, 0, 0], 'points', 'QuizPorPontos'],
+        [axesQuiz, [0, 0], 'axes', 'QuizPorEixos']
+    ]) {
+        const instance = QuizCore.createQuiz(data);
+        assert.equal(instance.constructor.name, className);
+        assert.doesNotThrow(() => instance.validate());
+        assert.equal(instance.calculate(answers).type, type);
+    }
+    assert.throws(() => QuizCore.createQuiz({ type: 'outro' }), /Tipo de quiz não suportado/);
 });
 
 test('rejeita formatos e posições inválidos ou eixos desconhecidos', () => {
-    assert.throws(() => QuizCore.validateQuiz({ type: 'outro' }), /Tipo de quiz não suportado/);
+    assert.throws(() => QuizCore.createQuiz({ type: 'outro' }), /Tipo de quiz não suportado/);
     for (const change of [
         data => { data.questions[0].answers[0].axes.energia = 1.1; },
         data => { data.questions[0].answers[0].axes.outro = 0; },
@@ -90,7 +168,7 @@ test('rejeita formatos e posições inválidos ou eixos desconhecidos', () => {
     ]) {
         const invalid = JSON.parse(JSON.stringify(axesQuiz));
         change(invalid);
-        assert.throws(() => QuizCore.validateQuiz(invalid), /Quiz por eixos inválido/);
+        assert.throws(() => QuizCore.createQuiz(invalid).validate(), /Quiz por eixos inválido/);
     }
 });
 
@@ -102,14 +180,14 @@ test('valida cobertura de eixos em ramificações e rejeita ciclos', () => {
         answers: [{ text: 'Resposta', axes: { ritmo: 0.25 } }]
     });
     branching.questions[0].answers[0] = { text: 'Pular', axes: { energia: 1 }, nextQuestion: 'fim' };
-    assert.throws(() => QuizCore.validateQuiz(branching), /ritmo.*todos os caminhos/);
+    assert.throws(() => QuizCore.createQuiz(branching).validate(), /ritmo.*todos os caminhos/);
 
     branching.questions[0].answers[0].axes.ritmo = 0;
-    QuizCore.validateQuiz(branching);
-    const result = QuizCore.calculateAxisResult(branching, [0, 0, 0], [0, 2]);
+    QuizCore.createQuiz(branching).validate();
+    const result = QuizCore.createQuiz(branching).calculate([0, 0, 0], [0, 2]);
     assert.deepEqual({ ...result.profile }, { energia: 0, ritmo: 0 });
     branching.questions[2].answers[0].nextQuestion = 'inicio';
-    assert.throws(() => QuizCore.validateQuiz(branching), /ciclos/);
+    assert.throws(() => QuizCore.createQuiz(branching).validate(), /ciclos/);
 });
 
 test('validador aceita quiz por eixos e informa que cobertura ainda não é suportada', () => {

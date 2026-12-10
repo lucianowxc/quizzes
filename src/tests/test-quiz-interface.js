@@ -12,13 +12,118 @@ function createInterfaceContext() {
     });
 
     for (const file of [
-        'quiz-core.js', 'quiz-list.js', 'quiz-game.js', 'quiz-result.js',
+        'quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-loader.js', 'quiz-list.js', 'quiz-game.js', 'quiz-result.js',
         'quiz-sharing.js', 'quiz-settings.js', 'quiz-app.js'
     ]) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
     }
     return context;
 }
+
+function createStatisticsContext() {
+    function element(tag) {
+        return {
+            tag, children: [], textContent: '', attributes: {},
+            set innerHTML(value) { this.children = []; },
+            appendChild(child) { this.children.push(child); },
+            append(...children) { this.children.push(...children); },
+            setAttribute(key, value) { this.attributes[key] = value; },
+            querySelector() { return null; }
+        };
+    }
+    const elements = {
+        'scores-area': element('div'),
+        'question-area': element('div')
+    };
+    const alerts = [];
+    const context = vm.createContext({
+        document: {
+            addEventListener() {},
+            createElement: element,
+            getElementById: id => elements[id]
+        },
+        window: {},
+        alert: message => alerts.push(message),
+        setTimeout,
+        clearTimeout
+    });
+    for (const file of ['quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'quiz-loader.js', 'decision-tree.js']) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
+    }
+    context.testQuiz = JSON.parse(fs.readFileSync(path.join(__dirname, '../../quizzes/quizEstiloAventura.json'), 'utf8'));
+    vm.runInContext(`
+        QuizCore.generateQuestionIds(testQuiz);
+        quizState.currentQuiz = testQuiz;
+        quizState.activeQuiz = QuizCore.createQuiz(testQuiz);
+        quizState.format = 'axes';
+        showQuestion = () => {};
+        showResult = () => {};
+        statisticsViews.axes.initialize(testQuiz);
+    `, context);
+    return { context, elements, alerts };
+}
+
+test('estatísticas de eixos mostram posição, última mudança e resultado parcial ao avançar e voltar', () => {
+    const { context, elements } = createStatisticsContext();
+    const text = () => elements['scores-area'].children.flatMap(child =>
+        [child.textContent, ...child.children.map(nested => nested.textContent)]
+    ).join(' ');
+    assert.match(text(), /ritmo.*Valor: 0\.00 \(sem resposta\)/);
+
+    context.selectAnswer(context.testQuiz, 0);
+    assert.match(text(), /energia.*Valor: 0\.90 · alteração: \+0\.90/);
+    assert.match(text(), /ritmo.*Valor: 0\.00 \(sem resposta\) · alteração: 0\.00/);
+    assert.match(text(), /Explorador.*distância: 0\.64/);
+
+    context.selectAnswer(context.testQuiz, 1);
+    assert.match(text(), /energia.*Valor: 0\.60 · alteração: -0\.30/);
+    assert.match(text(), /ritmo.*Valor: 0\.90 · alteração: \+0\.90/);
+    assert.match(text(), /Companheiro de jornada.*distância: 0\.68/);
+
+    context.previousQuestion(context.testQuiz);
+    assert.match(text(), /energia.*Valor: 0\.90 · alteração: \+0\.90/);
+    assert.match(text(), /ritmo.*Valor: 0\.00 \(sem resposta\)/);
+    assert.match(text(), /Explorador.*distância: 0\.64/);
+});
+
+test('estatísticas por eixos descartam respostas de um caminho abandonado', () => {
+    const { context } = createStatisticsContext();
+    context.testQuiz.questions[0].answers[0].nextQuestion = 'q2';
+    context.selectAnswer(context.testQuiz, 0);
+    context.selectAnswer(context.testQuiz, 0);
+    context.previousQuestion(context.testQuiz);
+    context.previousQuestion(context.testQuiz);
+    context.selectAnswer(context.testQuiz, 1);
+    const profile = JSON.parse(vm.runInContext('JSON.stringify(quizState.result.profile)', context));
+    assert.deepEqual(profile, { energia: -0.8, ritmo: 0, companhia: -0.3 });
+    assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(quizState.questionHistory)', context)), [0]);
+});
+
+test('análise e rebalanceamento rejeitam quizzes por eixos até serem suportados', () => {
+    const { context, alerts } = createStatisticsContext();
+    context.analyzeAllCombinations(context.testQuiz);
+    context.switchTab('analysis');
+    context.rebalanceCurrentQuiz();
+    assert.equal(alerts.length, 3);
+    assert.match(alerts[0], /análise de combinações.*não está disponível/i);
+    assert.match(alerts[1], /análise de combinações.*não está disponível/i);
+    assert.match(alerts[2], /rebalanceamento.*não está disponível/i);
+});
+
+test('carregador compartilhado preserva validação de eixos e erros de rede', async () => {
+    const context = createInterfaceContext();
+    const loader = vm.runInContext('QuizLoader', context);
+    const axes = JSON.parse(fs.readFileSync(path.join(__dirname, '../../quizzes/quizEstiloAventura.json'), 'utf8'));
+    context.fetch = async file => ({
+        ok: file !== 'erro.json',
+        json: async () => file === 'axes.json' ? axes : { title: 'Tradicional' }
+    });
+    assert.equal((await loader.fetchQuiz('axes.json')).title, axes.title);
+    assert.equal((await loader.fetchQuiz('points.json')).title, 'Tradicional');
+    await assert.rejects(loader.fetchQuiz('erro.json'), /Network response was not ok/);
+    delete axes.axes;
+    await assert.rejects(loader.fetchQuiz('axes.json'), /Quiz por eixos inválido/);
+});
 
 test('a busca considera título e descrição sem diferenciar maiúsculas', () => {
     const context = createInterfaceContext();
@@ -66,6 +171,7 @@ test('ramificações e retorno consideram apenas as respostas do caminho atual',
     };
     vm.runInContext(`
         quizData = testQuiz;
+        activeQuiz = QuizCore.createQuiz(quizData);
         showQuestion = () => {};
         showSelectedAnswerEmojis = () => {};
         showResult = () => {};
@@ -83,7 +189,7 @@ test('ramificações e retorno consideram apenas as respostas do caminho atual',
     context.selectAnswer(0);
     context.selectAnswer(0);
     context.selectAnswer(0);
-    assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(scores)', context)), { a: 4, b: 6 });
+    assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(quizResult.scores)', context)), { a: 4, b: 6 });
     assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(questionHistory)', context)), [0, 1, 2, 3]);
 });
 
@@ -92,6 +198,7 @@ test('quiz por eixos recalcula o perfil depois de voltar e mudar uma resposta', 
     context.testQuiz = JSON.parse(fs.readFileSync(path.join(__dirname, '../../quizzes/quizEstiloAventura.json'), 'utf8'));
     vm.runInContext(`
         quizData = testQuiz;
+        activeQuiz = QuizCore.createQuiz(quizData);
         showQuestion = () => {};
         showSelectedAnswerEmojis = () => {};
         showResult = () => {};
@@ -104,11 +211,18 @@ test('quiz por eixos recalcula o perfil depois de voltar e mudar uma resposta', 
     context.selectAnswer(1);
     context.selectAnswer(0);
 
-    const profile = JSON.parse(vm.runInContext('JSON.stringify(axisResult.profile)', context));
+    const profile = JSON.parse(vm.runInContext('JSON.stringify(quizResult.profile)', context));
     assert.ok(Math.abs(profile.energia - 0.35) < 1e-10);
     assert.ok(Math.abs(profile.ritmo - 0.8) < 1e-10);
     assert.ok(Math.abs(profile.companhia + 0.3) < 1e-10);
-    assert.equal(vm.runInContext('axisResult.ranking.length', context), 3);
+    assert.equal(vm.runInContext('quizResult.ranking.length', context), 3);
+});
+
+test('apresentadores preservam porcentagens de pontos e não atribuem porcentagens aos eixos', () => {
+    const context = createInterfaceContext();
+    assert.equal(vm.runInContext('quizResultPresenters.points.formatAlternative({ score: 0.5 }, { score: 2 })', context), ' (25%)');
+    assert.equal(vm.runInContext('quizResultPresenters.points.formatAlternative({ score: -1 }, { score: 0 })', context), ' (0%)');
+    assert.equal(vm.runInContext('quizResultPresenters.axes.formatAlternative()', context), '');
 });
 
 test('emoji explícito tem prioridade e o último emoji do texto é preservado', () => {

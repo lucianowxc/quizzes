@@ -80,7 +80,7 @@ try {
 
 try {
   if (QuizCore.getQuizType(quizData) === 'axes') {
-    QuizCore.validateQuiz(quizData);
+    QuizCore.createQuiz(quizData).validate();
     if (checkCoverage) {
       error('A verificação de cobertura de resultados ainda não oferece suporte a quizzes por eixos.');
       process.exit(1);

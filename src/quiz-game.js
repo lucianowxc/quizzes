@@ -1,27 +1,15 @@
 function initializeQuiz() {
-    generateQuestionIds();
+    QuizCore.generateQuestionIds(quizData);
+    activeQuiz = QuizCore.createQuiz(quizData);
     
     document.getElementById('quiz-title').textContent = quizData.title;
-    scores = Object.keys(quizData.descriptions).reduce((acc, key) => ({ ...acc, [key]: 0 }), {});
-    axisResult = null;
+    quizResult = null;
     currentQuestionIndex = 0; // Reset question index
     selectedAnswers = []; // Reset selected answers
     questionHistory = [];
     showQuestion();
     document.getElementById('quiz-search-container').classList.add('hidden');
     document.getElementById('quiz-posts').classList.add('hidden'); // Hide quiz posts
-}
-
-function generateQuestionIds() {
-    quizData.questions.forEach((q, idx) => {
-        if (!q.id) {
-            q.id = `q${idx}`;
-        }
-    });
-}
-
-function getQuestionIndexById(id) {
-    return quizData.questions.findIndex(q => q.id === id);
 }
 
 function showQuestion() {
@@ -97,35 +85,18 @@ function showQuestion() {
 }
 
 function selectAnswer(answerIndex) {
-    selectedAnswers[currentQuestionIndex] = answerIndex;
-    
-    questionHistory.push(currentQuestionIndex);
-    const activePath = new Set(questionHistory);
-    selectedAnswers.forEach((selectedAnswer, questionIndex) => {
-        if (selectedAnswer !== undefined && !activePath.has(questionIndex)) {
-            delete selectedAnswers[questionIndex];
-        }
-    });
-    
-    const answer = quizData.questions[currentQuestionIndex].answers[answerIndex];
+    const { answer, nextQuestionIndex } = QuizCore.selectAnswer(
+        quizData, currentQuestionIndex, answerIndex, selectedAnswers, questionHistory
+    );
     const answerEmoji = getAnswerEmoji(answer);
-    if (answer.nextQuestion) {
-        const nextIndex = getQuestionIndexById(answer.nextQuestion);
-        if (nextIndex !== -1) {
-            currentQuestionIndex = nextIndex;
-        } else {
-            currentQuestionIndex++;
-        }
-    } else {
-        currentQuestionIndex++;
-    }
+    currentQuestionIndex = nextQuestionIndex;
     
     if (currentQuestionIndex < quizData.questions.length) {
         showQuestion();
         showSelectedAnswerEmojis(answerEmoji);
     } else {
         try {
-            calculateScores();
+            quizResult = activeQuiz.calculate(selectedAnswers);
         } catch (error) {
             console.error('Erro ao calcular o resultado:', error);
             alert(`Não foi possível calcular o resultado: ${error.message}`);
@@ -183,19 +154,11 @@ function showSelectedAnswerEmojis(emoji) {
 }
 
 function previousQuestion() {
-    if (questionHistory.length > 0) {
-        currentQuestionIndex = questionHistory.pop();
-        selectedAnswers[currentQuestionIndex] = undefined; // Limpar resposta anterior
+    const previousIndex = QuizCore.previousQuestion(selectedAnswers, questionHistory);
+    if (previousIndex !== null) {
+        currentQuestionIndex = previousIndex;
         questionDirection = 'backward';
         showQuestion();
-    }
-}
-
-function calculateScores() {
-    if (QuizCore.getQuizType(quizData) === 'axes') {
-        axisResult = QuizCore.calculateAxisResult(quizData, selectedAnswers);
-    } else {
-        scores = QuizCore.calculateScores(quizData, selectedAnswers);
     }
 }
 
@@ -203,8 +166,7 @@ function restartQuiz() {
     currentQuestionIndex = 0;
     selectedAnswers = []; // Reset selected answers
     questionHistory = [];
-    scores = Object.keys(quizData.descriptions).reduce((acc, key) => ({ ...acc, [key]: 0 }), {});
-    axisResult = null;
+    quizResult = null;
     showQuestion();
 }
 
@@ -212,6 +174,7 @@ function returnToQuizSelection() {
     document.getElementById('quiz-title').textContent = 'Quiz de Personalidade';
     document.getElementById('quiz').innerHTML = '<p>Escolha um dos quizzes abaixo para descobrir mais sobre você!</p>';
     currentQuizFile = ''; // Reset current quiz file
+    activeQuiz = null;
     currentPage = 1; // Reset current page
     questionHistory = [];
     loadQuizList(); // Reload quiz list
@@ -223,17 +186,12 @@ function returnToQuizSelection() {
 
 function updateProgress() {
     const progress = document.getElementById('progress');
-    const hasBranching = quizData.questions.some(question =>
-        question.answers.some(answer => answer.nextQuestion)
-    );
-    const questionNumber = hasBranching ? questionHistory.length + 1 : currentQuestionIndex + 1;
+    const { number, text } = QuizCore.getProgress(quizData, currentQuestionIndex, questionHistory);
 
     if (progress) {
-        progress.textContent = hasBranching
-            ? `Pergunta ${questionNumber} · ${questionHistory.length} respondidas`
-            : `Pergunta ${questionNumber} de ${quizData.questions.length}`;
+        progress.textContent = text;
     }
 
-    return questionNumber;
+    return number;
 }
 

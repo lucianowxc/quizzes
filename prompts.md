@@ -388,7 +388,7 @@ O formato por eixos é uma alternativa ao modelo de pontuação descrito acima. 
 3. Em cada resultado de `descriptions`, defina `position` com um valor entre -1 e 1 para **todos** os eixos, além de `title`, `emoji`, `subtitle` e `text`.
 4. Cada caminho possível deve contribuir pelo menos uma vez para cada eixo. Perguntas podem usar `id` e `nextQuestion`; IDs devem ser únicos, referências devem existir e ciclos não são permitidos.
 5. O perfil é a média das contribuições de cada eixo. O resultado é o ponto com menor distância euclidiana ao perfil; em empate, vale a ordem de enumeração das chaves em `descriptions`. Os eixos têm o mesmo peso.
-6. Valide o arquivo com `node tools/validate-quiz.js quizzes/nomeDoQuiz.json`. A interface principal suporta esse formato; a página de estatísticas e a opção `--check-coverage` ainda não o suportam.
+6. Valide o arquivo com `node tools/validate-quiz.js quizzes/nomeDoQuiz.json`. A interface principal e o quiz interativo da página de estatísticas suportam esse formato. Na estatística parcial, eixos sem resposta são considerados zero; a análise de combinações, o rebalanceamento e a opção `--check-coverage` ainda não o suportam.
 
 Quizzes existentes sem `type` continuam usando `points` e o cálculo de pontuação anterior.
 

@@ -1,7 +1,7 @@
 let quizData;
+let activeQuiz = null;
 let currentQuestionIndex = 0;
-let scores = {};
-let axisResult = null;
+let quizResult = null;
 let currentPage = 1;
 const quizzesPerPage = 14;
 let currentQuizSearch = '';

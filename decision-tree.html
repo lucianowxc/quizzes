@@ -7,7 +7,10 @@
     <meta name="keywords" content="quiz, teste, visualização, estatística">
     <title>Teste de Quiz e Análise de Combinações</title>
     <link rel="stylesheet" href="src/styles.css">
+    <script src="src/quiz-points.js"></script>
+    <script src="src/quiz-axes.js"></script>
     <script src="src/quiz-core.js"></script>
+    <script src="src/quiz-loader.js"></script>
     <script src="src/decision-tree.js"></script>
 </head>
 <body>
@@ -30,14 +33,15 @@
         </div>
         <div class="visualization-tabs">
             <button class="tab-button active" onclick="switchTab('interactive')">Quiz Interativo</button>
-            <button class="tab-button" onclick="switchTab('analysis')">Análise de Combinações</button>
-            <button class="tab-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz e Baixar</button>
+            <button id="analysis-tab" class="tab-button" onclick="switchTab('analysis')">Análise de Combinações</button>
+            <button id="rebalance-button" class="tab-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz e Baixar</button>
         </div>
+        <p id="axes-analysis-notice" class="hidden">A análise de combinações e o rebalanceamento ainda não estão disponíveis para quizzes por eixos.</p>
         
         <!-- Explicações específicas para cada tab -->
         <div id="interactive-explanation" class="explanation-section">
             <h2>Modo Quiz Interativo</h2>
-            <p>Responda ao quiz, veja a pontuação em tempo real e altere respostas anteriores.</p>
+            <p id="interactive-description">Responda ao quiz, veja a pontuação em tempo real e altere respostas anteriores.</p>
         </div>
         
         <div id="analysis-explanation" class="explanation-section hidden">

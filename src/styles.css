@@ -864,6 +864,15 @@ select {
     width: 100%;
 }
 
+.statistics-axis-meter {
+    width: 100%;
+}
+
+.visualization-tabs button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 .settings-toggle {
     display: inline-flex;
     align-items: center;
