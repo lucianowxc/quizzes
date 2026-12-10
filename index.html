@@ -19,7 +19,10 @@
     </div>
     <div class="quiz-search" id="quiz-search-container">
         <label for="quiz-search">Buscar quizzes</label>
-        <input type="search" id="quiz-search" placeholder="Digite um tema ou título">
+        <div class="quiz-search-row">
+            <input type="search" id="quiz-search" placeholder="Digite um tema ou título">
+            <a href="criar-quiz.html" class="create-quiz-link">Quero criar meu próprio quiz</a>
+        </div>
     </div>
     <div class="quiz-posts" id="quiz-posts">
         <!-- Quiz posts will be added dynamically -->
@@ -38,7 +41,7 @@
         </p>
     </div>
     <div class="footer" role="contentinfo">
-        <p>Desenvolvido por: Luciano Cejnog - <a href='https://github.com/lucianowxc/quizzes'> Link do Repositório</a> - <a href="https://github.com/lucianowxc/quizzes/blob/main/prompts.md">Roteiro para criação de quiz no Copilot</a> - <a href="decision-tree.html">Estatísticas para nerds!</a> - <a href="https://github.com/lucianowxc/quizzes/issues/new?template=novo-quiz.yml">Enviar novo quiz</a>. <a onclick="openSuggestionBox()">Envie suas sugestões de quiz</a></p>
+        <p>Desenvolvido por: Luciano Cejnog - <a href='https://github.com/lucianowxc/quizzes'> Link do Repositório</a> - <a href="https://github.com/lucianowxc/quizzes/blob/main/prompts.md">Roteiro para criação de quiz no Copilot</a> - <a href="decision-tree.html">Estatísticas para nerds!</a> - <a href="criar-quiz.html">Quero criar meu próprio quiz</a> - <a href="https://github.com/lucianowxc/quizzes/issues/new?template=novo-quiz.yml">Enviar novo quiz</a>. <a onclick="openSuggestionBox()">Envie suas sugestões de quiz</a></p>
     </div>
     <script src="src/quiz-points.js"></script>
     <script src="src/quiz-axes.js"></script>

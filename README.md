@@ -48,6 +48,8 @@ A descrição técnica completa do algoritmo está em [`docs/algoritmo-rebalance
 
 ## Envio de quiz por issue
 
+Na página **Quero criar meu próprio quiz** (`criar-quiz.html`), copie o roteiro para a IA de sua preferência, cole o JSON gerado e valide sua estrutura básica. Informe o nome do arquivo e a descrição, copie o JSON e abra o formulário do GitHub para colá-lo e enviar a issue. O envio exige uma conta no GitHub e não é automático.
+
 Abra uma issue usando o template **Enviar novo quiz** em `.github/ISSUE_TEMPLATE/novo-quiz.yml`. Informe o nome do arquivo, uma descrição curta e cole o objeto JSON completo.
 
 A Action:

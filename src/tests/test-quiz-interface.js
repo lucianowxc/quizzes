@@ -111,6 +111,63 @@ function createStatisticsContext() {
     return { context, elements, alerts, confirmations, analysisElements, workers };
 }
 
+function createQuizCreationContext() {
+    const ids = ['creation-guide', 'guide-status', 'quiz-json', 'quiz-status', 'issue-status',
+        'copy-guide', 'validate-quiz', 'copy-json', 'issue-form', 'quiz-description'];
+    const elements = Object.fromEntries(ids.map(id => [id, {
+        value: '', textContent: '', disabled: false, handlers: {},
+        addEventListener(type, handler) { this.handlers[type] = handler; },
+        focus() { this.focused = true; },
+        select() { this.selected = true; }
+    }]));
+    let copied;
+    const context = vm.createContext({
+        document: { getElementById: id => elements[id] },
+        navigator: { clipboard: { writeText: async text => { copied = text; } } },
+        fetch: async () => ({ ok: true, text: async () => 'Roteiro completo' })
+    });
+    for (const file of ['quiz-points.js', 'quiz-axes.js', 'quiz-core.js', 'criar-quiz.js']) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
+    }
+    return { context, elements, copied: () => copied };
+}
+
+test('criação de quiz valida o JSON antes de copiar ou abrir a issue', async () => {
+    const { elements, copied } = createQuizCreationContext();
+    elements['quiz-json'].value = '{ inválido';
+    let prevented = false;
+    elements['issue-form'].handlers.submit({ preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.match(elements['quiz-status'].textContent, /Não foi possível validar/);
+    assert.equal(elements['quiz-json'].focused, true);
+
+    const quiz = { title: 'Teste', questions: [{ question: 'Q', answers: [{ text: 'A', points: { a: 1 } }] }], descriptions: { a: { title: 'A' } } };
+    elements['quiz-json'].value = JSON.stringify(quiz);
+    elements['copy-json'].handlers.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(copied(), JSON.stringify(quiz));
+    assert.match(elements['issue-status'].textContent, /JSON copiado/);
+    elements['quiz-description'].value = '   ';
+    prevented = false;
+    elements['issue-form'].handlers.submit({ preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.match(elements['issue-status'].textContent, /Informe uma descrição/);
+    elements['quiz-description'].value = 'Descrição';
+    prevented = false;
+    elements['issue-form'].handlers.submit({ preventDefault() { prevented = true; } });
+    assert.equal(prevented, false);
+    elements['quiz-json'].handlers.input();
+    assert.equal(elements['quiz-status'].textContent, '');
+});
+
+test('criação de quiz informa falha de cópia e permite copiar manualmente', async () => {
+    const { context, elements } = createQuizCreationContext();
+    context.navigator.clipboard.writeText = async () => { throw new Error('permissão negada'); };
+    await vm.runInContext('copyText("roteiro", guide, guideStatus, "copiado")', context);
+    assert.equal(elements['creation-guide'].selected, true);
+    assert.match(elements['guide-status'].textContent, /permissão negada.*copie manualmente/);
+});
+
 test('comparação de eixos permite selecionar vários resultados e visualizar prévias', () => {
     const { context } = createStatisticsContext();
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../quiz-result.js'), 'utf8'), context);

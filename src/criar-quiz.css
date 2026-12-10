@@ -1,0 +1,47 @@
+.create-quiz {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.create-quiz section {
+    margin: 24px 0;
+    padding: 18px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+}
+
+.create-quiz section h2 {
+    margin-top: 0;
+}
+
+.create-quiz label,
+.create-quiz small {
+    display: block;
+    margin-top: 12px;
+}
+
+.create-quiz textarea,
+.create-quiz input:not([type="hidden"]) {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 5px;
+    font: inherit;
+}
+
+.create-quiz textarea {
+    resize: vertical;
+    font-family: monospace;
+}
+
+.create-quiz button {
+    display: inline-block;
+    margin: 12px 8px 0 0;
+}
+
+.create-quiz button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}

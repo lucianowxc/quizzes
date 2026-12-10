@@ -345,6 +345,28 @@ select {
     font-weight: bold;
 }
 
+.quiz-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.quiz-search-row input[type="search"] {
+    flex: 1 1 220px;
+    width: auto;
+    margin-top: 0;
+}
+
+.create-quiz-link {
+    color: var(--primary-color);
+    font-size: 0.9em;
+}
+
+body.dark-mode .create-quiz-link {
+    color: var(--dark-font-color);
+}
+
 .quiz-search-empty {
     grid-column: 1 / -1;
     text-align: center;

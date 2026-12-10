@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crie e envie seu próprio quiz">
+    <title>Quero criar meu próprio quiz</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <link rel="stylesheet" href="src/criar-quiz.css">
+</head>
+<body>
+    <main class="quiz-container create-quiz">
+        <h1>Quero criar meu próprio quiz</h1>
+        <p>Crie um quiz com ajuda de uma IA e envie-o para revisão. Você precisará de uma conta no GitHub para abrir a issue.</p>
+
+        <section>
+            <h2>1. Copie o roteiro</h2>
+            <p>O roteiro reúne instruções, exemplos e formatos de quiz. Copie-o ou consulte a <a href="https://github.com/lucianowxc/quizzes/blob/main/prompts.md" target="_blank" rel="noopener">versão completa no GitHub</a>.</p>
+            <label for="creation-guide">Roteiro de criação</label>
+            <textarea id="creation-guide" rows="8" readonly aria-describedby="guide-status">Carregando roteiro...</textarea>
+            <button type="button" id="copy-guide" disabled>Copiar roteiro</button>
+            <p id="guide-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section>
+            <h2>2. Crie o quiz com sua IA</h2>
+            <ol>
+                <li>Abra a ferramenta de IA de sua preferência e envie o roteiro copiado.</li>
+                <li>Informe o tema, o número de perguntas, alternativas e resultados, além do tom desejado.</li>
+                <li>Peça o quiz completo em um único objeto JSON, sem comentários ou blocos de Markdown.</li>
+                <li>Revise perguntas, respostas e resultados. Evite enviar informações pessoais à IA.</li>
+            </ol>
+            <p>A submissão automática verifica a cobertura de até 20.000 caminhos finais. Quizzes maiores não passam nessa verificação.</p>
+        </section>
+
+        <section>
+            <h2>3. Cole e valide o JSON</h2>
+            <label for="quiz-json">JSON completo do quiz</label>
+            <textarea id="quiz-json" rows="12" placeholder='{"title": "Meu quiz", "questions": [], "descriptions": {}}' spellcheck="false"></textarea>
+            <button type="button" id="validate-quiz">Validar estrutura</button>
+            <p id="quiz-status" role="status" aria-live="polite"></p>
+            <p>A validação nesta página verifica a estrutura básica, mas não garante a cobertura ou a aprovação do quiz. O GitHub fará verificações adicionais.</p>
+        </section>
+
+        <section>
+            <h2>4. Envie uma issue no GitHub</h2>
+            <p>Preencha os dados, copie o JSON e abra o formulário. No GitHub, cole o JSON no campo indicado, revise e confirme o envio. A issue não é criada automaticamente.</p>
+            <form id="issue-form" action="https://github.com/lucianowxc/quizzes/issues/new" method="get" target="_blank" rel="noopener">
+                <input type="hidden" name="template" value="novo-quiz.yml">
+                <label for="quiz-filename">Nome do arquivo</label>
+                <input id="quiz-filename" name="filename" required pattern="quiz[A-Za-z0-9\-]+\.json" placeholder="quizMeuTema.json" aria-describedby="filename-help">
+                <small id="filename-help">Use quiz, seguido de letras, números ou hífens, e termine em .json.</small>
+                <label for="quiz-description">Descrição para o catálogo</label>
+                <input id="quiz-description" name="description" required placeholder="Descubra qual resultado combina com você!">
+                <button type="button" id="copy-json">Copiar JSON</button>
+                <button type="submit">Abrir formulário de issue</button>
+            </form>
+            <p id="issue-status" role="status" aria-live="polite"></p>
+        </section>
+        <p><a href="index.html">Voltar à página inicial</a></p>
+    </main>
+    <script src="src/quiz-points.js"></script>
+    <script src="src/quiz-axes.js"></script>
+    <script src="src/quiz-core.js"></script>
+    <script src="src/criar-quiz.js"></script>
+</body>
+</html>
