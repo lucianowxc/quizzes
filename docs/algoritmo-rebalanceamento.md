@@ -1,4 +1,6 @@
-# Algoritmo de rebalanceamento de quizzes por eixos
+# Algoritmos de rebalanceamento de quizzes
+
+## Quizzes por eixos
 
 O rebalanceamento busca uma proposta que distribua os caminhos finais de um quiz por eixos de forma mais uniforme entre os resultados, sem alterar perguntas, respostas, textos ou a estrutura do arquivo.
 
@@ -85,4 +87,20 @@ Uma proposta só é oferecida ou gravada quando:
 - a proposta melhora a distribuição ou recupera cobertura.
 
 A ferramenta continua sendo heurística. Não altera o arquivo original no modo de prévia e permite baixar ou gravar uma proposta separadamente para revisão.
+
+## Quizzes tradicionais por pontos
+
+A busca começa na pontuação original e ajusta as contribuições de cada resposta para cada resultado. Uma contribuição ausente pode ser adicionada, mas nenhuma varia mais que 0,2 em relação ao valor original, considerado zero quando ausente. Valores positivos ou negativos não têm o sinal invertido; contribuições originalmente nulas ou ausentes não se tornam negativas.
+
+O objetivo combina cobertura e uniformidade. Para `R` resultados e `C` caminhos finais, a penalidade por resultado inalcançável é `R × (R - 1) + 1`, superior ao maior desequilíbrio normalizado possível:
+
+```text
+objetivo =
+  Σ ((contagem[r] - C/R) / (C/R))²
+  + (R × (R - 1) + 1) × quantidade_de_resultados_inalcançáveis
+```
+
+Primeiro, o descenso por coordenadas testa ajustes de -0,1, +0,1, -0,2 e +0,2 e aceita melhorias. Ele usa no máximo metade do orçamento de avaliações, reservando o restante para recozimento simulado. A segunda fase altera uma contribuição por vez, com passos aleatórios limitados; pode aceitar estados iguais ou piores para atravessar platôs e escapar de mínimos locais. A temperatura diminui ao longo dessa fase e a seed fixa torna a busca reproduzível.
+
+A melhor distribuição encontrada é guardada separadamente do estado corrente, inclusive durante movimentos temporariamente piores. Se ela não melhorar o quiz original, nada é oferecido; se ainda houver resultados inalcançáveis, a melhor tentativa é exibida sem download. A busca termina ao atingir uma distribuição perfeitamente uniforme ou o limite de até 3.000 avaliações, reduzido para quizzes com muitos caminhos. Ela não garante o ótimo global.
 

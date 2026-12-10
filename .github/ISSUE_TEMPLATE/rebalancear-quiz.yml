@@ -1,0 +1,25 @@
+name: Enviar proposta de rebalanceamento
+description: Envie uma proposta rebalanceada para revisão
+title: "[Rebalanceamento] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Copie o JSON da proposta na página de estatísticas e cole-o abaixo.
+        A proposta será revisada manualmente; o envio não altera o quiz publicado.
+  - type: input
+    id: quiz
+    attributes:
+      label: Quiz original
+      description: Informe o nome ou caminho do quiz original.
+      placeholder: quizzes/quizExemplo.json
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: JSON da proposta rebalanceada
+      description: Cole o JSON completo da proposta gerada pela página de estatísticas.
+      render: json
+    validations:
+      required: true

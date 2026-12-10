@@ -95,6 +95,55 @@ test('rebalanceamento de pontos é determinístico, melhora a distribuição e n
     }
 });
 
+test('busca híbrida de pontos recupera cobertura em um platô e conserva a melhor proposta', () => {
+    const data = {
+        title: 'Platô',
+        descriptions: { a: { title: 'A' }, b: { title: 'B' }, c: { title: 'C' } },
+        questions: [
+            { question: 'Um', answers: [
+                { text: 'A', points: { a: 0.6, b: 0.7, c: 0.8 } },
+                { text: 'B', points: { a: 0.1, b: 0.7, c: 0.3 } }
+            ] },
+            { question: 'Dois', answers: [
+                { text: 'A', points: { a: 0.2, b: 0.7, c: 0 } },
+                { text: 'B', points: { a: 0.1, b: 0.6, c: 0.7 } }
+            ] },
+            { question: 'Três', answers: [
+                { text: 'A', points: { a: 0.5, b: 0.8, c: 0.4 } },
+                { text: 'B', points: { a: 0.2, b: 0.4, c: 0.2 } }
+            ] }
+        ]
+    };
+    const original = clone(data);
+    const result = QuizAnalysis.rebalance(data);
+    assert.deepEqual(result.before.counts, { a: 0, b: 7, c: 1 });
+    assert.equal(result.status, 'changed');
+    assert.deepEqual(result.after.counts, { a: 2, b: 3, c: 3 });
+    assert.deepEqual(QuizAnalysis.analyze(result.quiz).counts, result.after.counts);
+    assert.deepEqual(QuizAnalysis.rebalance(data).quiz, result.quiz);
+    assert.deepEqual(data, original);
+    for (let i = 0; i < data.questions.length; i++) {
+        for (let j = 0; j < data.questions[i].answers.length; j++) {
+            const before = data.questions[i].answers[j].points;
+            const after = result.quiz.questions[i].answers[j].points;
+            for (const [key, value] of Object.entries(after)) {
+                assert.ok(Math.abs(value - (before[key] ?? 0)) <= 0.2000000001);
+                assert.ok((before[key] ?? 0) < 0 ? value <= 0 : value >= 0);
+            }
+        }
+    }
+});
+
+test('rebalanceamento de pontos preserva o sinal de contribuições negativas', () => {
+    const data = clone(pointsQuiz);
+    data.questions[0].answers[0].points.b = -0.1;
+    const result = QuizAnalysis.rebalance(data);
+    assert.equal(result.status, 'changed');
+    const adjusted = result.quiz.questions[0].answers[0].points.b;
+    assert.ok(adjusted <= 0);
+    assert.ok(Math.abs(adjusted + 0.1) <= 0.2000000001);
+});
+
 test('rebalanceamento por eixos mantém cobertura, limites e contribuições omitidas', () => {
     const data = require('../../quizzes/quizEstiloAventura.json');
     const original = JSON.stringify(data);
@@ -113,6 +162,21 @@ test('rebalanceamento por eixos mantém cobertura, limites e contribuições omi
             assert.ok(Math.abs(value - answer.axes[key]) <= 0.2000000001);
         }
     }));
+});
+
+test('progresso da busca informa avaliações para quizzes por pontos e por eixos', () => {
+    for (const data of [pointsQuiz, require('../../quizzes/quizEstiloAventura.json')]) {
+        const updates = [];
+        const result = QuizAnalysis.rebalance(data, {
+            onProgress: (evaluations, maxEvaluations) => updates.push({ evaluations, maxEvaluations })
+        });
+        assert.ok(updates.length > 0);
+        assert.ok(updates.every(update =>
+            update.evaluations > 0 && update.evaluations <= result.evaluations &&
+            update.maxEvaluations === result.maxEvaluations
+        ));
+        assert.deepEqual(result.after.counts, QuizAnalysis.rebalance(data).after.counts);
+    }
 });
 
 test('reescalamento por eixos amplia os valores após o rebalanceamento', () => {

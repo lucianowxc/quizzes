@@ -34,17 +34,10 @@
             </div>
         </div>
         <div class="visualization-tabs">
-            <button class="tab-button active" onclick="switchTab('interactive')">Quiz Interativo</button>
+            <button id="interactive-tab" class="tab-button active" onclick="switchTab('interactive')">Quiz Interativo</button>
             <button id="analysis-tab" class="tab-button" onclick="switchTab('analysis')">Análise de Combinações</button>
-            <button id="rebalance-button" class="tab-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz e Baixar</button>
+            <button id="rebalance-tab" class="tab-button" onclick="switchTab('rebalance')">Rebalanceamento</button>
         </div>
-        <section id="rebalance-status" class="rebalance-status hidden" role="status" aria-live="polite">
-            <div>
-                <h2 id="rebalance-status-title"></h2>
-                <pre id="rebalance-status-text"></pre>
-            </div>
-            <button type="button" id="rebalance-status-close" aria-label="Fechar resultado do rebalanceamento">Fechar</button>
-        </section>
         
         <!-- Explicações específicas para cada tab -->
         <div id="interactive-explanation" class="explanation-section">
@@ -62,6 +55,40 @@
 
         <div id="analysis-section" class="tab-content hidden">
             <div id="analysis-results"></div>
+        </div>
+
+        <div id="rebalance-explanation" class="explanation-section hidden">
+            <h2>Rebalanceamento do Quiz</h2>
+            <p>Compare a distribuição dos caminhos antes e depois de buscar uma proposta mais equilibrada. Cada caminho é considerado igualmente; as porcentagens não representam probabilidades de respostas reais.</p>
+            <p>Em quizzes por eixos, a busca combina agrupamento de perfis, ajustes de coordenadas e recozimento simulado. Em quizzes por pontos, combina ajustes de pontuação e recozimento simulado. A busca prioriza resultados alcançáveis e uma distribuição mais uniforme, sem garantir uma solução ótima.</p>
+            <p><a href="https://github.com/lucianowxc/quizzes/blob/main/docs/algoritmo-rebalanceamento.md" target="_blank" rel="noopener">Leia como funcionam os algoritmos de rebalanceamento</a></p>
+            <button id="rebalance-button" class="analysis-button" onclick="rebalanceCurrentQuiz()">Rebalancear Quiz</button>
+        </div>
+        <div id="rebalance-section" class="tab-content hidden">
+            <div class="analysis-container">
+                <p id="rebalance-message" role="status" aria-live="polite">Selecione um quiz e inicie o rebalanceamento.</p>
+                <div id="rebalance-progress" class="analysis-progress hidden">
+                    <label for="rebalance-progress-bar">Progresso da busca</label>
+                    <progress id="rebalance-progress-bar" max="1"></progress>
+                    <p id="rebalance-progress-text" class="progress-text">Preparando análise dos caminhos...</p>
+                </div>
+                <div id="rebalance-comparison" class="hidden">
+                    <h2>Distribuição dos Resultados</h2>
+                    <p id="rebalance-summary"></p>
+                    <div class="rebalance-table-wrapper">
+                        <table class="results-table">
+                            <thead><tr><th scope="col">Resultado</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+                            <tbody id="rebalance-results"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="rebalance-actions" class="hidden">
+                    <button id="rebalance-download" class="analysis-button" onclick="downloadRebalanceProposal()">Baixar proposta</button>
+                    <button class="analysis-button" onclick="copyRebalanceProposal()">Copiar JSON da proposta</button>
+                    <p>Para enviar a proposta para revisão, copie o JSON e cole-o no formulário da issue.</p>
+                    <a id="rebalance-issue" href="https://github.com/lucianowxc/quizzes/issues/new?template=rebalancear-quiz.yml" target="_blank" rel="noopener">Criar issue para rebalancear</a>
+                </div>
+            </div>
         </div>
 
         <div id="interactive-section" class="tab-content">

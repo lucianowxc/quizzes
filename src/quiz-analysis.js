@@ -90,7 +90,17 @@ const QuizAnalysis = (() => {
         return copy;
     }
 
-    function rebalanceAxesHybrid(data, paths, before) {
+    function createSeededRandom(seed) {
+        return () => {
+            seed |= 0;
+            seed = seed + 0x6d2b79f5 | 0;
+            let value = Math.imul(seed ^ seed >>> 15, 1 | seed);
+            value = value + Math.imul(value ^ value >>> 7, 61 | value) ^ value;
+            return ((value ^ value >>> 14) >>> 0) / 4294967296;
+        };
+    }
+
+    function rebalanceAxesHybrid(data, paths, before, onProgress) {
         let copy = JSON.parse(JSON.stringify(data));
         const maxEvaluations = Math.min(3000, Math.max(1, Math.floor(2000000 / paths.length)));
         const resultKeys = Object.keys(copy.descriptions);
@@ -218,6 +228,7 @@ const QuizAnalysis = (() => {
                     variable.values[variable.key] = candidate;
                     evaluations++;
                     const next = analyze(copy, paths);
+                    if (onProgress && (evaluations === 1 || evaluations % 10 === 0)) onProgress(evaluations, maxEvaluations);
                     const nextScore = objective(next);
                     if (nextScore < bestScore) {
                         bestCandidate = candidate;
@@ -233,14 +244,7 @@ const QuizAnalysis = (() => {
             }
         }
 
-        let seed = 0x5ad30c1;
-        const random = () => {
-            seed |= 0;
-            seed = seed + 0x6d2b79f5 | 0;
-            let value = Math.imul(seed ^ seed >>> 15, 1 | seed);
-            value = value + Math.imul(value ^ value >>> 7, 61 | value) ^ value;
-            return ((value ^ value >>> 14) >>> 0) / 4294967296;
-        };
+        const random = createSeededRandom(0x5ad30c1);
 
         let annealingEvaluations = 0;
         while (evaluations < maxEvaluations) {
@@ -259,6 +263,7 @@ const QuizAnalysis = (() => {
             evaluations++;
             annealingEvaluations++;
             const next = analyze(copy, paths);
+            if (onProgress && (evaluations === 1 || evaluations % 10 === 0)) onProgress(evaluations, maxEvaluations);
             const nextScore = objective(next);
             const progress = annealingEvaluations / Math.max(1, maxEvaluations);
             const temperature = 12 * (1 - progress) + 0.5;
@@ -275,6 +280,98 @@ const QuizAnalysis = (() => {
         return { quiz: copy, analysis: current, evaluations, maxEvaluations };
     }
 
+    function rebalancePointsHybrid(data, paths, before, onProgress) {
+        const copy = JSON.parse(JSON.stringify(data));
+        const maxEvaluations = Math.min(3000, Math.max(1, Math.floor(2000000 / paths.length)));
+        const resultKeys = Object.keys(copy.descriptions);
+        const variables = [];
+        for (const question of copy.questions) {
+            for (const answer of question.answers) {
+                for (const key of resultKeys) {
+                    const exists = Object.hasOwn(answer.points, key);
+                    const original = exists ? answer.points[key] : 0;
+                    variables.push({ values: answer.points, key, exists, original });
+                }
+            }
+        }
+
+        const objective = analysis =>
+            analysis.missing.length * (resultKeys.length * (resultKeys.length - 1) + 1) +
+            analysis.imbalance / (paths.length ** 2);
+        const setValue = (variable, value) => {
+            if (!variable.exists && value === 0) delete variable.values[variable.key];
+            else variable.values[variable.key] = value;
+        };
+        const valid = (variable, value) =>
+            Math.abs(value - variable.original) <= 0.2000000001 &&
+            (variable.original < 0 ? value <= 0 : value >= 0);
+
+        let score = objective(before);
+        let best = before;
+        let bestScore = score;
+        let bestQuiz = JSON.parse(JSON.stringify(copy));
+        let evaluations = 0;
+        const evaluate = () => {
+            const next = analyze(copy, paths);
+            evaluations++;
+            if (onProgress && (evaluations === 1 || evaluations % 10 === 0)) {
+                onProgress(evaluations, maxEvaluations);
+            }
+            const nextScore = objective(next);
+            if (nextScore < bestScore) {
+                best = next;
+                bestScore = nextScore;
+                bestQuiz = JSON.parse(JSON.stringify(copy));
+            }
+            return nextScore;
+        };
+
+        const coordinateLimit = Math.ceil(maxEvaluations / 2);
+        let improved = true;
+        while (improved && evaluations < coordinateLimit && bestScore > 0) {
+            improved = false;
+            for (const variable of variables) {
+                for (const adjustment of [-0.1, 0.1, -0.2, 0.2]) {
+                    const old = variable.values[variable.key] ?? 0;
+                    const candidate = Number((old + adjustment).toFixed(4));
+                    if (!valid(variable, candidate)) continue;
+                    setValue(variable, candidate);
+                    const nextScore = evaluate();
+                    if (nextScore < score) {
+                        score = nextScore;
+                        improved = true;
+                    } else {
+                        setValue(variable, old);
+                    }
+                    if (evaluations >= coordinateLimit || bestScore === 0) break;
+                }
+                if (evaluations >= coordinateLimit || bestScore === 0) break;
+            }
+        }
+
+        const random = createSeededRandom(0x5ad30c1);
+        const annealingStart = evaluations;
+        while (evaluations < maxEvaluations && bestScore > 0) {
+            const variable = variables[Math.floor(random() * variables.length)];
+            const old = variable.values[variable.key] ?? 0;
+            const lower = variable.original < 0 ? variable.original - 0.2 : Math.max(0, variable.original - 0.2);
+            const upper = variable.original < 0 ? Math.min(0, variable.original + 0.2) : variable.original + 0.2;
+            const adjustment = (random() < 0.5 ? -1 : 1) * (0.01 + random() * 0.19);
+            let candidate = Number(Math.max(lower, Math.min(upper, old + adjustment)).toFixed(4));
+            if (!valid(variable, candidate)) candidate = old;
+            setValue(variable, candidate);
+            const nextScore = evaluate();
+            const progress = (evaluations - annealingStart) / Math.max(1, maxEvaluations - annealingStart);
+            const temperature = 0.3 * (1 - progress) + 0.001;
+            if (nextScore <= score || random() < Math.exp((score - nextScore) / temperature)) {
+                score = nextScore;
+            } else {
+                setValue(variable, old);
+            }
+        }
+        return { quiz: bestQuiz, analysis: best, evaluations, maxEvaluations };
+    }
+
     function rebalance(data, options = {}) {
         core.createQuiz(data).validate();
         const paths = enumeratePaths(data);
@@ -286,56 +383,20 @@ const QuizAnalysis = (() => {
         let current = before;
         const type = core.getQuizType(copy);
         let evaluations = 0;
-        let maxEvaluations = Math.min(300, Math.max(1, Math.floor(2000000 / paths.length)));
+        let maxEvaluations;
 
         if (type === 'axes') {
-            const hybrid = rebalanceAxesHybrid(copy, paths, before);
+            const hybrid = rebalanceAxesHybrid(copy, paths, before, options.onProgress);
             current = hybrid.analysis;
             copy = hybrid.quiz;
             evaluations = hybrid.evaluations;
             maxEvaluations = hybrid.maxEvaluations;
         } else {
-        const variables = [];
-        for (const question of copy.questions) {
-            for (const answer of question.answers) {
-                const values = answer.points;
-                if (!values) continue;
-                const keys = Object.keys(copy.descriptions);
-                for (const key of keys) {
-                    const exists = Object.hasOwn(values, key);
-                    variables.push({ values, key, exists, original: exists ? values[key] : 0 });
-                }
-            }
-        }
-        let improved = true;
-        while (improved && evaluations < maxEvaluations) {
-            improved = false;
-            for (const variable of variables) {
-                for (const adjustment of [-0.1, 0.1, -0.2, 0.2]) {
-                    const { values, key, original, exists } = variable;
-                    const currentValue = Object.hasOwn(values, key) ? values[key] : 0;
-                    const candidate = Number((currentValue + adjustment).toFixed(4));
-                    if (Math.abs(candidate - original) > 0.2000000001 ||
-                        (original > 0 && candidate < 0) || (original < 0 && candidate > 0) ||
-                        (type === 'points' && original >= 0 && candidate < 0) ||
-                        (type === 'axes' && (candidate < -1 || candidate > 1))) continue;
-                    values[key] = candidate;
-                    const next = analyze(copy, paths);
-                    evaluations++;
-                    if (next.missing.length < current.missing.length ||
-                        (next.missing.length === current.missing.length && next.imbalance < current.imbalance)) {
-                        current = next;
-                        improved = true;
-                    } else if (currentValue === 0 && !exists) {
-                        delete values[key];
-                    } else {
-                        values[key] = currentValue;
-                    }
-                    if (evaluations >= maxEvaluations) break;
-                }
-                if (evaluations >= maxEvaluations) break;
-            }
-        }
+            const hybrid = rebalancePointsHybrid(copy, paths, before, options.onProgress);
+            current = hybrid.analysis;
+            copy = hybrid.quiz;
+            evaluations = hybrid.evaluations;
+            maxEvaluations = hybrid.maxEvaluations;
         }
         if (current.missing.length) {
             return { status: 'not_found', before, after: current, evaluations, maxEvaluations };

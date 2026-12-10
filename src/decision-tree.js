@@ -5,12 +5,15 @@ const quizState = {
     questionHistory: [],
     currentQuiz: null,
     sourceQuiz: null,
+    sourceFile: null,
     activeQuiz: null,
     format: null,
     result: null
 };
 
 let questionTransitionTimer = null;
+let rebalanceProposal = null;
+let rebalanceWorker = null;
 
 const statisticsViews = {
     points: {
@@ -95,6 +98,7 @@ function loadSelectedQuiz() {
     const selectedFile = quizSelect.value;
     if (selectedFile) {
         clearQuestionTransition();
+        clearRebalanceResults();
         // Limpar todas as áreas do quiz
         const questionArea = document.getElementById('question-area');
         const scoresArea = document.getElementById('scores-area');
@@ -111,6 +115,7 @@ function loadSelectedQuiz() {
         quizState.questionHistory = [];
         quizState.currentQuiz = null;
         quizState.sourceQuiz = null;
+        quizState.sourceFile = null;
         quizState.activeQuiz = null;
         quizState.format = null;
         quizState.result = null;
@@ -123,17 +128,18 @@ function loadSelectedQuiz() {
 async function loadQuiz(file) {
     try {
         const quizData = await QuizLoader.fetchQuiz(file);
-        initializeQuiz(quizData);
+        initializeQuiz(quizData, file);
     } catch (error) {
         console.error('Erro ao carregar o quiz:', error);
         alert(`Erro ao carregar o quiz: ${error.message}`);
     }
 }
 
-function initializeQuiz(quizData) {
+function initializeQuiz(quizData, sourceFile = quizState.currentQuiz === quizData ? quizState.sourceFile : null) {
     if (quizState.currentQuiz !== quizData) {
         quizState.sourceQuiz = JSON.parse(JSON.stringify(quizData));
     }
+    quizState.sourceFile = sourceFile;
     QuizCore.generateQuestionIds(quizData);
     clearQuestionTransition();
     quizState.currentQuestionIndex = 0;
@@ -144,6 +150,7 @@ function initializeQuiz(quizData) {
     quizState.format = QuizCore.getQuizType(quizData);
     quizState.result = null;
     quizState.scores = {};
+    clearRebalanceResults();
 
     const axesQuiz = quizState.format === 'axes';
     document.getElementById('interactive-description').textContent = axesQuiz
@@ -671,27 +678,11 @@ function closeAnalysis() {
 }
 
 function switchTab(tabName) {
-    // Atualizar botões
-    const buttons = document.querySelectorAll('.tab-button');
-    buttons.forEach(button => {
-        button.classList.remove('active');
-        if (button.textContent.toLowerCase().includes(tabName)) {
-            button.classList.add('active');
-        }
-    });
-
-    // Atualizar seções e explicações
-    document.getElementById('interactive-section').classList.add('hidden');
-    document.getElementById('analysis-section').classList.add('hidden');
-    document.getElementById('interactive-explanation').classList.add('hidden');
-    document.getElementById('analysis-explanation').classList.add('hidden');
-
-    if (tabName === 'interactive') {
-        document.getElementById('interactive-section').classList.remove('hidden');
-        document.getElementById('interactive-explanation').classList.remove('hidden');
-    } else if (tabName === 'analysis') {
-        document.getElementById('analysis-section').classList.remove('hidden');
-        document.getElementById('analysis-explanation').classList.remove('hidden');
+    for (const name of ['interactive', 'analysis', 'rebalance']) {
+        const active = name === tabName;
+        document.getElementById(`${name}-tab`).classList.toggle('active', active);
+        document.getElementById(`${name}-section`).classList.toggle('hidden', !active);
+        document.getElementById(`${name}-explanation`).classList.toggle('hidden', !active);
     }
 
     // Gerenciar estado do quiz
@@ -728,106 +719,121 @@ function toggleQuizSelection() {
     }
 }
 
-// Add this new function
+function clearRebalanceResults() {
+    if (rebalanceWorker) {
+        rebalanceWorker.terminate();
+        rebalanceWorker = null;
+    }
+    rebalanceProposal = null;
+    document.getElementById('rebalance-button').disabled = false;
+    document.getElementById('rebalance-progress').classList.add('hidden');
+    document.getElementById('rebalance-progress-bar').removeAttribute('value');
+    document.getElementById('rebalance-progress-text').textContent = 'Preparando análise dos caminhos...';
+    document.getElementById('rebalance-message').textContent = 'Selecione um quiz e inicie o rebalanceamento.';
+    document.getElementById('rebalance-comparison').classList.add('hidden');
+    document.getElementById('rebalance-actions').classList.add('hidden');
+    document.getElementById('rebalance-results').innerHTML = '';
+}
+
 function rebalanceCurrentQuiz() {
+    clearRebalanceResults();
+    const message = document.getElementById('rebalance-message');
     if (!quizState.currentQuiz) {
-        showRebalanceStatus('Nenhum quiz carregado', 'Selecione ou carregue um quiz antes de rebalancear.', 'warning');
+        message.textContent = 'Nenhum quiz carregado. Selecione ou carregue um quiz antes de rebalancear.';
         return;
     }
 
-    const quizData = quizState.sourceQuiz;
-    let result;
+    let worker;
     try {
-        result = QuizAnalysis.rebalance(quizData);
+        worker = new Worker('src/rebalance-worker.js');
     } catch (error) {
-        showRebalanceStatus('Não foi possível rebalancear', error.message, 'warning');
+        message.textContent = `Não foi possível rebalancear: ${error.message}`;
         return;
     }
-    const formatCount = count => `${count} (${(count / result.before.total * 100).toFixed(2)}%)`;
-    const distribution = Object.keys(quizData.descriptions).map(key =>
-        `${quizData.descriptions[key].title}: ${formatCount(result.before.counts[key])} → ${formatCount(result.after.counts[key])}`
-    ).join('\n');
-    const report = `${result.before.total} caminhos (não probabilidades reais)\n` +
-        (result.status === 'not_found' ? 'Melhor tentativa, não gravada:\n' : '') + `${distribution}\n` +
-        `Busca: ${result.evaluations}/${result.maxEvaluations} avaliações.` +
-        (result.evaluations === result.maxEvaluations ? ' Limite atingido.' : '');
+    rebalanceWorker = worker;
+    document.getElementById('rebalance-button').disabled = true;
+    document.getElementById('rebalance-progress').classList.remove('hidden');
+    message.textContent = 'Buscando uma proposta de rebalanceamento...';
+    const quizData = quizState.sourceQuiz;
+    const finish = () => {
+        worker.terminate();
+        rebalanceWorker = null;
+        document.getElementById('rebalance-button').disabled = false;
+        document.getElementById('rebalance-progress').classList.add('hidden');
+    };
+    worker.onmessage = event => {
+        if (rebalanceWorker !== worker) return;
+        const data = event.data;
+        if (data.type === 'progress') {
+            const progress = document.getElementById('rebalance-progress-bar');
+            progress.max = data.maxEvaluations;
+            progress.value = data.evaluations;
+            document.getElementById('rebalance-progress-text').textContent =
+                `${data.evaluations} de até ${data.maxEvaluations} avaliações. A busca pode terminar antes do limite.`;
+        } else if (data.type === 'result') {
+            finish();
+            displayRebalanceResults(quizData, data.result);
+        } else if (data.type === 'error') {
+            finish();
+            message.textContent = `Não foi possível rebalancear: ${data.message}`;
+        }
+    };
+    worker.onerror = event => {
+        if (rebalanceWorker !== worker) return;
+        finish();
+        message.textContent = `Não foi possível rebalancear: ${event.message || 'erro ao executar a busca.'}`;
+    };
+    try {
+        worker.postMessage(quizData);
+    } catch (error) {
+        finish();
+        message.textContent = `Não foi possível iniciar o rebalanceamento: ${error.message}`;
+    }
+}
+
+function displayRebalanceResults(quizData, result) {
+    const message = document.getElementById('rebalance-message');
     if (result.status === 'not_found') {
-        showRebalanceStatus(
-            'Nenhuma proposta completa encontrada',
-            `${report}\n\nNão foi encontrada uma proposta com todos os resultados alcançáveis.`,
-            'warning'
-        );
-        return;
+        message.textContent = 'Nenhuma proposta completa encontrada. A tabela mostra a melhor tentativa, que não pode ser baixada porque nem todos os resultados são alcançáveis.';
+    } else if (result.status === 'unchanged') {
+        message.textContent = 'Nenhuma melhoria encontrada. O quiz já está tão equilibrado quanto a busca conseguiu encontrar.';
+    } else {
+        message.textContent = 'Proposta pronta para revisão. O quiz aberto não foi alterado.';
+        rebalanceProposal = result.quiz;
+        const issueUrl = 'https://github.com/lucianowxc/quizzes/issues/new?template=rebalancear-quiz.yml';
+        const quizReference = quizState.sourceFile || quizData.title;
+        document.getElementById('rebalance-issue').href = `${issueUrl}&title=${encodeURIComponent(`[Rebalanceamento] ${quizData.title}`)}&quiz=${encodeURIComponent(quizReference)}`;
+        document.getElementById('rebalance-actions').classList.remove('hidden');
     }
-    if (result.status === 'unchanged') {
-        showRebalanceStatus('Nenhuma melhoria encontrada', `${report}\n\nO quiz já está tão equilibrado quanto a busca conseguiu encontrar.`, 'neutral');
-        return;
+
+    document.getElementById('rebalance-summary').textContent =
+        `${result.before.total} caminhos. Busca: ${result.evaluations}/${result.maxEvaluations} avaliações.` +
+        (result.evaluations === result.maxEvaluations ? ' Limite atingido.' : '');
+    const tableBody = document.getElementById('rebalance-results');
+    const formatCount = (count, total) => `${count} (${(count / total * 100).toFixed(2)}%)`;
+    for (const key of Object.keys(quizData.descriptions)) {
+        const row = document.createElement('tr');
+        for (const value of [
+            `${quizData.descriptions[key].title} ${quizData.descriptions[key].emoji || ''}`.trim(),
+            formatCount(result.before.counts[key], result.before.total),
+            formatCount(result.after.counts[key], result.after.total)
+        ]) {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        }
+        tableBody.appendChild(row);
     }
-    showRebalanceDialog(report, result);
+    document.getElementById('rebalance-comparison').classList.remove('hidden');
 }
 
-function showRebalanceDialog(report, result) {
-    if (!document.body || typeof document.body.appendChild !== 'function') {
-        if (!confirm(`${report}\nBaixar a proposta para revisão?`)) return;
-        downloadRebalanceProposal(result.quiz);
+function downloadRebalanceProposal() {
+    if (!rebalanceProposal) {
+        document.getElementById('rebalance-message').textContent = 'Nenhuma proposta disponível para download.';
         return;
     }
-    const previousDialog = document.querySelector('.rebalance-dialog');
-    if (previousDialog) previousDialog.remove();
 
-    const overlay = document.createElement('div');
-    overlay.className = 'rebalance-dialog-overlay';
-
-    const dialog = document.createElement('section');
-    dialog.className = 'rebalance-dialog';
-    dialog.setAttribute('role', 'dialog');
-    dialog.setAttribute('aria-modal', 'true');
-    dialog.setAttribute('aria-labelledby', 'rebalance-dialog-title');
-    dialog.innerHTML = `
-        <h2 id="rebalance-dialog-title">Como funciona o rebalanceamento</h2>
-        <p>
-            Em quizzes por eixos, o algoritmo transforma os caminhos finais em perfis,
-            distribui os resultados por centróides, melhora as coordenadas e usa
-            recozimento simulado com seed fixa para escapar de mínimos locais.
-        </p>
-        <p>
-            A função objetivo penaliza resultados inacessíveis e aproxima as contagens
-            da divisão uniforme. Respostas não têm seus sinais invertidos e posições ficam em
-            <code>[-1, 1]</code>.
-        </p>
-        <p><a href="docs/algoritmo-rebalanceamento.md" target="_blank">Ler a descrição técnica completa</a></p>
-        <pre class="rebalance-report">${report.replace(/[&<>"']/g, character => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-        })[character])}</pre>
-        <div class="rebalance-dialog-actions">
-            <button type="button" class="rebalance-cancel-button">Cancelar</button>
-            <button type="button" class="rebalance-download-button">Baixar proposta</button>
-        </div>
-    `;
-
-    const close = () => {
-        overlay.remove();
-        document.removeEventListener('keydown', onKeyDown);
-    };
-    const onKeyDown = event => {
-        if (event.key === 'Escape') close();
-    };
-    dialog.querySelector('.rebalance-cancel-button').addEventListener('click', close);
-    dialog.querySelector('.rebalance-download-button').addEventListener('click', () => {
-        close();
-        downloadRebalanceProposal(result.quiz);
-    });
-    overlay.addEventListener('click', event => {
-        if (event.target === overlay) close();
-    });
-    document.addEventListener('keydown', onKeyDown);
-    overlay.appendChild(dialog);
-    document.body.appendChild(overlay);
-    dialog.querySelector('.rebalance-download-button').focus();
-}
-
-function downloadRebalanceProposal(quiz) {
-    const blob = new Blob([JSON.stringify(quiz, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(rebalanceProposal, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -835,28 +841,20 @@ function downloadRebalanceProposal(quiz) {
     a.click();
     URL.revokeObjectURL(url);
 
-    showRebalanceStatus(
-        'Proposta pronta',
-        'A proposta rebalanceada foi baixada para revisão. O quiz aberto não foi alterado.',
-        'success'
-    );
+    document.getElementById('rebalance-message').textContent =
+        'Proposta baixada para revisão. O quiz aberto não foi alterado.';
 }
 
-function showRebalanceStatus(title, text, type = 'neutral') {
-    const status = document.getElementById && document.getElementById('rebalance-status');
-    if (!status) return;
-    const titleElement = document.getElementById('rebalance-status-title');
-    const textElement = document.getElementById('rebalance-status-text');
-    status.className = `rebalance-status ${type}`;
-    status.classList.remove('hidden');
-    if (titleElement) titleElement.textContent = title;
-    if (textElement) textElement.textContent = text;
-    if (!status.dataset.closeBound) {
-        const closeButton = document.getElementById('rebalance-status-close');
-        if (closeButton) closeButton.addEventListener('click', () => {
-            status.classList.add('hidden');
-        });
-        status.dataset.closeBound = 'true';
+async function copyRebalanceProposal() {
+    const message = document.getElementById('rebalance-message');
+    if (!rebalanceProposal) {
+        message.textContent = 'Nenhuma proposta disponível para copiar.';
+        return;
     }
-    status.scrollIntoView && status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    try {
+        await navigator.clipboard.writeText(JSON.stringify(rebalanceProposal, null, 2));
+        message.textContent = 'JSON copiado. Abra a issue e cole a proposta no formulário.';
+    } catch (error) {
+        message.textContent = `Não foi possível copiar a proposta: ${error.message}. Baixe o arquivo e copie o JSON manualmente.`;
+    }
 }

@@ -26,6 +26,8 @@ function createStatisticsContext() {
         return {
             tag, children: [], textContent: '', attributes: {},
             classList: {
+                add(name) { classes.add(name); },
+                remove(name) { classes.delete(name); },
                 toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); },
                 contains(name) { return classes.has(name); }
             },
@@ -37,6 +39,7 @@ function createStatisticsContext() {
             append(...children) { this.children.push(...children); },
             insertBefore(child, reference) { this.children.splice(this.children.indexOf(reference), 0, child); },
             setAttribute(key, value) { this.attributes[key] = value; },
+            removeAttribute(key) { delete this.attributes[key]; delete this[key]; },
             addEventListener(type, handler) { this.events[type] = handler; },
             dispatch(type, event = {}) { this.events[type](event); },
             contains() { return true; },
@@ -50,7 +53,12 @@ function createStatisticsContext() {
         'scores-area': element('div'),
         'question-area': element('div'),
         'analysis-results': element('div'),
-        'interactive-description': element('p')
+        'interactive-description': element('p'),
+        ...Object.fromEntries([
+            'rebalance-button', 'rebalance-progress', 'rebalance-progress-bar',
+            'rebalance-progress-text', 'rebalance-message', 'rebalance-comparison',
+            'rebalance-actions', 'rebalance-issue', 'rebalance-results', 'rebalance-summary'
+        ].map(id => [id, element('div')]))
     };
     const analysisElements = {
         '.progress-fill': { style: {} },
@@ -61,6 +69,7 @@ function createStatisticsContext() {
     elements['analysis-results'].querySelector = selector => analysisElements[selector];
     const alerts = [];
     const confirmations = [];
+    const workers = [];
     const context = vm.createContext({
         document: {
             addEventListener() {},
@@ -70,6 +79,11 @@ function createStatisticsContext() {
         window: {},
         alert: message => alerts.push(message),
         confirm: message => { confirmations.push(message); return false; },
+        Worker: class {
+            constructor() { workers.push(this); }
+            postMessage(data) { this.data = data; }
+            terminate() { this.terminated = true; }
+        },
         setTimeout,
         clearTimeout
     });
@@ -92,7 +106,7 @@ function createStatisticsContext() {
         showResult = () => {};
         statisticsViews.axes.initialize(testQuiz);
     `, context);
-    return { context, elements, alerts, confirmations, analysisElements };
+    return { context, elements, alerts, confirmations, analysisElements, workers };
 }
 
 test('comparação de eixos permite selecionar vários resultados e visualizar prévias', () => {
@@ -309,16 +323,82 @@ test('estatísticas por eixos descartam respostas de um caminho abandonado', () 
 });
 
 test('análise e rebalanceamento por eixos mostram distribuição sem alterar o quiz', () => {
-    const { context, alerts, confirmations, analysisElements } = createStatisticsContext();
+    const { context, elements, alerts, confirmations, analysisElements, workers } = createStatisticsContext();
     const original = JSON.stringify(context.testQuiz);
     context.analyzeAllCombinations(context.testQuiz);
     assert.match(analysisElements['.progress-text'].textContent, /16 de 16 caminhos/);
     assert.match(analysisElements['.results-table tbody'].innerHTML, /Companheiro de jornada/);
     context.rebalanceCurrentQuiz();
+    const worker = workers[0];
+    assert.equal(elements['rebalance-button'].disabled, true);
+    worker.onmessage({ data: { type: 'progress', evaluations: 10, maxEvaluations: 3000 } });
+    assert.equal(elements['rebalance-progress-bar'].value, 10);
+    assert.match(elements['rebalance-progress-text'].textContent, /10 de até 3000/);
+    context.workerQuiz = worker.data;
+    const result = vm.runInContext('QuizAnalysis.rebalance(workerQuiz)', context);
+    worker.onmessage({ data: { type: 'result', result } });
     assert.equal(alerts.length, 0);
-    assert.match(confirmations[0], /16 caminhos/);
-    assert.match(confirmations[0], /Explorador.*4 \(25\.00%\) → 5 \(31\.25%\)/);
+    assert.equal(confirmations.length, 0);
+    assert.equal(worker.terminated, true);
+    assert.equal(elements['rebalance-button'].disabled, false);
+    assert.equal(elements['rebalance-progress'].classList.contains('hidden'), true);
+    assert.match(elements['rebalance-summary'].textContent, /16 caminhos/);
+    const row = elements['rebalance-results'].children.find(row => row.children[0].textContent.includes('Explorador'));
+    assert.deepEqual(row.children.map(cell => cell.textContent), ['Explorador 🧭', '4 (25.00%)', '5 (31.25%)']);
+    assert.equal(elements['rebalance-actions'].classList.contains('hidden'), false);
+    assert.match(elements['rebalance-issue'].href, /template=rebalancear-quiz\.yml/);
     assert.equal(JSON.stringify(context.testQuiz), original);
+});
+
+test('rebalanceamento descarta tentativas incompletas e respostas de buscas canceladas', () => {
+    const { context, elements, workers } = createStatisticsContext();
+    context.rebalanceCurrentQuiz();
+    const oldWorker = workers[0];
+    context.clearRebalanceResults();
+    assert.equal(oldWorker.terminated, true);
+    oldWorker.onmessage({ data: { type: 'error', message: 'resultado antigo' } });
+    assert.doesNotMatch(elements['rebalance-message'].textContent, /resultado antigo/);
+
+    context.rebalanceCurrentQuiz();
+    workers[1].onmessage({ data: { type: 'result', result: {
+        status: 'not_found',
+        before: { total: 1, counts: { explorador: 1, companheiro: 0, contemplativo: 0 } },
+        after: { total: 1, counts: { explorador: 1, companheiro: 0, contemplativo: 0 } },
+        evaluations: 1, maxEvaluations: 10
+    } } });
+    assert.match(elements['rebalance-message'].textContent, /não pode ser baixada/);
+    assert.equal(elements['rebalance-actions'].classList.contains('hidden'), true);
+    assert.equal(elements['rebalance-comparison'].classList.contains('hidden'), false);
+});
+
+test('cópia da proposta para issue informa sucesso e falha', async () => {
+    const { context, elements, workers } = createStatisticsContext();
+    context.rebalanceCurrentQuiz();
+    const quiz = context.testQuiz;
+    workers[0].onmessage({ data: { type: 'result', result: {
+        status: 'changed', quiz,
+        before: { total: 1, counts: { explorador: 1, companheiro: 0, contemplativo: 0 } },
+        after: { total: 1, counts: { explorador: 1, companheiro: 0, contemplativo: 0 } },
+        evaluations: 1, maxEvaluations: 10
+    } } });
+    let copied;
+    context.navigator = { clipboard: { writeText: async text => { copied = text; } } };
+    await context.copyRebalanceProposal();
+    assert.deepEqual(JSON.parse(copied), quiz);
+    assert.match(elements['rebalance-message'].textContent, /JSON copiado/);
+    context.navigator.clipboard.writeText = async () => { throw new Error('permissão negada'); };
+    await context.copyRebalanceProposal();
+    assert.match(elements['rebalance-message'].textContent, /permissão negada.*Baixe o arquivo/);
+});
+
+test('falhas do worker encerram a busca e não disponibilizam proposta', () => {
+    const { context, elements, workers } = createStatisticsContext();
+    context.rebalanceCurrentQuiz();
+    workers[0].onmessage({ data: { type: 'error', message: 'quiz inválido' } });
+    assert.match(elements['rebalance-message'].textContent, /quiz inválido/);
+    assert.equal(elements['rebalance-button'].disabled, false);
+    assert.equal(elements['rebalance-actions'].classList.contains('hidden'), true);
+    assert.equal(workers[0].terminated, true);
 });
 
 test('rebalanceamento preserva perguntas que originalmente não tinham ID, mesmo após reiniciar', () => {
