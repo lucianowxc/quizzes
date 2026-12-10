@@ -4,20 +4,32 @@ function generateShareLink(quizFile) {
     return url.toString();
 }
 
-function shareQuiz(quizFile) {
+async function copyShareText(text, successMessage) {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        console.error('Área de transferência indisponível.');
+        alert('Não foi possível copiar. A área de transferência está indisponível.');
+        return;
+    }
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (error) {
+        console.error('Erro ao copiar para a área de transferência:', error);
+        alert('Não foi possível copiar para a área de transferência.');
+        return;
+    }
+    alert(successMessage);
+}
+
+function shareQuiz(quizFile, quizTitle) {
     const shareLink = generateShareLink(quizFile);
-    navigator.clipboard.writeText(shareLink).then(() => {
-        alert('Link do quiz copiado para a área de transferência!');
-    });
+    return copyShareText(`${quizTitle}\n${shareLink}`, 'Título e link do quiz copiados para a área de transferência!');
 }
 
 function shareResult(resultTitle, resultEmoji) {
     if (currentQuizFile) {
         const shareLink = generateShareLink(currentQuizFile);
-        const shareText = `Eu fiz o quiz e sou ${resultTitle} ${resultEmoji}! Faça o quiz também: ${shareLink}`;
-        navigator.clipboard.writeText(shareText).then(() => {
-            alert('Resultado copiado para a área de transferência!');
-        });
+        const shareText = `${quizData.title}\nEu fiz o quiz e sou ${resultTitle} ${resultEmoji}! Faça o quiz também: ${shareLink}`;
+        return copyShareText(shareText, 'Resultado copiado para a área de transferência!');
     } else {
         alert('Não foi possível gerar o link de compartilhamento.');
     }

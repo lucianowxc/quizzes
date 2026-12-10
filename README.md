@@ -8,6 +8,8 @@
 
 - [Acesse aqui os quizzes!](https://lucianowxc.github.io/quizzes/)
 
+Os botões de compartilhamento copiam o título junto com o link. A prévia automática de aplicativos pode continuar exibindo o título genérico do site.
+
 ## Organização do código
 
 - `index.html` e `decision-tree.html` ficam na raiz para preservar os endereços do site; JavaScript e CSS ficam em `src/`.
@@ -26,7 +28,7 @@
 
 Além dos quizzes de pontuação, o site aceita quizzes com `"type": "axes"`. Veja o exemplo completo em [`quizzes/quizEstiloAventura.json`](quizzes/quizEstiloAventura.json) e as regras de criação em [`prompts.md`](prompts.md#quizzes-por-eixos).
 
-A interface principal apresenta o perfil e o resultado mais próximo: a barra mostra a posição da pessoa a partir do centro, e o ponto indica a posição do resultado. Cada eixo pode ter frases opcionais para as faixas negativa, central e positiva, conforme documentado em `prompts.md`. Na página de estatísticas, o quiz interativo mostra o perfil parcial, a variação da última resposta e a posição do resultado mais próximo; eixos sem resposta são tratados como zero e ainda não exibem frase.
+A interface principal apresenta o perfil e o resultado mais próximo em uma seção recolhível: a barra mostra a posição da pessoa a partir do centro, e o ponto indica a posição do resultado. Cada eixo pode ter frases opcionais para as faixas negativa, central e positiva, conforme documentado em `prompts.md`. Na página de estatísticas, o quiz interativo mostra o perfil parcial, a variação da última resposta e a posição do resultado mais próximo; eixos sem resposta são tratados como zero e ainda não exibem frase.
 
 Quando a exibição de resultados alternativos está ativada, a legenda **Comparar outros resultados** permite escolher vários resultados para mostrar nos eixos. Os números identificam os pontos e, quando estão próximos, eles aparecem em níveis diferentes. Em telas maiores, passe o mouse ou use o foco do teclado para uma prévia. No celular, a legenda fica abaixo dos eixos e oferece um botão para voltar a eles.
 

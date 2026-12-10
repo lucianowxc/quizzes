@@ -38,9 +38,10 @@ function displayQuizzes() {
             <p>${quiz.description}</p>
             <div>
                 <button onclick="loadQuizFromPost('${quiz.file}')">Começar Quiz</button>
-                <button class="share-button" onclick="shareQuiz('${quiz.file}')">🔗</button>
+                <button class="share-button">🔗</button>
             </div>
         `;
+        post.querySelector('.share-button').addEventListener('click', () => shareQuiz(quiz.file, quiz.name));
         quizPostsContainer.appendChild(post);
     });
 

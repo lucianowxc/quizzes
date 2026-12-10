@@ -872,9 +872,20 @@ select {
     }
 }
 
-.axis-profile > h3 {
+.axis-profile > summary {
     margin-bottom: 6px;
     color: var(--font-color);
+    cursor: pointer;
+}
+
+.axis-profile > summary > h3 {
+    display: inline;
+    margin: 0;
+}
+
+.axis-profile > summary:focus-visible {
+    outline: 2px solid #a3312b;
+    outline-offset: 2px;
 }
 
 .axis-profile > p {
@@ -1129,7 +1140,7 @@ select {
     background: #251e1d;
 }
 
-.dark-mode .axis-profile > h3,
+.dark-mode .axis-profile > summary,
 .dark-mode .axis-profile-labels,
 .dark-mode .axis-profile-values {
     color: #f0e5e1;
@@ -1192,6 +1203,7 @@ select {
 }
 
 .dark-mode .axis-comparison summary:focus-visible,
+.dark-mode .axis-profile > summary:focus-visible,
 .dark-mode .axis-comparison-option input:focus-visible {
     outline-color: #ffaca0;
 }

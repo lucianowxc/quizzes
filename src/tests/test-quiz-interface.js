@@ -109,6 +109,10 @@ test('comparação de eixos permite selecionar vários resultados e visualizar p
     `, context);
 
     const profile = details.children[0];
+    assert.equal(profile.tag, 'details');
+    assert.equal(profile.open, true);
+    assert.equal(profile.children[0].tag, 'summary');
+    assert.equal(profile.children[0].children[0].textContent, 'Seu perfil');
     const layout = profile.children.find(child => child.className === 'axis-profile-layout');
     const row = layout.children[0].children.find(child => child.className === 'axis-profile-row');
     const scale = row.children.find(child => child.className === 'axis-profile-scale');
@@ -139,6 +143,12 @@ test('comparação de eixos permite selecionar vários resultados e visualizar p
     labels[1].dispatch('pointerenter', { pointerType: 'mouse' });
     assertShown(0, first);
     assertShown(1, second);
+    checkboxes[2].dispatch('focus');
+    assert.equal(markers[1].hidden, true);
+    assertShown(2, third);
+    checkboxes[2].dispatch('blur');
+    assertShown(1, second);
+    assert.equal(markers[2].hidden, true);
     labels[1].dispatch('pointerleave', { pointerType: 'mouse' });
     assert.equal(markers[1].hidden, true);
     checkboxes[1].dispatch('focus');
@@ -454,6 +464,48 @@ test('link compartilhado substitui o quiz e mantém outros parâmetros', () => {
     assert.equal(url.searchParams.get('quiz'), 'quizzes/novo quiz.json');
     assert.equal(url.searchParams.get('other'), '1');
     assert.equal(url.hash, '#section');
+});
+
+test('compartilhamento do catálogo copia o nome e o link do quiz selecionado', async () => {
+    const context = createInterfaceContext();
+    const posts = [];
+    const container = { innerHTML: '', appendChild: child => posts.push(child) };
+    context.document.getElementById = () => container;
+    context.document.createElement = () => ({
+        innerHTML: '',
+        querySelector: () => ({ addEventListener: (event, handler) => { posts.share = handler; } })
+    });
+    context.window.quizzes = [{ file: 'quizzes/teste.json', name: "Quiz d'aventura", description: 'Teste' }];
+    let copied;
+    context.navigator = { clipboard: { writeText: async text => { copied = text; } } };
+    context.alert = () => {};
+    vm.runInContext('updateDarkModeStyles = () => {}', context);
+    context.displayQuizzes();
+    await posts.share();
+    assert.equal(copied, "Quiz d'aventura\nhttps://example.com/quizzes/?other=1&quiz=quizzes%2Fteste.json#section");
+});
+
+test('compartilhamento do resultado inclui o título e mantém a mensagem original', async () => {
+    const context = createInterfaceContext();
+    let copied;
+    context.navigator = { clipboard: { writeText: async text => { copied = text; } } };
+    context.alert = () => {};
+    vm.runInContext("quizData = { title: 'Quiz de aventura' }; currentQuizFile = 'quizzes/teste.json';", context);
+    await context.shareResult('Explorador', '🧭');
+    assert.equal(copied, 'Quiz de aventura\nEu fiz o quiz e sou Explorador 🧭! Faça o quiz também: https://example.com/quizzes/?other=1&quiz=quizzes%2Fteste.json#section');
+});
+
+test('falhas de cópia são informadas sem confirmar sucesso', async () => {
+    const context = createInterfaceContext();
+    const alerts = [];
+    context.alert = message => alerts.push(message);
+    context.console = { error() {} };
+    context.navigator = {};
+    await context.shareQuiz('quizzes/teste.json', 'Quiz de aventura');
+    context.navigator.clipboard = { writeText: async () => { throw new Error('permissão negada'); } };
+    await context.shareQuiz('quizzes/teste.json', 'Quiz de aventura');
+    assert.equal(alerts.length, 2);
+    assert.ok(alerts.every(message => message.startsWith('Não foi possível')));
 });
 
 test('a preferência de animação é restaurada e salva ao alterar o controle', () => {

@@ -11,11 +11,14 @@ const quizResultPresenters = {
         },
         renderDetails(container, data, result, resultKey) {
             const title = data.descriptions[resultKey].title;
-            const profile = document.createElement('section');
+            const profile = document.createElement('details');
             profile.className = 'axis-profile';
+            profile.open = true;
+            const profileSummary = document.createElement('summary');
             const heading = document.createElement('h3');
             heading.textContent = 'Seu perfil';
-            profile.appendChild(heading);
+            profileSummary.appendChild(heading);
+            profile.appendChild(profileSummary);
             const explanation = document.createElement('p');
             explanation.textContent = 'A barra mostra sua posição; os pontos mostram as dos resultados. O centro representa equilíbrio.';
             profile.appendChild(explanation);
@@ -97,9 +100,12 @@ const quizResultPresenters = {
                 const selected = new Set([resultKey]);
                 let hoveredKey = null;
                 let focusedKey = null;
+                let lastPreviewSource = 'pointer';
 
                 const showComparisons = () => {
-                    const previewKey = hoveredKey || focusedKey;
+                    const previewKey = lastPreviewSource === 'focus'
+                        ? focusedKey || hoveredKey
+                        : hoveredKey || focusedKey;
                     axisRows.forEach(({ scale, markers }) => {
                         const lanes = [];
                         const width = scale.clientWidth || 160;
@@ -146,6 +152,7 @@ const quizResultPresenters = {
                     label.addEventListener('pointerenter', event => {
                         if (event.pointerType === 'touch' || !window.matchMedia('(min-width: 700px)').matches) return;
                         hoveredKey = key;
+                        lastPreviewSource = 'pointer';
                         showComparisons();
                     });
                     label.addEventListener('pointerleave', event => {
@@ -156,6 +163,7 @@ const quizResultPresenters = {
                     checkbox.addEventListener('focus', () => {
                         if (!window.matchMedia('(min-width: 700px)').matches) return;
                         focusedKey = key;
+                        lastPreviewSource = 'focus';
                         showComparisons();
                     });
                     checkbox.addEventListener('blur', () => {
