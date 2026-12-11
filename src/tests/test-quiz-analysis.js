@@ -78,6 +78,28 @@ test('limita explicitamente a enumeração de caminhos', () => {
     assert.throws(() => QuizAnalysis.analyze(data), /limite de 20000 caminhos/);
 });
 
+test('cobertura só usa amostra quando excede 20.000 caminhos finais', () => {
+    const data = clone(pointsQuiz);
+    data.questions = [20, 20, 25, 2].map(count => ({
+        question: 'Escolha',
+        answers: Array.from({ length: count }, () => ({ text: 'Resposta', points: {} }))
+    }));
+    const exact = QuizAnalysis.analyzeCoverage(data, { allowSampling: true });
+    assert.equal(exact.sampled, false);
+    assert.equal(exact.total, 20000);
+    data.questions[3].answers[1].points = { b: 1 };
+    data.questions.unshift({
+        question: 'Início',
+        answers: [{ text: 'Atalho', points: {}, nextQuestion: 'q5' }, { text: 'Segue', points: {} }]
+    });
+    data.questions.push({ question: 'Fim', answers: [{ text: 'Fim', points: {} }] });
+    const sampled = QuizAnalysis.analyzeCoverage(data, { allowSampling: true });
+    assert.equal(sampled.sampled, true);
+    assert.equal(sampled.total, 2000);
+    assert.deepEqual(sampled.missing, []);
+    assert.deepEqual(QuizAnalysis.analyzeCoverage(data, { allowSampling: true }), sampled);
+});
+
 test('rebalanceamento pode amostrar caminhos grandes sem mudar a análise exata', () => {
     const data = clone(pointsQuiz);
     data.questions = Array.from({ length: 16 }, (_, index) => ({

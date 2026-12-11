@@ -6,6 +6,7 @@
  * Uso:
  *   node tools/validate-quiz.js quizzes/meuQuiz.json
  *   node tools/validate-quiz.js quizzes/meuQuiz.json --check-coverage
+ *   node tools/validate-quiz.js quizzes/meuQuiz.json --check-coverage --allow-sampling
  * 
  * Validações:
  * - JSON válido
@@ -52,7 +53,18 @@ function info(message) {
 function validateCoverage(data) {
   info('\n🌳 Analisando cobertura de resultados...');
   try {
-    const analysis = QuizAnalysis.analyze(data);
+    const analysis = QuizAnalysis.analyzeCoverage(data, { allowSampling });
+    if (process.env.QUIZ_COVERAGE_REPORT) {
+      fs.writeFileSync(process.env.QUIZ_COVERAGE_REPORT, JSON.stringify({
+        sampled: analysis.sampled, total: analysis.total, missing: analysis.missing
+      }));
+    }
+    if (analysis.sampled) {
+      warning(`Cobertura verificada por amostragem determinística de ${analysis.total} caminhos; não é uma análise completa.`);
+      for (const key of analysis.missing) warning(`Resultado "${key}" não apareceu na amostra; sua cobertura é inconclusiva e requer revisão.`);
+      if (!analysis.missing.length) success('Todos os resultados apareceram na amostra.');
+      return true;
+    }
     for (const key of analysis.missing) error(`Resultado "${key}" é inalcançável`);
     if (analysis.missing.length) return false;
     success(`Todos os resultados são alcançáveis em ${analysis.total} caminhos`);
@@ -67,6 +79,7 @@ function validateCoverage(data) {
 const args = process.argv.slice(2);
 const filePath = args[0];
 const checkCoverage = args.includes('--check-coverage');
+const allowSampling = args.includes('--allow-sampling');
 
 if (!filePath) {
   error('Uso: node tools/validate-quiz.js <caminho-do-arquivo.json>');
@@ -325,15 +338,16 @@ quizData.questions.forEach((q, idx) => {
 
 // Coletar todos os IDs
 const questionIds = new Set();
+let branchingValid = true;
 quizData.questions.forEach((q) => {
   if (questionIds.has(q.id)) {
     error(`❌ ID duplicado: "${q.id}"`);
+    branchingValid = false;
   }
   questionIds.add(q.id);
 });
 
 // Validar referências de nextQuestion
-let branchingValid = true;
 const hasBranching = quizData.questions.some(q => 
   q.answers?.some(a => a.nextQuestion)
 );

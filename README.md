@@ -55,10 +55,12 @@ Abra uma issue usando o template **Enviar novo quiz** em `.github/ISSUE_TEMPLATE
 A Action:
 
 1. importa o JSON da issue;
-2. valida o quiz e a cobertura dos resultados;
+2. valida o quiz e verifica a cobertura dos resultados;
 3. adiciona uma entrada em `quizList.json`;
 4. cria uma branch e uma pull request para revisão;
 5. comenta o resultado na issue.
+
+A cobertura é exata até 20.000 caminhos finais. Acima desse limite, a Action analisa uma amostra determinística de 2.000 caminhos: resultados não observados são inconclusivos, não necessariamente inalcançáveis, e exigem revisão manual. A issue e a pull request informam o método e a quantidade de resultados não observados; os logs identificam esses resultados. As demais validações continuam obrigatórias. Para usar essa mesma opção na linha de comando, acrescente `--allow-sampling` a `--check-coverage`; sem ela, o limite da análise exata permanece.
 
 Feito por: Luciano Cejnog
 Dezembro/2024

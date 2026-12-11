@@ -165,6 +165,20 @@ const QuizAnalysis = (() => {
         return paths;
     }
 
+    function preparePaths(data, allowSampling, shouldStop) {
+        try {
+            return { paths: enumeratePaths(data), sampled: false };
+        } catch (error) {
+            if (!(error instanceof PathLimitError) || !allowSampling) throw error;
+            return { paths: samplePaths(data, shouldStop), sampled: true };
+        }
+    }
+
+    function analyzeCoverage(data, options = {}) {
+        const { paths, sampled } = preparePaths(data, options.allowSampling, () => false);
+        return { ...analyze(data, paths), sampled };
+    }
+
     function rebalanceAxesHybrid(data, paths, before, onProgress, shouldStop) {
         let copy = JSON.parse(JSON.stringify(data));
         const maxEvaluations = Math.min(3000, Math.max(1, Math.floor(2000000 / paths.length)));
@@ -445,15 +459,7 @@ const QuizAnalysis = (() => {
     function rebalance(data, options = {}) {
         core.createQuiz(data).validate();
         const shouldStop = options.shouldStop || (() => false);
-        let paths;
-        let sampled = false;
-        try {
-            paths = enumeratePaths(data);
-        } catch (error) {
-            if (!(error instanceof PathLimitError) || !options.allowSampling) throw error;
-            paths = samplePaths(data, shouldStop);
-            sampled = true;
-        }
+        const { paths, sampled } = preparePaths(data, options.allowSampling, shouldStop);
         if (shouldStop()) throw new Error('Tempo esgotado antes da análise inicial.');
         if (!sampled && paths.length < Object.keys(data.descriptions).length) {
             throw new Error('Há menos caminhos finais que resultados; não é possível alcançar todos.');
@@ -511,7 +517,7 @@ const QuizAnalysis = (() => {
         };
     }
 
-    return { MAX_PATHS, enumeratePaths, evaluatePath, analyze, rescaleAxes, rebalance };
+    return { MAX_PATHS, enumeratePaths, evaluatePath, analyze, analyzeCoverage, rescaleAxes, rebalance };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = QuizAnalysis;
