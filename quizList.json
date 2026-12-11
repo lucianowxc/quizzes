@@ -784,6 +784,11 @@
       "name": "Qual é o próximo board game que você deveria aprender?",
       "file": "quizzes/quizTabuleiro.json",
       "description": "Descubra qual jogo de tabuleiro combina com seu jeito de jogar."
+    },
+    {
+      "name": "Quem você seria no universo da Turma da Mônica?",
+      "file": "quizzes/quizTurmaDaMonicaV2.json",
+      "description": "Mônica, Cebolinha, Magali, Penadinho, Denise e muito mais! Descubra qual personagem do universo da Turma da Mônica combina com seu jeito de encarar o mundo."
     }
   ]
 }
