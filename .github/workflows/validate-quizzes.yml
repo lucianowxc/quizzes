@@ -23,6 +23,8 @@ jobs:
       # 1. Checkout do código
       - name: 📥 Checkout código
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # 2. Setup Node.js
       - name: 📦 Setup Node.js
@@ -35,7 +37,7 @@ jobs:
         run: |
           # Se é um PR, pega arquivos modificados
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            FILES=$(git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} HEAD | grep "quizzes/.*\.json$" | grep -v "quizList.json")
+            FILES=$(git diff --name-only --diff-filter=d "${{ github.event.pull_request.base.sha }}" HEAD -- ':(glob)quizzes/**/*.json')
           # Se é push para main, valida todos os quizzes
           elif [ "${{ github.event_name }}" = "push" ]; then
             FILES=$(find quizzes -name "*.json" -type f)
@@ -144,10 +146,10 @@ jobs:
           # Detectar novos quizzes de acordo com o evento
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             # Em PR: pega arquivos adicionados na PR
-            FILES=$(git diff --name-only --diff-filter=A ${{ github.event.pull_request.base.sha }} HEAD | grep "quizzes/.*\.json$" | grep -v "quizList.json" || true)
+            FILES=$(git diff --name-only --diff-filter=A "${{ github.event.pull_request.base.sha }}" HEAD -- ':(glob)quizzes/**/*.json')
           else
             # Em push: pega arquivos modificados no último commit
-            FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD | grep "quizzes/.*\.json$" | grep -v "quizList.json" || true)
+            FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- ':(glob)quizzes/**/*.json')
           fi
           
           if [ -z "$FILES" ]; then
@@ -188,13 +190,13 @@ jobs:
 
     steps:
       - name: ✅ Validação Completa
-        if: success()
+        if: always() && needs.validate-quizzes.result == 'success' && needs.validate-quizlist.result == 'success'
         run: |
           echo "✅ Todos os testes passaram!"
           echo "🎉 Quizzes prontos para merge!"
 
       - name: ❌ Validação Falhou
-        if: failure()
+        if: always() && (needs.validate-quizzes.result != 'success' || needs.validate-quizlist.result != 'success')
         run: |
           echo "❌ Alguns testes falharam"
           echo "📋 Verifique os logs acima para detalhes"
