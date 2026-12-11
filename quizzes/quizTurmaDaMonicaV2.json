@@ -577,9 +577,9 @@
   ],
   "descriptions": {
     "monica": {
-      "title": "A força da natureza",
+      "title": "Mônica",
       "emoji": "🐰",
-      "subtitle": "Ninguém segura essa energia",
+      "subtitle": "A força da natureza — Ninguém segura essa energia",
       "text": "Você tem presença, opinião e uma capacidade impressionante de transformar qualquer situação em um acontecimento. Não gosta de injustiça, não foge de uma discussão e dificilmente passa despercebido. Às vezes, sua intensidade chega antes de você, mas quem está ao seu lado sabe que também pode contar com sua lealdade.",
       "position": {
         "temperamento": 0.95,
@@ -589,9 +589,9 @@
       }
     },
     "cebolinha": {
-      "title": "O estrategista incompreendido",
+      "title": "Cebolinha",
       "emoji": "🗯️",
-      "subtitle": "Um plano infalível está a caminho",
+      "subtitle": "O estrategista incompreendido — Um plano infalível está a caminho",
       "text": "Você gosta de pensar alguns passos à frente e acredita que quase todo problema pode ser resolvido com uma boa estratégia. Nem sempre seus planos saem como esperado, mas isso nunca foi motivo para desistir. Sua criatividade é grande, sua autoconfiança também — e talvez esteja na hora de aceitar que algumas ideias precisam de revisão.",
       "position": {
         "temperamento": 0.55,
@@ -601,9 +601,9 @@
       }
     },
     "cascao": {
-      "title": "O especialista em sobrevivência",
+      "title": "Cascão",
       "emoji": "☂️",
-      "subtitle": "Se tem risco, tem um jeito de escapar",
+      "subtitle": "O especialista em sobrevivência — Se tem risco, tem um jeito de escapar",
       "text": "Você sabe reconhecer uma enrascada de longe e desenvolveu um talento especial para encontrar rotas alternativas. Prefere conforto, segurança e soluções que não envolvam complicações desnecessárias. Isso não significa falta de coragem: você só aprendeu que não precisa entrar em toda confusão para provar alguma coisa.",
       "position": {
         "temperamento": -0.35,
@@ -613,9 +613,9 @@
       }
     },
     "magali": {
-      "title": "A hedonista consciente",
+      "title": "Magali",
       "emoji": "🍉",
-      "subtitle": "A vida também é feita de pequenos prazeres",
+      "subtitle": "A hedonista consciente — A vida também é feita de pequenos prazeres",
       "text": "Você sabe apreciar as coisas boas da vida e não vê motivo para transformar tudo em uma obrigação. Tem afeto de sobra, gosta de estar perto das pessoas e entende que aproveitar o momento também é uma forma de sabedoria. Só não espere que alguém fique entre você e aquilo que realmente importa.",
       "position": {
         "temperamento": -0.25,
@@ -625,9 +625,9 @@
       }
     },
     "chico": {
-      "title": "O filósofo da roça",
+      "title": "Chico Bento",
       "emoji": "🌽",
-      "subtitle": "Sabedoria sem precisar complicar",
+      "subtitle": "O filósofo da roça — Sabedoria sem precisar complicar",
       "text": "Você tem um jeito simples e direto de olhar para o mundo, sem confundir inteligência com complicação. Valoriza suas raízes, gosta de gente por perto e prefere soluções que façam sentido na vida real. Pode até parecer distraído de vez em quando, mas costuma perceber coisas que muita gente deixa passar.",
       "position": {
         "temperamento": -0.75,
@@ -637,9 +637,9 @@
       }
     },
     "tina": {
-      "title": "A independente questionadora",
+      "title": "Tina",
       "emoji": "🎸",
-      "subtitle": "Não nasceu para seguir roteiro",
+      "subtitle": "A independente questionadora — Não nasceu para seguir roteiro",
       "text": "Você gosta de ter suas próprias ideias e não aceita uma regra só porque alguém disse que sempre foi assim. Tem personalidade, curiosidade e uma boa dose de senso crítico. Prefere escolher seu próprio caminho, mesmo que isso signifique remar contra a corrente de vez em quando.",
       "position": {
         "temperamento": 0.35,
@@ -649,9 +649,9 @@
       }
     },
     "rolo": {
-      "title": "O artista em potencial",
+      "title": "Rolo",
       "emoji": "🎸",
-      "subtitle": "A vida fica melhor com trilha sonora",
+      "subtitle": "O artista em potencial — A vida fica melhor com trilha sonora",
       "text": "Você gosta de experimentar, criar e encontrar um jeito próprio de fazer as coisas. Tem entusiasmo por novas possibilidades e não precisa que tudo esteja perfeitamente organizado para começar. Sua energia contagia, embora nem sempre seja fácil acompanhar todas as ideias que aparecem no caminho.",
       "position": {
         "temperamento": 0.15,
@@ -661,9 +661,9 @@
       }
     },
     "pipa": {
-      "title": "A protagonista dramática",
+      "title": "Pipa",
       "emoji": "💅",
-      "subtitle": "Toda situação merece uma reação à altura",
+      "subtitle": "A protagonista dramática — Toda situação merece uma reação à altura",
       "text": "Você não faz nada pela metade: quando gosta, demonstra; quando se irrita, também. Tem presença, gosta de companhia e sabe transformar até um acontecimento banal em uma história memorável. Às vezes, a emoção toma a frente do planejamento, mas convenhamos: a vida seria bem menos interessante sem um pouco de drama.",
       "position": {
         "temperamento": 0.75,
@@ -673,9 +673,9 @@
       }
     },
     "penadinho": {
-      "title": "O existencialista tranquilo",
+      "title": "Penadinho",
       "emoji": "👻",
-      "subtitle": "Questões profundas, voz baixa",
+      "subtitle": "O existencialista tranquilo — Questões profundas, voz baixa",
       "text": "Você tem um jeito contemplativo de observar a vida e costuma enxergar significado em coisas que passam despercebidas. Gosta de conversas interessantes, não tem pressa para acompanhar o ritmo dos outros e prefere refletir antes de agir. Sua tranquilidade pode parecer distante, mas existe muita sensibilidade por trás dela.",
       "position": {
         "temperamento": -0.9,
@@ -685,9 +685,9 @@
       }
     },
     "dona_morte": {
-      "title": "A profissional pragmática",
+      "title": "Dona Morte",
       "emoji": "💀",
-      "subtitle": "Cada coisa no seu devido lugar",
+      "subtitle": "A profissional pragmática — Cada coisa no seu devido lugar",
       "text": "Você tem uma visão bastante objetiva das situações e não costuma perder tempo com rodeios. Sabe separar o que é importante do que é distração e prefere cumprir suas responsabilidades sem transformar tudo em novela. Seu senso de humor pode ser um pouco sombrio, mas pelo menos você não costuma deixar pendências.",
       "position": {
         "temperamento": -0.55,
@@ -697,9 +697,9 @@
       }
     },
     "ze_vampir": {
-      "title": "O excêntrico noturno",
+      "title": "Zé Vampir",
       "emoji": "🧛",
-      "subtitle": "Nem todo mundo precisa entender",
+      "subtitle": "O excêntrico noturno — Nem todo mundo precisa entender",
       "text": "Você tem gostos próprios, não faz questão de seguir convenções e encontra beleza em coisas que outras pessoas talvez achem estranhas. Prefere manter certa independência e gosta de observar o mundo de um ângulo diferente. Não é exatamente antissocial: apenas não vê sentido em participar de tudo.",
       "position": {
         "temperamento": -0.15,
@@ -709,9 +709,9 @@
       }
     },
     "bidu": {
-      "title": "O independente carismático",
+      "title": "Bidu",
       "emoji": "🐶",
-      "subtitle": "Faz amizade sem perder a própria personalidade",
+      "subtitle": "O independente carismático — Faz amizade sem perder a própria personalidade",
       "text": "Você tem um jeito espontâneo de circular pelo mundo e costuma conquistar as pessoas sem muito esforço. Gosta de liberdade, tem opinião própria e não precisa estar sempre no centro das atenções. Quando decide se envolver, porém, demonstra que sabe muito bem como construir vínculos.",
       "position": {
         "temperamento": 0.05,
@@ -721,9 +721,9 @@
       }
     },
     "franjinha": {
-      "title": "O cientista experimental",
+      "title": "Franjinha",
       "emoji": "🧪",
-      "subtitle": "Uma hipótese para cada problema",
+      "subtitle": "O cientista experimental — Uma hipótese para cada problema",
       "text": "Você gosta de entender como as coisas funcionam e dificilmente aceita uma explicação sem fazer algumas perguntas. Tem curiosidade, paciência para investigar e prazer em testar ideias. Às vezes, pode ficar tão concentrado em descobrir a solução perfeita que esquece que o mundo não espera o fim do experimento.",
       "position": {
         "temperamento": 0.05,
@@ -733,9 +733,9 @@
       }
     },
     "papa_capim": {
-      "title": "O observador da natureza",
+      "title": "Papa-Capim",
       "emoji": "🏹",
-      "subtitle": "A melhor resposta pode estar ao redor",
+      "subtitle": "O observador da natureza — A melhor resposta pode estar ao redor",
       "text": "Você tem uma relação atenta com o ambiente e prefere observar antes de tirar conclusões. Valoriza a coletividade, respeita o que veio antes e procura entender o contexto das situações. Sua postura tranquila não significa passividade: você sabe agir quando encontra um motivo importante.",
       "position": {
         "temperamento": -0.45,
@@ -745,9 +745,9 @@
       }
     },
     "piteco": {
-      "title": "O sobrevivente pré-histórico",
+      "title": "Piteco",
       "emoji": "🪨",
-      "subtitle": "Se funciona, não precisa inventar moda",
+      "subtitle": "O sobrevivente pré-histórico — Se funciona, não precisa inventar moda",
       "text": "Você prefere soluções diretas, práticas e que resolvam o problema de uma vez. Tem iniciativa, não gosta de complicação e confia bastante na própria capacidade de improvisar. Talvez nem sempre acompanhe as novidades, mas não dá para negar que sabe se virar quando a situação aperta.",
       "position": {
         "temperamento": 0.4,
@@ -757,9 +757,9 @@
       }
     },
     "horacio": {
-      "title": "O filósofo contemplativo",
+      "title": "Horácio",
       "emoji": "🦕",
-      "subtitle": "Pensando sobre o sentido de tudo",
+      "subtitle": "O filósofo contemplativo — Pensando sobre o sentido de tudo",
       "text": "Você tem uma vida interior movimentada e costuma refletir bastante antes de tomar decisões. Gosta de perguntas difíceis, valoriza a liberdade e nem sempre encontra respostas simples para aquilo que sente. Enquanto os outros correm de um lado para o outro, você talvez esteja tentando entender por que todos estão correndo.",
       "position": {
         "temperamento": -0.95,
@@ -769,9 +769,9 @@
       }
     },
     "astronauta": {
-      "title": "O explorador solitário",
+      "title": "Astronauta",
       "emoji": "🚀",
-      "subtitle": "O universo é grande demais para ficar parado",
+      "subtitle": "O explorador solitário — O universo é grande demais para ficar parado",
       "text": "Você é movido pela curiosidade e gosta de explorar possibilidades que outras pessoas nem consideraram. Tem autonomia, imaginação e disposição para sair da zona de conforto. Mesmo quando está cercado de gente, precisa de momentos próprios para pensar e descobrir o que vem depois.",
       "position": {
         "temperamento": -0.25,
@@ -781,9 +781,9 @@
       }
     },
     "dorinha": {
-      "title": "A observadora perspicaz",
+      "title": "Dorinha",
       "emoji": "🔎",
-      "subtitle": "Nada passa despercebido",
+      "subtitle": "A observadora perspicaz — Nada passa despercebido",
       "text": "Você percebe detalhes, identifica padrões e costuma compreender uma situação antes que ela fique evidente para todo mundo. Prefere pensar com calma e agir com consciência, mas não deixa de participar quando alguém precisa de ajuda. Sua atenção é uma ferramenta poderosa — e, às vezes, uma fonte inesgotável de perguntas.",
       "position": {
         "temperamento": -0.25,
@@ -793,9 +793,9 @@
       }
     },
     "milena": {
-      "title": "A confiante articuladora",
+      "title": "Milena",
       "emoji": "🐆",
-      "subtitle": "Sabe o que quer e sabe conversar",
+      "subtitle": "A confiante articuladora — Sabe o que quer e sabe conversar",
       "text": "Você tem iniciativa, confiança e facilidade para aproximar pessoas em torno de uma ideia. Gosta de participar, propor caminhos e fazer as coisas acontecerem sem precisar transformar tudo em disputa. Sua energia costuma ser acolhedora, mas isso não significa que você abra mão das próprias convicções.",
       "position": {
         "temperamento": 0.35,
@@ -805,9 +805,9 @@
       }
     },
     "xaveco": {
-      "title": "O coadjuvante profissional",
+      "title": "Xaveco",
       "emoji": "🎬",
-      "subtitle": "Nem toda história precisa girar em torno de você",
+      "subtitle": "O coadjuvante profissional — Nem toda história precisa girar em torno de você",
       "text": "Você sabe que nem sempre é preciso ser protagonista para fazer diferença. Tem facilidade para se adaptar, gosta de estar perto das pessoas e costuma levar as situações com bom humor. Sua maior habilidade talvez seja não levar a própria importância tão a sério — embora às vezes mereça um pouco mais de destaque.",
       "position": {
         "temperamento": -0.45,
@@ -817,9 +817,9 @@
       }
     },
     "marina": {
-      "title": "A artista de possibilidades",
+      "title": "Marina",
       "emoji": "🎨",
-      "subtitle": "O mundo é uma tela em branco",
+      "subtitle": "A artista de possibilidades — O mundo é uma tela em branco",
       "text": "Você gosta de imaginar alternativas e encontrar formas diferentes de expressar suas ideias. Tem sensibilidade para perceber o que existe de interessante nas pessoas e nas situações, e não costuma se contentar com uma única interpretação. Para você, criar também é uma maneira de entender o mundo.",
       "position": {
         "temperamento": 0.05,
@@ -829,9 +829,9 @@
       }
     },
     "denise": {
-      "title": "A comentarista oficial",
+      "title": "Denise",
       "emoji": "📱",
-      "subtitle": "A informação chega, a opinião também",
+      "subtitle": "A comentarista oficial — A informação chega, a opinião também",
       "text": "Você gosta de saber o que está acontecendo e dificilmente fica sem uma observação para acrescentar. Tem energia social, presença e um talento especial para transformar acontecimentos em assunto. Pode até exagerar um pouquinho na narrativa, mas ninguém pode dizer que falta entusiasmo.",
       "position": {
         "temperamento": 0.65,
@@ -841,9 +841,9 @@
       }
     },
     "jeremias": {
-      "title": "O parceiro pé no chão",
+      "title": "Jeremias",
       "emoji": "🤝",
-      "subtitle": "A turma pode contar com você",
+      "subtitle": "O parceiro pé no chão — A turma pode contar com você",
       "text": "Você valoriza as relações, gosta de participar e costuma ser uma presença confiável para quem está por perto. Não precisa de grandes discursos para demonstrar consideração: prefere atitudes concretas e uma boa convivência. Tem os pés no chão, mas sabe que a vida fica melhor quando ninguém precisa enfrentar tudo sozinho.",
       "position": {
         "temperamento": -0.25,
@@ -853,9 +853,9 @@
       }
     },
     "louco": {
-      "title": "O agente do absurdo",
+      "title": "Louco",
       "emoji": "🌀",
-      "subtitle": "A lógica é só uma possibilidade",
+      "subtitle": "O agente do absurdo — A lógica é só uma possibilidade",
       "text": "Você não vê muito sentido em aceitar que as coisas precisam funcionar sempre do mesmo jeito. Gosta de experimentar, surpreender e desafiar expectativas, mesmo quando ninguém entende muito bem o que está acontecendo. Sua criatividade não pede licença — e talvez seja justamente isso que torna sua presença inesquecível.",
       "position": {
         "temperamento": 0.35,
@@ -865,9 +865,9 @@
       }
     },
     "ze_lele": {
-      "title": "O improvisador distraído",
+      "title": "Zé Lelé",
       "emoji": "🌾",
-      "subtitle": "Alguma coisa vai acontecer — só não sabe o quê",
+      "subtitle": "O improvisador distraído — Alguma coisa vai acontecer, só não sabe o quê",
       "text": "Você tem um jeito espontâneo de lidar com a vida e nem sempre precisa entender todos os detalhes para seguir em frente. É capaz de transformar pequenos imprevistos em histórias e encontra soluções que talvez ninguém mais tivesse considerado. Às vezes se perde no caminho, mas raramente fica sem assunto.",
       "position": {
         "temperamento": 0.05,
@@ -877,9 +877,9 @@
       }
     },
     "dudu": {
-      "title": "O pequeno negociador",
+      "title": "Dudu",
       "emoji": "🧸",
-      "subtitle": "Você sabe muito bem o que quer",
+      "subtitle": "O pequeno negociador — Você sabe muito bem o que quer",
       "text": "Você tem convicções fortes, sabe defender seus interesses e não costuma aceitar uma resposta negativa sem tentar negociar. Gosta de conforto e de soluções que tragam resultados concretos, mas também tem uma energia que faz as coisas acontecerem. O mundo pode até dizer que você está sendo exigente; você prefere chamar de saber o próprio valor.",
       "position": {
         "temperamento": 0.75,
