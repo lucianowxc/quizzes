@@ -95,42 +95,50 @@
   ],
   "descriptions": {
     "caramelo": {
-      "title": "🍬 Bala de Caramelo",
+      "title": "Bala de Caramelo",
+      "emoji": "🍬",
       "subtitle": "🥇 A rainha da bacia",
       "text": "Você é grudento(a), todo mundo te ama, mas cuidado: muito de você enjoa. É o tipo de pessoa que chega e já vira o centro das atenções, mas também cansa se não der espaço. Na vida, é quem organiza os rolês e traz sobremesa. Só não peça pra dividir a última fatia de pizza."
     },
     "menta": {
-      "title": "🌿 Bala de Menta",
+      "title": "Bala de Menta",
+      "emoji": "🌿",
       "subtitle": "🥈 O hálito fresco da razão",
       "text": "Direto(a), refrescante, resolve treta sem perder a elegância. Você é aquela pessoa que fala 'vamos resolver com calma' enquanto todo mundo surta. Deixa um rastro de clareza onde passa. Mas confesse: às vezes você é chatinho(a) com perfeccionismo."
     },
     "canela": {
-      "title": "🔥 Bala de Canela",
+      "title": "Bala de Canela",
+      "emoji": "🔥",
       "subtitle": "🥉 Picante e imprevisível",
       "text": "Não é pra qualquer um. Você é intenso(a), ardido(a) no bom sentido, e quem te subestima se queima. Adora um debate acalorado e toma atitudes que os outros têm medo. No rolê, é quem pede a comida mais apimentada do cardápio. Seu lema: 'ou me ama ou me evita'."
     },
     "cafe": {
-      "title": "☕ Bala de Café",
+      "title": "Bala de Café",
+      "emoji": "☕",
       "subtitle": "🎖️ Amarga mas necessária",
       "text": "Você é a pessoa que já tomou 3 cafés antes das 9h. Sofisticado(a)? Talvez. Amargurado(a)? Só um pouco. Os outros podem não te entender, mas sabem que sem você o rolê não anda. Você é adulto(a) funcional demais pra draminha."
     },
     "morango": {
-      "title": "🍓 Bala de Morango",
+      "title": "Bala de Morango",
+      "emoji": "🍓",
       "subtitle": "🔄 O clássico esquecido",
       "text": "Todo mundo gosta de você... em tese. Ninguém te odeia, mas ninguém te coloca no topo das favoritas. Você é confiável, agradável, mas tem um pequeno problema: não marca território. É quem faz as coisas bem feitas mas nunca é o centro das atenções."
     },
     "azeda": {
-      "title": "🍋 Bala Azeda",
+      "title": "Bala Azeda",
+      "emoji": "🍋",
       "subtitle": "😜 A debocheira da firma",
       "text": "Você tem uma língua afiada e um senso de humor duvidoso. Faz os outros rirem, mas também faz careta. É ácido(a) na medida certa: corta climão com uma piada, mas às vezes exagera. No grupo do Zap, é quem manda meme às 23h."
     },
     "leite": {
-      "title": "🥛 Bala de Leite",
+      "title": "Bala de Leite",
+      "emoji": "🥛",
       "subtitle": "👻 O fantasma do rolê",
       "text": "Você está ali. Existe. Mas ninguém lembra seu nome na roda de quem fez algo memorável. É suave, não briga, não se destaca. No almoço, come na mesa de canto. Você já aceitou que é coadjuvante e, honestamente, está em paz com isso."
     },
     "eucalipto": {
-      "title": "🌲 Bala de Eucalipto",
+      "title": "Bala de Eucalipto",
+      "emoji": "🌲",
       "subtitle": "🚫 A rejeitada da bacia",
       "text": "Você chegou sem ser convidado(a). Todo mundo torce o nariz. Tem função? Até tem. Mas ninguém pede. É aquela pessoa que manda áudio de 3 minutos no grupo ou pergunta óbvia na roda. Você é necessário? Talvez. Querido? Nem um pouco."
     }
