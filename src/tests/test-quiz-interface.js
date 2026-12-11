@@ -386,6 +386,7 @@ test('análise e rebalanceamento por eixos mostram distribuição sem alterar o 
     const original = JSON.stringify(context.testQuiz);
     context.analyzeAllCombinations(context.testQuiz);
     assert.match(analysisElements['.progress-text'].textContent, /16 de 16 caminhos/);
+    assert.match(elements['analysis-results'].innerHTML, /baseada em 16 caminhos finais/);
     assert.match(analysisElements['.results-table tbody'].innerHTML, /Companheiro de jornada/);
     context.rebalanceCurrentQuiz();
     const worker = workers[0];
@@ -407,6 +408,54 @@ test('análise e rebalanceamento por eixos mostram distribuição sem alterar o 
     assert.equal(elements['rebalance-actions'].classList.contains('hidden'), false);
     assert.match(elements['rebalance-issue'].href, /template=rebalancear-quiz\.yml/);
     assert.equal(JSON.stringify(context.testQuiz), original);
+});
+
+test('análise de combinações usa a amostra do rebalanceamento e preserva o aviso no cache', () => {
+    const { context, elements, analysisElements } = createStatisticsContext();
+    context.testQuiz = {
+        title: 'Ramos',
+        descriptions: { a: { title: 'A' }, b: { title: 'B' }, c: { title: 'C' } },
+        questions: Array.from({ length: 16 }, (_, index) => ({
+            question: `Pergunta ${index}`,
+            answers: index === 0
+                ? [{ text: 'Atalho', points: { b: 1 }, nextQuestion: 'q15' }, { text: 'Segue', points: {} }]
+                : [{ text: 'Um', points: {} }, { text: 'Dois', points: {} }]
+        }))
+    };
+    vm.runInContext('quizState.currentQuiz = testQuiz', context);
+    context.setTimeout = callback => callback();
+    const expected = vm.runInContext('QuizAnalysis.analyzeCoverage(testQuiz, { allowSampling: true })', context);
+    assert.equal(expected.sampled, true);
+    assert.equal(expected.total, 2000);
+    assert.ok(expected.counts.b <= 5);
+
+    context.analyzeAllCombinations(context.testQuiz);
+    assert.match(analysisElements['.progress-text'].textContent, /2000 de 2000 caminhos/);
+    assert.match(elements['analysis-results'].innerHTML, /Estimativa baseada em 2000 caminhos amostrados/);
+    assert.match(elements['analysis-results'].innerHTML, /cobertura completa não foi comprovada/);
+    const table = analysisElements['.results-table tbody'].innerHTML;
+    assert.match(table, new RegExp(`<td>${expected.counts.a}</td>`));
+    assert.match(table, /Não observado na amostra/);
+
+    context.analyzeAllCombinations(context.testQuiz);
+    assert.match(elements['analysis-results'].innerHTML, /Estimativa baseada em 2000 caminhos amostrados/);
+    assert.equal(analysisElements['.results-table tbody'].innerHTML, table);
+});
+
+test('análise amostrada informa ciclos mesmo após exceder o limite', () => {
+    const { context, elements } = createStatisticsContext();
+    context.testQuiz = {
+        title: 'Ciclo',
+        descriptions: { a: { title: 'A' } },
+        questions: Array.from({ length: 16 }, () => ({
+            question: 'Escolha',
+            answers: [{ text: 'Um', points: {} }, { text: 'Dois', points: {} }]
+        }))
+    };
+    context.testQuiz.questions[0].answers[1].nextQuestion = 'q0';
+    vm.runInContext('quizState.currentQuiz = testQuiz', context);
+    context.analyzeAllCombinations(context.testQuiz);
+    assert.match(elements['analysis-results'].textContent, /ciclos/);
 });
 
 test('rebalanceamento descarta tentativas incompletas e respostas de buscas canceladas', () => {

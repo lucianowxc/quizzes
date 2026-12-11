@@ -524,9 +524,9 @@ function analyzeAllCombinations(quizData) {
         return;
     }
 
-    let paths;
+    let paths, sampled;
     try {
-        paths = QuizAnalysis.enumeratePaths(quizData);
+        ({ paths, sampled } = QuizAnalysis.preparePaths(quizData, true));
     } catch (error) {
         analysisResults.textContent = `Não foi possível analisar o quiz: ${error.message}`;
         return;
@@ -535,6 +535,7 @@ function analyzeAllCombinations(quizData) {
     const cacheData = {
         resultCounts: Object.fromEntries(Object.keys(quizData.descriptions).map(key => [key, 0])),
         totalCombinations: paths.length,
+        sampled,
         examples: {},
         timestamp: Date.now()
     };
@@ -542,6 +543,7 @@ function analyzeAllCombinations(quizData) {
     analysisResults.innerHTML = `
         <div class="analysis-container">
             <h2>Analisando Combinações...</h2>
+            <p>${analysisNotice(cacheData)}</p>
             <div class="analysis-progress">
                 <div class="progress-bar">
                     <div class="progress-fill"></div>
@@ -585,7 +587,7 @@ function analyzeAllCombinations(quizData) {
         progressFill.style.width = `${progress}%`;
         progressText.textContent = `${processed} de ${paths.length} caminhos analisados (${Math.round(progress)}%)`;
 
-        updateResultsTable(quizData, cacheData.resultCounts, processed, tableBody, cacheData.examples);
+        updateResultsTable(quizData, cacheData.resultCounts, processed, tableBody, cacheData.examples, sampled);
 
         if (processed < paths.length) {
             setTimeout(processChunk, 0);
@@ -598,6 +600,12 @@ function analyzeAllCombinations(quizData) {
     processChunk();
 }
 
+function analysisNotice(cacheData) {
+    return cacheData.sampled
+        ? `Estimativa baseada em ${cacheData.totalCombinations} caminhos amostrados com reposição. Resultados ausentes da amostra não são necessariamente impossíveis; a cobertura completa não foi comprovada. As porcentagens não são probabilidades de respostas reais.`
+        : `Análise baseada em ${cacheData.totalCombinations} caminhos finais, igualmente considerados; não são probabilidades de respostas reais.`;
+}
+
 // Função modificada para exibir análise em cache
 function displayCachedAnalysis(quizData, cacheData) {
     const analysisResults = document.getElementById('analysis-results');
@@ -605,7 +613,7 @@ function displayCachedAnalysis(quizData, cacheData) {
     analysisResults.innerHTML = `
         <div class="analysis-container">
             <h2>Análise do Quiz (Cache Otimizado)</h2>
-            <p>Análise baseada em ${cacheData.totalCombinations} caminhos finais, igualmente considerados; não são probabilidades de respostas reais.</p>
+            <p>${analysisNotice(cacheData)}</p>
             <p>Cache atualizado em: ${new Date(cacheData.timestamp).toLocaleString()}</p>
             <table class="results-table">
                 <thead>
@@ -623,16 +631,16 @@ function displayCachedAnalysis(quizData, cacheData) {
     `;
 
     const tableBody = analysisResults.querySelector('.results-table tbody');
-    updateResultsTable(quizData, cacheData.resultCounts, cacheData.totalCombinations, tableBody, cacheData.examples);
+    updateResultsTable(quizData, cacheData.resultCounts, cacheData.totalCombinations, tableBody, cacheData.examples, cacheData.sampled);
 }
 
-function updateResultsTable(quizData, resultCounts, totalProcessed, tableBody, examples) {
+function updateResultsTable(quizData, resultCounts, totalProcessed, tableBody, examples, sampled) {
     // Criar array de resultados com suas contagens para ordenação
     const sortedResults = Object.keys(resultCounts)
         .map(result => {
             // Encontrar o primeiro caminho que leva a este resultado
             const path = examples[result];
-            const pathDescription = path ? formatPath(path, quizData) : "Caminho não encontrado";
+            const pathDescription = path ? formatPath(path, quizData) : sampled ? "Não observado na amostra" : "Caminho não encontrado";
             
             return {
                 result,
