@@ -165,7 +165,7 @@ const QuizAnalysis = (() => {
         return paths;
     }
 
-    function preparePaths(data, allowSampling, shouldStop) {
+    function preparePaths(data, allowSampling, shouldStop = () => false) {
         try {
             return { paths: enumeratePaths(data), sampled: false };
         } catch (error) {
@@ -517,7 +517,7 @@ const QuizAnalysis = (() => {
         };
     }
 
-    return { MAX_PATHS, enumeratePaths, evaluatePath, analyze, analyzeCoverage, rescaleAxes, rebalance };
+    return { MAX_PATHS, enumeratePaths, preparePaths, evaluatePath, analyze, analyzeCoverage, rescaleAxes, rebalance };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = QuizAnalysis;
