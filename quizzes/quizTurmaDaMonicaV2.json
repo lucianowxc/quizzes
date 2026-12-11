@@ -47,37 +47,37 @@
         {
           "text": "🕵️ Se tem cochicho e moita, tem plano infalível. Vou descobrir o que estão aprontando.",
           "axes": {
-            "temperamento": 0.5,
-            "sociabilidade": 0.2,
+            "temperamento": 0.7,
+            "sociabilidade": 0.3,
             "visao_de_mundo": 0.2,
-            "comportamento": 0.8
+            "comportamento": 0.85
           }
         },
         {
           "text": "🏃 Dou meia-volta. Não tenho obrigação nenhuma de participar da próxima confusão.",
           "axes": {
-            "temperamento": -0.5,
-            "sociabilidade": -0.7,
-            "visao_de_mundo": -0.3,
-            "comportamento": -0.8
+            "temperamento": -0.3,
+            "sociabilidade": -0.65,
+            "visao_de_mundo": -0.35,
+            "comportamento": -0.75
           }
         },
         {
           "text": "🤝 Chego perto e pergunto se precisam de ajuda. Vai que é alguma coisa interessante.",
           "axes": {
-            "temperamento": 0.1,
-            "sociabilidade": 0.9,
-            "visao_de_mundo": 0.5,
-            "comportamento": 0.3
+            "temperamento": 0.3,
+            "sociabilidade": 0.8,
+            "visao_de_mundo": 0.7,
+            "comportamento": 0.5
           }
         },
         {
           "text": "🍿 Arrumo um lugar confortável para assistir. Não vou interferir em um acontecimento histórico.",
           "axes": {
-            "temperamento": -0.2,
-            "sociabilidade": 0.1,
-            "visao_de_mundo": -0.2,
-            "comportamento": -0.1
+            "temperamento": -0.4,
+            "sociabilidade": 0,
+            "visao_de_mundo": -0.25,
+            "comportamento": -0.2
           }
         }
       ]
@@ -88,8 +88,8 @@
         {
           "text": "🔬 Quero entender como funciona antes de alguém apertar qualquer botão.",
           "axes": {
-            "temperamento": -0.2,
-            "sociabilidade": -0.4,
+            "temperamento": -0.1,
+            "sociabilidade": -0.45,
             "visao_de_mundo": -0.8,
             "comportamento": -0.9
           }
@@ -97,8 +97,8 @@
         {
           "text": "🌍 Usaria para resolver um problema enorme que afeta todo mundo.",
           "axes": {
-            "temperamento": 0.1,
-            "sociabilidade": 0.9,
+            "temperamento": 0.3,
+            "sociabilidade": 1,
             "visao_de_mundo": 1,
             "comportamento": -0.2
           }
@@ -106,10 +106,10 @@
         {
           "text": "🎁 Pediria alguma coisa muito específica que melhorasse minha vida imediatamente.",
           "axes": {
-            "temperamento": 0.2,
-            "sociabilidade": -0.5,
-            "visao_de_mundo": -0.8,
-            "comportamento": 0.2
+            "temperamento": 0,
+            "sociabilidade": -0.3,
+            "visao_de_mundo": -0.7,
+            "comportamento": 0
           }
         },
         {
@@ -129,10 +129,10 @@
         {
           "text": "🧺 Organizo tudo: alguém precisa transformar esse caos em um piquenique de verdade.",
           "axes": {
-            "temperamento": 0.2,
+            "temperamento": 0.15,
             "sociabilidade": 0.3,
             "visao_de_mundo": -0.6,
-            "comportamento": -0.5
+            "comportamento": -0.45
           }
         },
         {
@@ -141,7 +141,7 @@
             "temperamento": 0.4,
             "sociabilidade": -0.2,
             "visao_de_mundo": -0.5,
-            "comportamento": 0.9
+            "comportamento": 0.85
           }
         },
         {
@@ -158,8 +158,8 @@
           "axes": {
             "temperamento": -0.3,
             "sociabilidade": 0.2,
-            "visao_de_mundo": 0.8,
-            "comportamento": 0.8
+            "visao_de_mundo": 1,
+            "comportamento": 0.85
           }
         }
       ]
@@ -173,7 +173,7 @@
             "temperamento": 0.6,
             "sociabilidade": 0.1,
             "visao_de_mundo": -0.5,
-            "comportamento": -0.4
+            "comportamento": -0.45
           }
         },
         {
@@ -191,7 +191,7 @@
             "temperamento": -0.2,
             "sociabilidade": 1,
             "visao_de_mundo": 0.5,
-            "comportamento": -0.2
+            "comportamento": -0.3
           }
         },
         {
@@ -199,7 +199,7 @@
           "axes": {
             "temperamento": 0.8,
             "sociabilidade": 0.5,
-            "visao_de_mundo": 0.4,
+            "visao_de_mundo": 0.2,
             "comportamento": 1
           }
         }
@@ -220,8 +220,8 @@
         {
           "text": "🚪 Entro imediatamente. Uma dimensão maluca parece muito mais interessante que uma terça-feira normal.",
           "axes": {
-            "temperamento": 0.8,
-            "sociabilidade": -0.1,
+            "temperamento": 0.85,
+            "sociabilidade": 0,
             "visao_de_mundo": 0.9,
             "comportamento": 1
           }
@@ -279,10 +279,10 @@
         {
           "text": "🌾 Deixo o Zé Lelé contar a história mais uma vez. Da última vez ele disse que tinha encontrado um disco voador dentro do galinheiro.",
           "axes": {
-            "temperamento": -0.7,
+            "temperamento": -0.9,
             "sociabilidade": 0.3,
-            "visao_de_mundo": -0.3,
-            "comportamento": -0.8
+            "visao_de_mundo": -0.25,
+            "comportamento": -1
           }
         }
       ]
@@ -296,7 +296,7 @@
             "temperamento": -0.3,
             "sociabilidade": -0.3,
             "visao_de_mundo": -0.9,
-            "comportamento": -0.8
+            "comportamento": -1
           }
         },
         {
@@ -304,12 +304,12 @@
           "axes": {
             "temperamento": 0.4,
             "sociabilidade": -0.1,
-            "visao_de_mundo": 0.7,
-            "comportamento": 1
+            "visao_de_mundo": 0.8,
+            "comportamento": 0.95
           }
         },
         {
-          "text": "🧑‍🌾 Chamo o pessoal para juntar ideias e construir alguma coisa em equipe.",
+          "text": "🧑🌾 Chamo o pessoal para juntar ideias e construir alguma coisa em equipe.",
           "axes": {
             "temperamento": 0.1,
             "sociabilidade": 1,
@@ -321,9 +321,9 @@
           "text": "🛠️ Faço uma engenhoca tão elaborada que provavelmente vai precisar de um manual e de um adulto responsável.",
           "axes": {
             "temperamento": 0.6,
-            "sociabilidade": -0.4,
-            "visao_de_mundo": 0.8,
-            "comportamento": 0.7
+            "sociabilidade": -0.6,
+            "visao_de_mundo": 0.7,
+            "comportamento": 0.8
           }
         }
       ]
@@ -334,7 +334,7 @@
         {
           "text": "🎨 Proponho uma ideia que misture as sugestões e transforme a confusão em arte.",
           "axes": {
-            "temperamento": -0.1,
+            "temperamento": -0.05,
             "sociabilidade": 0.9,
             "visao_de_mundo": 1,
             "comportamento": 0.3
@@ -346,7 +346,7 @@
             "temperamento": 0.9,
             "sociabilidade": 0.2,
             "visao_de_mundo": 0.4,
-            "comportamento": 0.6
+            "comportamento": 0.8
           }
         },
         {
@@ -355,16 +355,16 @@
             "temperamento": -0.4,
             "sociabilidade": 0.8,
             "visao_de_mundo": -0.2,
-            "comportamento": -0.5
+            "comportamento": -0.7
           }
         },
         {
           "text": "🖌️ Pego um pincel e começo a pintar. Enquanto eles discutem, pelo menos alguém está fazendo alguma coisa.",
           "axes": {
             "temperamento": 0.3,
-            "sociabilidade": -0.5,
-            "visao_de_mundo": -0.1,
-            "comportamento": 0.9
+            "sociabilidade": -0.7,
+            "visao_de_mundo": 0,
+            "comportamento": 0.85
           }
         }
       ]
@@ -375,18 +375,18 @@
         {
           "text": "🚀 Mudo a rota imediatamente. Não é todo dia que aparece uma oportunidade dessas.",
           "axes": {
-            "temperamento": 0.6,
-            "sociabilidade": -0.3,
-            "visao_de_mundo": 0.9,
+            "temperamento": 0.8,
+            "sociabilidade": -0.4,
+            "visao_de_mundo": 0.95,
             "comportamento": 1
           }
         },
         {
           "text": "📡 Tento descobrir quem enviou a mensagem e avaliar a situação antes de decidir.",
           "axes": {
-            "temperamento": -0.4,
+            "temperamento": -0.5,
             "sociabilidade": -0.4,
-            "visao_de_mundo": -0.8,
+            "visao_de_mundo": -1,
             "comportamento": -1
           }
         },
@@ -402,9 +402,9 @@
         {
           "text": "🪐 Sigo para a estação. A missão original também importa, e não dá para resolver todos os mistérios do universo.",
           "axes": {
-            "temperamento": -0.6,
-            "sociabilidade": -0.7,
-            "visao_de_mundo": -0.5,
+            "temperamento": -0.65,
+            "sociabilidade": -0.9,
+            "visao_de_mundo": -0.6,
             "comportamento": -0.8
           }
         }
@@ -416,10 +416,10 @@
         {
           "text": "🛋️ Desapareço do mapa. Ninguém me encontra, ninguém me pede nada.",
           "axes": {
-            "temperamento": -0.8,
+            "temperamento": -0.85,
             "sociabilidade": -1,
-            "visao_de_mundo": -0.4,
-            "comportamento": -0.7
+            "visao_de_mundo": -0.6,
+            "comportamento": -0.9
           }
         },
         {
@@ -434,7 +434,7 @@
         {
           "text": "🧠 Aproveito para finalmente tirar do papel aquele projeto que vive ocupando espaço na minha cabeça.",
           "axes": {
-            "temperamento": 0.1,
+            "temperamento": 0.05,
             "sociabilidade": -0.4,
             "visao_de_mundo": 0.9,
             "comportamento": -0.2
@@ -443,9 +443,9 @@
         {
           "text": "🎲 Saio sem destino e deixo o dia decidir o que vai acontecer.",
           "axes": {
-            "temperamento": 0.7,
+            "temperamento": 0.9,
             "sociabilidade": 0.2,
-            "visao_de_mundo": 0.7,
+            "visao_de_mundo": 0.8,
             "comportamento": 1
           }
         }
@@ -457,16 +457,16 @@
         {
           "text": "📰 Investigo as histórias antes de publicar. Jornalismo tem responsabilidade!",
           "axes": {
-            "temperamento": -0.4,
-            "sociabilidade": -0.2,
-            "visao_de_mundo": -0.9,
-            "comportamento": -0.8
+            "temperamento": -0.6,
+            "sociabilidade": -0.15,
+            "visao_de_mundo": -1,
+            "comportamento": -0.9
           }
         },
         {
           "text": "🎤 Fico com as entrevistas e dou um jeito de arrancar declarações de todo mundo.",
           "axes": {
-            "temperamento": 0.7,
+            "temperamento": 0.9,
             "sociabilidade": 1,
             "visao_de_mundo": 0.4,
             "comportamento": 0.7
@@ -477,16 +477,16 @@
           "axes": {
             "temperamento": 0.9,
             "sociabilidade": 0.5,
-            "visao_de_mundo": 0.7,
-            "comportamento": 0.9
+            "visao_de_mundo": 0.9,
+            "comportamento": 1
           }
         },
         {
           "text": "🕵️ Prefiro investigar os bastidores e descobrir o que realmente está acontecendo.",
           "axes": {
-            "temperamento": -0.2,
-            "sociabilidade": -0.5,
-            "visao_de_mundo": -0.5,
+            "temperamento": -0.4,
+            "sociabilidade": -0.6,
+            "visao_de_mundo": -0.55,
             "comportamento": -0.6
           }
         }
@@ -498,9 +498,9 @@
         {
           "text": "🎪 Assumo a responsabilidade por alguma coisa. Alguém precisa colocar ordem nessa festa antes que a prefeitura apareça.",
           "axes": {
-            "temperamento": 0.7,
-            "sociabilidade": 0.1,
-            "visao_de_mundo": -0.8,
+            "temperamento": 0.5,
+            "sociabilidade": 0,
+            "visao_de_mundo": -1,
             "comportamento": -0.6
           }
         },
@@ -582,10 +582,10 @@
       "subtitle": "A força da natureza — Ninguém segura essa energia",
       "text": "Você tem presença, opinião e uma capacidade impressionante de transformar qualquer situação em um acontecimento. Não gosta de injustiça, não foge de uma discussão e dificilmente passa despercebido. Às vezes, sua intensidade chega antes de você, mas quem está ao seu lado sabe que também pode contar com sua lealdade.",
       "position": {
-        "temperamento": 0.95,
-        "sociabilidade": 0.65,
-        "visao_de_mundo": -0.15,
-        "comportamento": 0.65
+        "temperamento": 0.236,
+        "sociabilidade": 0.0989,
+        "visao_de_mundo": 0.1337,
+        "comportamento": 0.1984
       }
     },
     "cebolinha": {
@@ -594,10 +594,10 @@
       "subtitle": "O estrategista incompreendido — Um plano infalível está a caminho",
       "text": "Você gosta de pensar alguns passos à frente e acredita que quase todo problema pode ser resolvido com uma boa estratégia. Nem sempre seus planos saem como esperado, mas isso nunca foi motivo para desistir. Sua criatividade é grande, sua autoconfiança também — e talvez esteja na hora de aceitar que algumas ideias precisam de revisão.",
       "position": {
-        "temperamento": 0.55,
-        "sociabilidade": 0.55,
-        "visao_de_mundo": 0.35,
-        "comportamento": -0.65
+        "temperamento": -0.1538,
+        "sociabilidade": -0.0744,
+        "visao_de_mundo": -0.3487,
+        "comportamento": -0.4821
       }
     },
     "cascao": {
@@ -606,10 +606,10 @@
       "subtitle": "O especialista em sobrevivência — Se tem risco, tem um jeito de escapar",
       "text": "Você sabe reconhecer uma enrascada de longe e desenvolveu um talento especial para encontrar rotas alternativas. Prefere conforto, segurança e soluções que não envolvam complicações desnecessárias. Isso não significa falta de coragem: você só aprendeu que não precisa entrar em toda confusão para provar alguma coisa.",
       "position": {
-        "temperamento": -0.35,
-        "sociabilidade": 0.45,
-        "visao_de_mundo": -0.45,
-        "comportamento": -0.9
+        "temperamento": 0.3217,
+        "sociabilidade": 0.2715,
+        "visao_de_mundo": 0.6054,
+        "comportamento": 0.5014
       }
     },
     "magali": {
@@ -618,10 +618,10 @@
       "subtitle": "A hedonista consciente — A vida também é feita de pequenos prazeres",
       "text": "Você sabe apreciar as coisas boas da vida e não vê motivo para transformar tudo em uma obrigação. Tem afeto de sobra, gosta de estar perto das pessoas e entende que aproveitar o momento também é uma forma de sabedoria. Só não espere que alguém fique entre você e aquilo que realmente importa.",
       "position": {
-        "temperamento": -0.25,
-        "sociabilidade": 0.7,
-        "visao_de_mundo": -0.1,
-        "comportamento": 0.4
+        "temperamento": -0.0062,
+        "sociabilidade": 0.1543,
+        "visao_de_mundo": 0.1403,
+        "comportamento": -0.0748
       }
     },
     "chico": {
@@ -630,10 +630,10 @@
       "subtitle": "O filósofo da roça — Sabedoria sem precisar complicar",
       "text": "Você tem um jeito simples e direto de olhar para o mundo, sem confundir inteligência com complicação. Valoriza suas raízes, gosta de gente por perto e prefere soluções que façam sentido na vida real. Pode até parecer distraído de vez em quando, mas costuma perceber coisas que muita gente deixa passar.",
       "position": {
-        "temperamento": -0.75,
-        "sociabilidade": 0.65,
-        "visao_de_mundo": 0.25,
-        "comportamento": -0.35
+        "temperamento": 0.1474,
+        "sociabilidade": 0.4429,
+        "visao_de_mundo": 0.3513,
+        "comportamento": 0.1182
       }
     },
     "tina": {
@@ -642,10 +642,10 @@
       "subtitle": "A independente questionadora — Não nasceu para seguir roteiro",
       "text": "Você gosta de ter suas próprias ideias e não aceita uma regra só porque alguém disse que sempre foi assim. Tem personalidade, curiosidade e uma boa dose de senso crítico. Prefere escolher seu próprio caminho, mesmo que isso signifique remar contra a corrente de vez em quando.",
       "position": {
-        "temperamento": 0.35,
-        "sociabilidade": -0.45,
-        "visao_de_mundo": 0.75,
-        "comportamento": 0.15
+        "temperamento": 0.047,
+        "sociabilidade": -0.1592,
+        "visao_de_mundo": -0.097,
+        "comportamento": -0.0487
       }
     },
     "rolo": {
@@ -654,10 +654,10 @@
       "subtitle": "O artista em potencial — A vida fica melhor com trilha sonora",
       "text": "Você gosta de experimentar, criar e encontrar um jeito próprio de fazer as coisas. Tem entusiasmo por novas possibilidades e não precisa que tudo esteja perfeitamente organizado para começar. Sua energia contagia, embora nem sempre seja fácil acompanhar todas as ideias que aparecem no caminho.",
       "position": {
-        "temperamento": 0.15,
-        "sociabilidade": 0.65,
-        "visao_de_mundo": 0.85,
-        "comportamento": 0.65
+        "temperamento": 0.0902,
+        "sociabilidade": 0.1966,
+        "visao_de_mundo": -0.0398,
+        "comportamento": -0.1139
       }
     },
     "pipa": {
@@ -666,10 +666,10 @@
       "subtitle": "A protagonista dramática — Toda situação merece uma reação à altura",
       "text": "Você não faz nada pela metade: quando gosta, demonstra; quando se irrita, também. Tem presença, gosta de companhia e sabe transformar até um acontecimento banal em uma história memorável. Às vezes, a emoção toma a frente do planejamento, mas convenhamos: a vida seria bem menos interessante sem um pouco de drama.",
       "position": {
-        "temperamento": 0.75,
-        "sociabilidade": 0.85,
-        "visao_de_mundo": 0.25,
-        "comportamento": 0.7
+        "temperamento": 0.1972,
+        "sociabilidade": 0.2043,
+        "visao_de_mundo": 0.4112,
+        "comportamento": 0.2873
       }
     },
     "penadinho": {
@@ -678,10 +678,10 @@
       "subtitle": "O existencialista tranquilo — Questões profundas, voz baixa",
       "text": "Você tem um jeito contemplativo de observar a vida e costuma enxergar significado em coisas que passam despercebidas. Gosta de conversas interessantes, não tem pressa para acompanhar o ritmo dos outros e prefere refletir antes de agir. Sua tranquilidade pode parecer distante, mas existe muita sensibilidade por trás dela.",
       "position": {
-        "temperamento": -0.9,
-        "sociabilidade": 0.35,
-        "visao_de_mundo": 0.85,
-        "comportamento": -0.55
+        "temperamento": 0.3462,
+        "sociabilidade": 0.2096,
+        "visao_de_mundo": 0.2478,
+        "comportamento": 0.3563
       }
     },
     "dona_morte": {
@@ -690,10 +690,10 @@
       "subtitle": "A profissional pragmática — Cada coisa no seu devido lugar",
       "text": "Você tem uma visão bastante objetiva das situações e não costuma perder tempo com rodeios. Sabe separar o que é importante do que é distração e prefere cumprir suas responsabilidades sem transformar tudo em novela. Seu senso de humor pode ser um pouco sombrio, mas pelo menos você não costuma deixar pendências.",
       "position": {
-        "temperamento": -0.55,
-        "sociabilidade": -0.55,
-        "visao_de_mundo": -0.95,
-        "comportamento": -0.7
+        "temperamento": 0.2172,
+        "sociabilidade": 0.3164,
+        "visao_de_mundo": 0.151,
+        "comportamento": 0.1065
       }
     },
     "ze_vampir": {
@@ -702,10 +702,10 @@
       "subtitle": "O excêntrico noturno — Nem todo mundo precisa entender",
       "text": "Você tem gostos próprios, não faz questão de seguir convenções e encontra beleza em coisas que outras pessoas talvez achem estranhas. Prefere manter certa independência e gosta de observar o mundo de um ângulo diferente. Não é exatamente antissocial: apenas não vê sentido em participar de tudo.",
       "position": {
-        "temperamento": -0.15,
-        "sociabilidade": -0.65,
-        "visao_de_mundo": 0.6,
-        "comportamento": 0.25
+        "temperamento": 0.0767,
+        "sociabilidade": -0.0036,
+        "visao_de_mundo": 0.156,
+        "comportamento": 0.1053
       }
     },
     "bidu": {
@@ -714,10 +714,10 @@
       "subtitle": "O independente carismático — Faz amizade sem perder a própria personalidade",
       "text": "Você tem um jeito espontâneo de circular pelo mundo e costuma conquistar as pessoas sem muito esforço. Gosta de liberdade, tem opinião própria e não precisa estar sempre no centro das atenções. Quando decide se envolver, porém, demonstra que sabe muito bem como construir vínculos.",
       "position": {
-        "temperamento": 0.05,
-        "sociabilidade": -0.35,
-        "visao_de_mundo": -0.05,
-        "comportamento": 0.65
+        "temperamento": 0.2689,
+        "sociabilidade": 0.3878,
+        "visao_de_mundo": 0.3115,
+        "comportamento": 0.25
       }
     },
     "franjinha": {
@@ -726,10 +726,10 @@
       "subtitle": "O cientista experimental — Uma hipótese para cada problema",
       "text": "Você gosta de entender como as coisas funcionam e dificilmente aceita uma explicação sem fazer algumas perguntas. Tem curiosidade, paciência para investigar e prazer em testar ideias. Às vezes, pode ficar tão concentrado em descobrir a solução perfeita que esquece que o mundo não espera o fim do experimento.",
       "position": {
-        "temperamento": 0.05,
-        "sociabilidade": -0.2,
-        "visao_de_mundo": -0.15,
-        "comportamento": -0.15
+        "temperamento": 0.0236,
+        "sociabilidade": 0.3452,
+        "visao_de_mundo": 0.1872,
+        "comportamento": -0.074
       }
     },
     "papa_capim": {
@@ -738,10 +738,10 @@
       "subtitle": "O observador da natureza — A melhor resposta pode estar ao redor",
       "text": "Você tem uma relação atenta com o ambiente e prefere observar antes de tirar conclusões. Valoriza a coletividade, respeita o que veio antes e procura entender o contexto das situações. Sua postura tranquila não significa passividade: você sabe agir quando encontra um motivo importante.",
       "position": {
-        "temperamento": -0.45,
-        "sociabilidade": 0.75,
-        "visao_de_mundo": 0.4,
-        "comportamento": -0.45
+        "temperamento": 0.1434,
+        "sociabilidade": 0.004,
+        "visao_de_mundo": -0.0237,
+        "comportamento": 0.0349
       }
     },
     "piteco": {
@@ -750,10 +750,10 @@
       "subtitle": "O sobrevivente pré-histórico — Se funciona, não precisa inventar moda",
       "text": "Você prefere soluções diretas, práticas e que resolvam o problema de uma vez. Tem iniciativa, não gosta de complicação e confia bastante na própria capacidade de improvisar. Talvez nem sempre acompanhe as novidades, mas não dá para negar que sabe se virar quando a situação aperta.",
       "position": {
-        "temperamento": 0.4,
-        "sociabilidade": 0.15,
-        "visao_de_mundo": -0.85,
-        "comportamento": 0.85
+        "temperamento": -0.0493,
+        "sociabilidade": 0.0632,
+        "visao_de_mundo": -0.0357,
+        "comportamento": -0.1896
       }
     },
     "horacio": {
@@ -762,10 +762,10 @@
       "subtitle": "O filósofo contemplativo — Pensando sobre o sentido de tudo",
       "text": "Você tem uma vida interior movimentada e costuma refletir bastante antes de tomar decisões. Gosta de perguntas difíceis, valoriza a liberdade e nem sempre encontra respostas simples para aquilo que sente. Enquanto os outros correm de um lado para o outro, você talvez esteja tentando entender por que todos estão correndo.",
       "position": {
-        "temperamento": -0.95,
-        "sociabilidade": -0.55,
-        "visao_de_mundo": 0.95,
-        "comportamento": -0.8
+        "temperamento": 0.3004,
+        "sociabilidade": 0.0798,
+        "visao_de_mundo": 0.3356,
+        "comportamento": 0.4153
       }
     },
     "astronauta": {
@@ -774,10 +774,10 @@
       "subtitle": "O explorador solitário — O universo é grande demais para ficar parado",
       "text": "Você é movido pela curiosidade e gosta de explorar possibilidades que outras pessoas nem consideraram. Tem autonomia, imaginação e disposição para sair da zona de conforto. Mesmo quando está cercado de gente, precisa de momentos próprios para pensar e descobrir o que vem depois.",
       "position": {
-        "temperamento": -0.25,
-        "sociabilidade": -0.8,
-        "visao_de_mundo": 0.9,
-        "comportamento": 0.6
+        "temperamento": 0.1026,
+        "sociabilidade": 0.1988,
+        "visao_de_mundo": 0.2894,
+        "comportamento": 0.1057
       }
     },
     "dorinha": {
@@ -786,10 +786,10 @@
       "subtitle": "A observadora perspicaz — Nada passa despercebido",
       "text": "Você percebe detalhes, identifica padrões e costuma compreender uma situação antes que ela fique evidente para todo mundo. Prefere pensar com calma e agir com consciência, mas não deixa de participar quando alguém precisa de ajuda. Sua atenção é uma ferramenta poderosa — e, às vezes, uma fonte inesgotável de perguntas.",
       "position": {
-        "temperamento": -0.25,
-        "sociabilidade": 0.1,
-        "visao_de_mundo": 0.35,
-        "comportamento": -0.65
+        "temperamento": 0.2319,
+        "sociabilidade": 0.2247,
+        "visao_de_mundo": 0.2519,
+        "comportamento": 0.2259
       }
     },
     "milena": {
@@ -798,10 +798,10 @@
       "subtitle": "A confiante articuladora — Sabe o que quer e sabe conversar",
       "text": "Você tem iniciativa, confiança e facilidade para aproximar pessoas em torno de uma ideia. Gosta de participar, propor caminhos e fazer as coisas acontecerem sem precisar transformar tudo em disputa. Sua energia costuma ser acolhedora, mas isso não significa que você abra mão das próprias convicções.",
       "position": {
-        "temperamento": 0.35,
-        "sociabilidade": 0.85,
-        "visao_de_mundo": 0.35,
-        "comportamento": 0.2
+        "temperamento": -0.0334,
+        "sociabilidade": -0.0388,
+        "visao_de_mundo": 0.0478,
+        "comportamento": -0.0452
       }
     },
     "xaveco": {
@@ -810,10 +810,10 @@
       "subtitle": "O coadjuvante profissional — Nem toda história precisa girar em torno de você",
       "text": "Você sabe que nem sempre é preciso ser protagonista para fazer diferença. Tem facilidade para se adaptar, gosta de estar perto das pessoas e costuma levar as situações com bom humor. Sua maior habilidade talvez seja não levar a própria importância tão a sério — embora às vezes mereça um pouco mais de destaque.",
       "position": {
-        "temperamento": -0.45,
-        "sociabilidade": 0.65,
-        "visao_de_mundo": -0.15,
-        "comportamento": 0.15
+        "temperamento": 0.1444,
+        "sociabilidade": 0.1673,
+        "visao_de_mundo": 0.0858,
+        "comportamento": 0.0541
       }
     },
     "marina": {
@@ -822,10 +822,10 @@
       "subtitle": "A artista de possibilidades — O mundo é uma tela em branco",
       "text": "Você gosta de imaginar alternativas e encontrar formas diferentes de expressar suas ideias. Tem sensibilidade para perceber o que existe de interessante nas pessoas e nas situações, e não costuma se contentar com uma única interpretação. Para você, criar também é uma maneira de entender o mundo.",
       "position": {
-        "temperamento": 0.05,
-        "sociabilidade": 0.25,
-        "visao_de_mundo": 0.95,
-        "comportamento": 0.45
+        "temperamento": 0.3594,
+        "sociabilidade": 0.3449,
+        "visao_de_mundo": 0.4374,
+        "comportamento": 0.4491
       }
     },
     "denise": {
@@ -834,10 +834,10 @@
       "subtitle": "A comentarista oficial — A informação chega, a opinião também",
       "text": "Você gosta de saber o que está acontecendo e dificilmente fica sem uma observação para acrescentar. Tem energia social, presença e um talento especial para transformar acontecimentos em assunto. Pode até exagerar um pouquinho na narrativa, mas ninguém pode dizer que falta entusiasmo.",
       "position": {
-        "temperamento": 0.65,
-        "sociabilidade": 0.95,
-        "visao_de_mundo": 0.25,
-        "comportamento": 0.75
+        "temperamento": -0.0315,
+        "sociabilidade": -0.0862,
+        "visao_de_mundo": -0.1772,
+        "comportamento": -0.2044
       }
     },
     "jeremias": {
@@ -846,10 +846,10 @@
       "subtitle": "O parceiro pé no chão — A turma pode contar com você",
       "text": "Você valoriza as relações, gosta de participar e costuma ser uma presença confiável para quem está por perto. Não precisa de grandes discursos para demonstrar consideração: prefere atitudes concretas e uma boa convivência. Tem os pés no chão, mas sabe que a vida fica melhor quando ninguém precisa enfrentar tudo sozinho.",
       "position": {
-        "temperamento": -0.25,
-        "sociabilidade": 0.8,
-        "visao_de_mundo": -0.5,
-        "comportamento": -0.2
+        "temperamento": 0.4292,
+        "sociabilidade": 0.5215,
+        "visao_de_mundo": 0.6215,
+        "comportamento": 0.6031
       }
     },
     "louco": {
@@ -858,10 +858,10 @@
       "subtitle": "O agente do absurdo — A lógica é só uma possibilidade",
       "text": "Você não vê muito sentido em aceitar que as coisas precisam funcionar sempre do mesmo jeito. Gosta de experimentar, surpreender e desafiar expectativas, mesmo quando ninguém entende muito bem o que está acontecendo. Sua criatividade não pede licença — e talvez seja justamente isso que torna sua presença inesquecível.",
       "position": {
-        "temperamento": 0.35,
-        "sociabilidade": 0.15,
-        "visao_de_mundo": 0.95,
-        "comportamento": 0.95
+        "temperamento": 0.2865,
+        "sociabilidade": 0.4474,
+        "visao_de_mundo": 0.4829,
+        "comportamento": 0.3397
       }
     },
     "ze_lele": {
@@ -870,10 +870,10 @@
       "subtitle": "O improvisador distraído — Alguma coisa vai acontecer, só não sabe o quê",
       "text": "Você tem um jeito espontâneo de lidar com a vida e nem sempre precisa entender todos os detalhes para seguir em frente. É capaz de transformar pequenos imprevistos em histórias e encontra soluções que talvez ninguém mais tivesse considerado. Às vezes se perde no caminho, mas raramente fica sem assunto.",
       "position": {
-        "temperamento": 0.05,
-        "sociabilidade": 0.55,
-        "visao_de_mundo": 0.15,
-        "comportamento": 0.95
+        "temperamento": 0.1953,
+        "sociabilidade": -0.0148,
+        "visao_de_mundo": 0.239,
+        "comportamento": 0.2767
       }
     },
     "dudu": {
@@ -882,10 +882,10 @@
       "subtitle": "O pequeno negociador — Você sabe muito bem o que quer",
       "text": "Você tem convicções fortes, sabe defender seus interesses e não costuma aceitar uma resposta negativa sem tentar negociar. Gosta de conforto e de soluções que tragam resultados concretos, mas também tem uma energia que faz as coisas acontecerem. O mundo pode até dizer que você está sendo exigente; você prefere chamar de saber o próprio valor.",
       "position": {
-        "temperamento": 0.75,
-        "sociabilidade": 0.35,
-        "visao_de_mundo": -0.15,
-        "comportamento": 0.9
+        "temperamento": 0.443,
+        "sociabilidade": 0.1671,
+        "visao_de_mundo": 0.444,
+        "comportamento": 0.592
       }
     }
   }
