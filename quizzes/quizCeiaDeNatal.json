@@ -1,0 +1,613 @@
+{
+  "title": "Quem é você na ceia de Natal?",
+  "subtitle": "Descubra qual clássico da ceia brasileira representa sua personalidade nesta temporada natalina.",
+  "type": "axes",
+  "axes": {
+    "tradicao": {
+      "negative": "Inovação",
+      "positive": "Tradição",
+      "descriptions": {
+        "negative": "Você gosta de experimentar, questionar costumes e descobrir maneiras diferentes de fazer as coisas.",
+        "neutral": "Você sabe preservar o que tem valor sem deixar de abrir espaço para novidades.",
+        "positive": "Você valoriza costumes, memórias e rituais. Algumas coisas simplesmente não precisam mudar."
+      }
+    },
+    "protagonismo": {
+      "negative": "Discrição",
+      "positive": "Protagonismo",
+      "descriptions": {
+        "negative": "Você prefere observar, participar no seu ritmo e não disputar os holofotes.",
+        "neutral": "Você sabe ocupar seu espaço sem precisar transformar cada ocasião em um espetáculo.",
+        "positive": "Você gosta de participar ativamente, movimentar o ambiente e deixar sua marca nas ocasiões."
+      }
+    },
+    "controversia": {
+      "negative": "Conciliação",
+      "positive": "Controvérsia",
+      "descriptions": {
+        "negative": "Você procura pontos em comum e prefere preservar a harmonia a vencer uma discussão.",
+        "neutral": "Você escolhe suas batalhas e sabe quando uma provocação vale a pena.",
+        "positive": "Você não foge de opiniões divergentes e não vê motivo para concordar só para manter a paz."
+      }
+    },
+    "exigencia": {
+      "negative": "Acolhimento",
+      "positive": "Exigência",
+      "descriptions": {
+        "negative": "Você prioriza o afeto, a generosidade e o bem-estar das pessoas. O importante é todo mundo se sentir bem-vindo.",
+        "neutral": "Você equilibra cuidado com as pessoas e atenção aos detalhes.",
+        "positive": "Você tem padrões elevados, presta atenção aos detalhes e acredita que dedicação faz diferença."
+      }
+    }
+  },
+  "questions": [
+    {
+      "question": "Chegou dezembro e você percebe que as ruas já estão tomadas por decorações natalinas. Qual é sua reação?",
+      "answers": [
+        {
+          "text": "🎄 Finalmente! Estava esperando o ano inteiro para tirar os enfeites do armário e transformar a casa num espetáculo.",
+          "axes": {
+            "tradicao": 0.8,
+            "protagonismo": 0.9,
+            "controversia": -0.2,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "🕯️ Gosto da época, mas prefiro uma decoração discreta. Um detalhe bem escolhido vale mais que quarenta metros de pisca-pisca.",
+          "axes": {
+            "tradicao": 0.6,
+            "protagonismo": -0.6,
+            "controversia": -0.6,
+            "exigencia": 0.5
+          }
+        },
+        {
+          "text": "🧰 Todo ano invento alguma coisa diferente. Se a decoração não tiver pelo menos uma gambiarra inédita, nem parece Natal.",
+          "axes": {
+            "tradicao": -0.9,
+            "protagonismo": 0.5,
+            "controversia": 0.2,
+            "exigencia": -0.1
+          }
+        },
+        {
+          "text": "🗓️ Acho tudo um pouco antecipado. Ainda estamos tentando sobreviver ao ano e já querem que a gente seja feliz em dezembro.",
+          "axes": {
+            "tradicao": 0.2,
+            "protagonismo": -0.4,
+            "controversia": -0.1,
+            "exigencia": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "question": "No amigo secreto, você tira uma pessoa que mal conhece. Como lida com a situação?",
+      "answers": [
+        {
+          "text": "🔎 Investigo discretamente os gostos da pessoa. Não vou entregar qualquer coisa e comprometer a reputação do evento.",
+          "axes": {
+            "tradicao": 0.2,
+            "protagonismo": -0.2,
+            "controversia": -0.1,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "🎁 Escolho algo simpático e útil. O importante é participar e não transformar a brincadeira numa avaliação de caráter.",
+          "axes": {
+            "tradicao": 0.2,
+            "protagonismo": -0.4,
+            "controversia": -0.8,
+            "exigencia": -0.3
+          }
+        },
+        {
+          "text": "🎭 Aproveito para fazer uma escolha inesperada. Se a pessoa rir, já considero metade do presente entregue.",
+          "axes": {
+            "tradicao": -0.7,
+            "protagonismo": 0.8,
+            "controversia": 0.8,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "💌 Tento descobrir algo que tenha significado para ela. Um presente pensado com carinho vale mais que o preço na etiqueta.",
+          "axes": {
+            "tradicao": 0.9,
+            "protagonismo": -0.5,
+            "controversia": -0.1,
+            "exigencia": -0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "A família decide mudar o cardápio tradicional da ceia. Você...",
+      "answers": [
+        {
+          "text": "📜 Questiona a decisão. Existe uma razão para certas receitas atravessarem gerações, e não é para serem substituídas por uma tendência do Instagram.",
+          "axes": {
+            "tradicao": 0.9,
+            "protagonismo": -0.1,
+            "controversia": 0.5,
+            "exigencia": 0.6
+          }
+        },
+        {
+          "text": "🧪 Apoia a experiência. Se der errado, pelo menos teremos uma história para contar nos próximos Natais.",
+          "axes": {
+            "tradicao": -0.8,
+            "protagonismo": 0.7,
+            "controversia": 0.9,
+            "exigencia": 0.7
+          }
+        },
+        {
+          "text": "🤝 Tenta encontrar um meio-termo: manter alguns clássicos e abrir espaço para novidades.",
+          "axes": {
+            "tradicao": 0.1,
+            "protagonismo": 0.1,
+            "controversia": -0.9,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "🥰 Não se importa muito com o cardápio, desde que todo mundo esteja reunido e tenha comida suficiente.",
+          "axes": {
+            "tradicao": 0.9,
+            "protagonismo": -0.5,
+            "controversia": -0.2,
+            "exigencia": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você está no shopping em dezembro e encontra uma loja completamente lotada. O que faz?",
+      "answers": [
+        {
+          "text": "🧭 Já tenho uma lista, um percurso e uma estratégia. Não vim até aqui para improvisar.",
+          "axes": {
+            "tradicao": 0.3,
+            "protagonismo": -0.1,
+            "controversia": -0.2,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "🛍️ Entro no meio do caos e vejo o que aparece. Às vezes as melhores descobertas acontecem sem planejamento.",
+          "axes": {
+            "tradicao": -0.9,
+            "protagonismo": 0.7,
+            "controversia": 0.3,
+            "exigencia": -0.4
+          }
+        },
+        {
+          "text": "🚶 Dou meia-volta. Presentear é ótimo, mas não a ponto de precisar disputar oxigênio.",
+          "axes": {
+            "tradicao": -0.2,
+            "protagonismo": -0.7,
+            "controversia": -0.3,
+            "exigencia": -0.1
+          }
+        },
+        {
+          "text": "🎅 Aproveito para observar o movimento, ouvir as músicas e entrar no clima. O passeio também faz parte.",
+          "axes": {
+            "tradicao": 0.7,
+            "protagonismo": 0.8,
+            "controversia": -0.4,
+            "exigencia": -0.6
+          }
+        }
+      ]
+    },
+    {
+      "question": "Durante a confraternização, alguém resolve colocar músicas natalinas. Qual é seu comportamento?",
+      "answers": [
+        {
+          "text": "🎤 Canto junto, inclusive as músicas que todo mundo finge não conhecer. É uma vez por ano, vamos colaborar.",
+          "axes": {
+            "tradicao": 0.8,
+            "protagonismo": 0.8,
+            "controversia": -0.2,
+            "exigencia": -0.4
+          }
+        },
+        {
+          "text": "🎧 Aceito o repertório, mas tenho minhas preferências. Não precisamos ouvir a mesma música pela décima sétima vez.",
+          "axes": {
+            "tradicao": 0.3,
+            "protagonismo": -0.2,
+            "controversia": 0.4,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "🪩 Transformo o momento em uma festa. Se colocaram música, agora existe uma obrigação coletiva de dançar.",
+          "axes": {
+            "tradicao": -0.8,
+            "protagonismo": 0.9,
+            "controversia": 0.5,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "📖 Fico mais interessado nas conversas e nas lembranças que surgem do que na playlist.",
+          "axes": {
+            "tradicao": 0.6,
+            "protagonismo": -0.6,
+            "controversia": -0.7,
+            "exigencia": -0.6
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você descobre que alguém da família está passando o Natal sozinho. O que faz?",
+      "answers": [
+        {
+          "text": "🏠 Convido para a ceia. Sempre cabe mais um, e ninguém deveria passar essa data sem companhia.",
+          "axes": {
+            "tradicao": 0.5,
+            "protagonismo": 0.7,
+            "controversia": -0.8,
+            "exigencia": -0.8
+          }
+        },
+        {
+          "text": "📞 Procuro saber se a pessoa gostaria de companhia, sem presumir que todo mundo quer participar de uma reunião familiar.",
+          "axes": {
+            "tradicao": 0.2,
+            "protagonismo": -0.5,
+            "controversia": -0.6,
+            "exigencia": -0.1
+          }
+        },
+        {
+          "text": "🍽️ Organizo alguma coisa especial para recebê-la. Já que vem, vamos fazer com que se sinta realmente acolhida.",
+          "axes": {
+            "tradicao": 0.4,
+            "protagonismo": 0.8,
+            "controversia": -0.3,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "💬 Tento aproximar a pessoa dos demais e criar oportunidades para que participe, mesmo que seja alguém mais reservado.",
+          "axes": {
+            "tradicao": 0.8,
+            "protagonismo": 0.1,
+            "controversia": -0.9,
+            "exigencia": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "question": "Na manhã do dia 25, alguém sugere aproveitar as sobras da ceia para preparar outro almoço. Qual é sua opinião?",
+      "answers": [
+        {
+          "text": "♻️ Excelente! Desperdício é inadmissível, e ainda podemos inventar combinações novas.",
+          "axes": {
+            "tradicao": -0.7,
+            "protagonismo": 0.2,
+            "controversia": -0.1,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "🥘 Sobras são parte da tradição. O almoço de Natal não precisa competir com a ceia.",
+          "axes": {
+            "tradicao": 0.9,
+            "protagonismo": -0.3,
+            "controversia": -0.4,
+            "exigencia": 0.2
+          }
+        },
+        {
+          "text": "👨‍🍳 Só aceito se houver algum cuidado na preparação. Reaproveitar não significa abandonar qualquer critério.",
+          "axes": {
+            "tradicao": 0.4,
+            "protagonismo": -0.1,
+            "controversia": 0.6,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "😌 Para mim, o melhor do dia 25 é não ter compromisso. Comida, descanso e nenhuma obrigação adicional.",
+          "axes": {
+            "tradicao": 0.1,
+            "protagonismo": -0.8,
+            "controversia": -0.6,
+            "exigencia": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Na hora de organizar a foto de família, você...",
+      "answers": [
+        {
+          "text": "📸 Ajuda a posicionar todo mundo e insiste até que a foto fique boa. Depois de reunir tanta gente, não vamos registrar uma imagem torta.",
+          "axes": {
+            "tradicao": 0.6,
+            "protagonismo": 0.9,
+            "controversia": 0.1,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "🤳 Faz a foto rapidamente e volta para a conversa. O registro é importante, mas não precisa virar uma produção cinematográfica.",
+          "axes": {
+            "tradicao": 0.3,
+            "protagonismo": -0.7,
+            "controversia": -0.5,
+            "exigencia": -0.3
+          }
+        },
+        {
+          "text": "🤪 Faz uma pose engraçada e tenta convencer os outros a fazerem o mesmo. Foto espontânea é muito mais interessante.",
+          "axes": {
+            "tradicao": -0.8,
+            "protagonismo": 0.9,
+            "controversia": 0.7,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "❤️ Garante que ninguém fique de fora, especialmente quem costuma acabar esquecido no canto.",
+          "axes": {
+            "tradicao": 0.9,
+            "protagonismo": 0.3,
+            "controversia": -0.9,
+            "exigencia": -0.7
+          }
+        }
+      ]
+    },
+    {
+      "question": "Faltam poucos dias para o Ano-Novo. Como você encara a virada?",
+      "answers": [
+        {
+          "text": "📋 Faço planos, listas e metas. O próximo ano merece começar com alguma organização.",
+          "axes": {
+            "tradicao": 0.3,
+            "protagonismo": -0.2,
+            "controversia": -0.1,
+            "exigencia": 0.9
+          }
+        },
+        {
+          "text": "🌠 Gosto de pensar nas possibilidades, mas sem transformar janeiro numa auditoria da minha vida.",
+          "axes": {
+            "tradicao": -0.5,
+            "protagonismo": 0.1,
+            "controversia": -0.5,
+            "exigencia": -0.4
+          }
+        },
+        {
+          "text": "🥳 Quero festa, gente, música e histórias para contar. O resto a gente resolve depois.",
+          "axes": {
+            "tradicao": -0.7,
+            "protagonismo": 0.9,
+            "controversia": 0.7,
+            "exigencia": -0.3
+          }
+        },
+        {
+          "text": "🕊️ Prefiro um momento tranquilo para agradecer pelo que passou e estar perto de quem importa.",
+          "axes": {
+            "tradicao": 0.8,
+            "protagonismo": -0.7,
+            "controversia": -0.8,
+            "exigencia": -0.7
+          }
+        }
+      ]
+    },
+    {
+      "question": "Na última reunião natalina do ano, alguém pergunta o que você mais deseja para o próximo Natal.",
+      "answers": [
+        {
+          "text": "🎁 Que as tradições continuem e que a família consiga se reunir novamente.",
+          "axes": {
+            "tradicao": 0.9,
+            "protagonismo": -0.4,
+            "controversia": -0.3,
+            "exigencia": 0.3
+          }
+        },
+        {
+          "text": "🌍 Que a gente experimente coisas novas e tenha histórias diferentes para compartilhar.",
+          "axes": {
+            "tradicao": -0.8,
+            "protagonismo": 0.6,
+            "controversia": 0.1,
+            "exigencia": -0.2
+          }
+        },
+        {
+          "text": "🥂 Que todo mundo esteja bem, que os encontros sejam leves e que ninguém precise sair brigado.",
+          "axes": {
+            "tradicao": 0.3,
+            "protagonismo": 0.1,
+            "controversia": -0.9,
+            "exigencia": -0.4
+          }
+        },
+        {
+          "text": "💖 Que as pessoas se sintam queridas, lembradas e acolhidas, mesmo quando a vida estiver corrida.",
+          "axes": {
+            "tradicao": 0.8,
+            "protagonismo": -0.3,
+            "controversia": -0.8,
+            "exigencia": -0.9
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "chester": {
+      "title": "Chester — A estrela da noite",
+      "emoji": "🐓",
+      "subtitle": "O centro das atenções",
+      "position": {
+        "tradicao": 0.03,
+        "protagonismo": 0.62,
+        "controversia": 0.23,
+        "exigencia": 0.3
+      },
+      "text": "Você não precisa pedir atenção: ela já está reservada. Sua chegada é anunciada, sua presença é fotografada e todo mundo tem uma opinião sobre como você deveria ser preparado. No fundo, você só queria aproveitar a festa sem tanta expectativa em cima."
+    },
+    "peru": {
+      "title": "Peru — O guardião das tradições",
+      "emoji": "🦃",
+      "subtitle": "A instituição da família",
+      "position": {
+        "tradicao": 0.7,
+        "protagonismo": -0.19,
+        "controversia": -0.23,
+        "exigencia": 0.24
+      },
+      "text": "Você faz questão de manter os costumes, mesmo que ninguém saiba exatamente por que eles começaram. É respeitado, indispensável e um pouco solene. Se a ceia mudar demais, provavelmente será você quem perguntará se ainda estamos comemorando o Natal."
+    },
+    "tender": {
+      "title": "Tender — O cosmopolita",
+      "emoji": "🍖",
+      "subtitle": "A sofisticação questionável",
+      "position": {
+        "tradicao": -0.2,
+        "protagonismo": 0.48,
+        "controversia": 0.26,
+        "exigencia": 0.45
+      },
+      "text": "Você tem um certo ar internacional e faz questão de demonstrar. Gosta de uma apresentação elaborada, de um toque agridoce e de parecer mais sofisticado do que realmente é. Não é arrogância se você chamar de personalidade gastronômica."
+    },
+    "pernil": {
+      "title": "Pernil — O anfitrião generoso",
+      "emoji": "🐖",
+      "subtitle": "A abundância em pessoa",
+      "position": {
+        "tradicao": 0.17,
+        "protagonismo": 0.55,
+        "controversia": -0.12,
+        "exigencia": -0.44
+      },
+      "text": "Você não sabe fazer nada pela metade. Chega ocupando espaço, alimenta até quem apareceu sem avisar e ainda oferece uma segunda rodada. Seu coração é enorme, sua presença é impossível de ignorar e sua noção de quantidade é completamente incompatível com o tamanho da geladeira."
+    },
+    "bacalhau": {
+      "title": "Bacalhau — O intelectual exigente",
+      "emoji": "🐟",
+      "subtitle": "A tradição com pedigree",
+      "position": {
+        "tradicao": 0.51,
+        "protagonismo": 0.13,
+        "controversia": 0.04,
+        "exigencia": 0.7
+      },
+      "text": "Você tem repertório, história e um certo orgulho de suas origens. Não é para qualquer um, e você faz questão de deixar isso claro. Pode até custar caro, mas sua maior contribuição é fazer todo mundo se sentir um pouco ignorante diante de uma receita de família."
+    },
+    "salpicao": {
+      "title": "Salpicão — O agregador de grupos",
+      "emoji": "🥗",
+      "subtitle": "A mistura que funciona",
+      "position": {
+        "tradicao": -0.1,
+        "protagonismo": 0.41,
+        "controversia": -0.1,
+        "exigencia": -0.19
+      },
+      "text": "Você conhece todo mundo, combina com quase todos e está sempre envolvido em alguma mistura improvável. Tem frango, legumes, frutas, maionese e batata palha: sua identidade é uma construção coletiva. E, surpreendentemente, dá certo."
+    },
+    "farofa": {
+      "title": "Farofa — O indispensável",
+      "emoji": "🌽",
+      "subtitle": "A base de tudo",
+      "position": {
+        "tradicao": 0.15,
+        "protagonismo": 0.04,
+        "controversia": 0.19,
+        "exigencia": 0.2
+      },
+      "text": "Você está em todas as ocasiões, combina com qualquer companhia e resolve problemas que ninguém sabia que tinha. Não exige reconhecimento, mas percebe imediatamente quando alguém esquece de incluir você. Só não tolera gente molenga: certas coisas precisam ter sustância."
+    },
+    "arroz_grego": {
+      "title": "Arroz à grega — O diplomata da ceia",
+      "emoji": "🍚",
+      "subtitle": "A neutralidade colorida",
+      "position": {
+        "tradicao": 0.02,
+        "protagonismo": 0.04,
+        "controversia": -0.52,
+        "exigencia": -0.21
+      },
+      "text": "Você tenta agradar todo mundo, está sempre bem apresentado e acredita que diversidade é sinônimo de harmonia. O problema é que, no esforço de conciliar tantas opiniões, às vezes acaba sendo acusado de não ter personalidade própria. Pelo menos você não colocou uva-passa. Ou colocou?"
+    },
+    "maionese_batata": {
+      "title": "Maionese de batata — O socialite discreto",
+      "emoji": "🥔",
+      "subtitle": "A presença requisitada",
+      "position": {
+        "tradicao": 0.31,
+        "protagonismo": -0.48,
+        "controversia": -0.44,
+        "exigencia": -0.22
+      },
+      "text": "Você circula por todos os grupos, não compra briga e sabe exatamente onde precisa estar. Nunca é a atração principal, mas todo mundo sente sua falta quando você não aparece. Seu único defeito é confiar demais na capacidade de organização dos outros."
+    },
+    "uva_passa": {
+      "title": "Uva-passa — O agente do caos",
+      "emoji": "🍇",
+      "subtitle": "A discórdia agridoce",
+      "position": {
+        "tradicao": -0.33,
+        "protagonismo": 0.48,
+        "controversia": 0.39,
+        "exigencia": 0.33
+      },
+      "text": "Ninguém pediu sua opinião, mas você está em todos os pratos. Divide a família, desafia convenções e não tem a menor intenção de pedir desculpas. Você chama isso de personalidade forte; os outros chamam de motivo para examinar a comida antes de cada garfada."
+    },
+    "pave": {
+      "title": "Pavê — O piadista incansável",
+      "emoji": "🍫",
+      "subtitle": "O humor que ninguém pediu",
+      "position": {
+        "tradicao": 0.1,
+        "protagonismo": 0.63,
+        "controversia": 0.23,
+        "exigencia": 0.03
+      },
+      "text": "Você sabe que a piada é velha. Todo mundo sabe. Ainda assim, você insiste, porque acredita que tradição é tradição. Tem camadas, tem presença e provavelmente já está preparando uma resposta para a pergunta inevitável. E sim, é pavê."
+    },
+    "rabanada": {
+      "title": "Rabanada — O sentimental incurável",
+      "emoji": "🍞",
+      "subtitle": "A nostalgia açucarada",
+      "position": {
+        "tradicao": 0.62,
+        "protagonismo": -0.3,
+        "controversia": -0.44,
+        "exigencia": -0.47
+      },
+      "text": "Você acredita que algumas coisas simplesmente não podem mudar. Tem memória afetiva para tudo, guarda carinho até por quem não merece e transforma qualquer reunião em uma oportunidade de relembrar o passado. Pode ser um pouco meloso, mas ninguém consegue ficar indiferente."
+    },
+    "panetone": {
+      "title": "Panetone — O espírito natalino antecipado",
+      "emoji": "🍞",
+      "subtitle": "O Natal começa quando você chega",
+      "position": {
+        "tradicao": -0.38,
+        "protagonismo": 0.49,
+        "controversia": -0.13,
+        "exigencia": -0.34
+      },
+      "text": "Você não espera dezembro: dezembro que lute para acompanhar seu entusiasmo. É a pessoa que coloca decoração cedo, começa a falar de amigo secreto em outubro e acha perfeitamente razoável comer panetone no café da manhã. Sua alegria é contagiante, embora sua capacidade de respeitar o calendário seja inexistente."
+    }
+  }
+}
