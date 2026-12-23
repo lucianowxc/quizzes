@@ -1,0 +1,920 @@
+{
+  "title": "Qual é a sua temperatura ideal?",
+  "subtitle": "Um teste de personalidade que, por algum motivo, termina em graus Celsius.",
+  "type": "axes",
+  "axes": {
+    "temperatura": {
+      "negative": "Frio",
+      "positive": "Calor",
+      "descriptions": {
+        "negative": "Você tem uma preferência especial por temperaturas baixas. Quanto mais fresco, melhor.",
+        "neutral": "Você procura equilíbrio térmico e consegue aproveitar diferentes temperaturas.",
+        "positive": "Você gosta de calor e não vê motivo para o verão acabar tão cedo."
+      }
+    },
+    "estabilidade": {
+      "negative": "Estabilidade",
+      "positive": "Variação",
+      "descriptions": {
+        "negative": "Você prefere previsibilidade e gosta de saber o que esperar.",
+        "neutral": "Você aprecia alguma variedade, desde que ela não vire uma obrigação.",
+        "positive": "Você gosta de mudanças e acredita que a rotina fica melhor com algumas surpresas."
+      }
+    },
+    "atividade": {
+      "negative": "Aconchego",
+      "positive": "Atividade",
+      "descriptions": {
+        "negative": "Seu ideal envolve conforto, tranquilidade e boas oportunidades para descansar.",
+        "neutral": "Você equilibra momentos de descanso com oportunidades para sair e explorar.",
+        "positive": "Você gosta de movimento, experiências e de aproveitar o dia."
+      }
+    },
+    "adaptacao": {
+      "negative": "Adaptação",
+      "positive": "Exigência",
+      "descriptions": {
+        "negative": "Você consegue se adaptar às circunstâncias sem transformar cada inconveniência em uma crise.",
+        "neutral": "Você tem suas preferências, mas sabe negociar com a realidade.",
+        "positive": "Você sabe do que gosta e não vê por que deveria aceitar qualquer coisa."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Você ganhou um mês inteiro sem compromissos. Como pretende aproveitar?",
+      "answers": [
+        {
+          "text": "🧗 Aprender alguma coisa nova, conhecer lugares e experimentar atividades.",
+          "axes": {
+            "temperatura": 0.3,
+            "estabilidade": 0.7,
+            "atividade": 1,
+            "adaptacao": -0.3
+          }
+        },
+        {
+          "text": "📚 Colocar a vida em ordem e finalmente fazer tudo com calma.",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": -0.8,
+            "atividade": -0.6,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "🛋️ Descansar. Não quero transformar minhas férias em outro emprego.",
+          "axes": {
+            "temperatura": -0.3,
+            "estabilidade": -0.5,
+            "atividade": -1,
+            "adaptacao": 0.5
+          }
+        },
+        {
+          "text": "🧳 Viajar sem roteiro e descobrir o que acontece pelo caminho.",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": 1,
+            "atividade": 0.8,
+            "adaptacao": -0.8
+          }
+        },
+        {
+          "text": "🏖️ Passar o máximo de tempo possível ao ar livre. De preferência, sob um sol generoso.",
+          "axes": {
+            "temperatura": 0.8,
+            "estabilidade": 0.2,
+            "atividade": 1,
+            "adaptacao": -0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Qual dessas invenções seria mais revolucionária para a humanidade?",
+      "answers": [
+        {
+          "text": "🧥 Uma roupa que se adapta automaticamente a qualquer ambiente.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.2,
+            "atividade": 0,
+            "adaptacao": -0.8
+          }
+        },
+        {
+          "text": "💤 Uma cama que garante oito horas de sono perfeito, independentemente das circunstâncias.",
+          "axes": {
+            "temperatura": -0.3,
+            "estabilidade": -0.5,
+            "atividade": -1,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "🌱 Uma planta que regula o ambiente ao redor e deixa qualquer lugar agradável.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.5,
+            "atividade": -0.3,
+            "adaptacao": -0.3
+          }
+        },
+        {
+          "text": "🚪 Uma porta que permite chegar instantaneamente a qualquer lugar.",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": 0.8,
+            "atividade": 0.8,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🎛️ Um controle universal para ajustar qualquer ambiente exatamente como você gosta.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.5,
+            "atividade": -0.2,
+            "adaptacao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Você precisa escolher um animal para representar sua personalidade. Qual seria?",
+      "answers": [
+        {
+          "text": "🐻 Um urso: tranquilo, territorial e bastante comprometido com o descanso.",
+          "axes": {
+            "temperatura": -0.7,
+            "estabilidade": -0.5,
+            "atividade": -0.8,
+            "adaptacao": 0.5
+          }
+        },
+        {
+          "text": "🦎 Um lagarto: independente, observador e com uma relação especial com o sol.",
+          "axes": {
+            "temperatura": 0.8,
+            "estabilidade": -0.2,
+            "atividade": 0.2,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "🐧 Um pinguim: sociável, resistente e aparentemente preparado para qualquer situação.",
+          "axes": {
+            "temperatura": -0.8,
+            "estabilidade": -0.2,
+            "atividade": 0.5,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🐈 Um gato: exigente, confortável e pouco disposto a negociar suas preferências.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.5,
+            "atividade": -0.8,
+            "adaptacao": 1
+          }
+        },
+        {
+          "text": "🐕 Um cachorro: animado, adaptável e sempre pronto para acompanhar um passeio.",
+          "axes": {
+            "temperatura": 0.3,
+            "estabilidade": 0.5,
+            "atividade": 1,
+            "adaptacao": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Qual dessas pequenas conquistas representa o verdadeiro luxo?",
+      "answers": [
+        {
+          "text": "🛌 Dormir sem despertador e acordar quando o corpo decidir.",
+          "axes": {
+            "temperatura": -0.3,
+            "estabilidade": -0.5,
+            "atividade": -1,
+            "adaptacao": 0
+          }
+        },
+        {
+          "text": "🌳 Ter uma tarde inteira livre para passear sem olhar o relógio.",
+          "axes": {
+            "temperatura": 0.3,
+            "estabilidade": 0.5,
+            "atividade": 0.8,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🛁 Tomar um banho demorado e relaxar sem nenhuma interrupção.",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": -0.3,
+            "atividade": -0.8,
+            "adaptacao": 0.5
+          }
+        },
+        {
+          "text": "🏠 Chegar em casa e encontrar tudo exatamente como deixou.",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": -0.8,
+            "atividade": -0.5,
+            "adaptacao": 0.8
+          }
+        },
+        {
+          "text": "🍹 Sentar em algum lugar agradável e simplesmente aproveitar o momento.",
+          "axes": {
+            "temperatura": 0.5,
+            "estabilidade": 0,
+            "atividade": -0.3,
+            "adaptacao": -0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": "Se pudesse eliminar uma inconveniência da humanidade, qual escolheria?",
+      "answers": [
+        {
+          "text": "🥵 O desconforto de estar em um ambiente quente demais.",
+          "axes": {
+            "temperatura": -1,
+            "estabilidade": -0.2,
+            "atividade": 0,
+            "adaptacao": 0.8
+          }
+        },
+        {
+          "text": "🥶 O desconforto de estar em um ambiente frio demais.",
+          "axes": {
+            "temperatura": 1,
+            "estabilidade": -0.2,
+            "atividade": 0,
+            "adaptacao": 0.8
+          }
+        },
+        {
+          "text": "🧹 As tarefas domésticas que parecem se reproduzir durante a noite.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 0,
+            "atividade": -0.2,
+            "adaptacao": -0.2
+          }
+        },
+        {
+          "text": "🚗 O tempo perdido em deslocamentos.",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": 0.3,
+            "atividade": 0.5,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "📅 A obrigação de organizar a vida inteira em torno de horários.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 1,
+            "atividade": 0.2,
+            "adaptacao": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": "Você está organizando uma festa. Qual seria sua prioridade?",
+      "answers": [
+        {
+          "text": "🎲 Garantir atividades divertidas para todo mundo interagir.",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": 0.8,
+            "atividade": 1,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🕯️ Criar um ambiente aconchegante, com música e conversas tranquilas.",
+          "axes": {
+            "temperatura": -0.4,
+            "estabilidade": -0.5,
+            "atividade": -0.8,
+            "adaptacao": 0.3
+          }
+        },
+        {
+          "text": "🍉 Preparar comida e bebida em abundância. O resto se resolve.",
+          "axes": {
+            "temperatura": 0.6,
+            "estabilidade": 0.2,
+            "atividade": 0.2,
+            "adaptacao": -0.3
+          }
+        },
+        {
+          "text": "🎉 Fazer uma festa memorável, mesmo que dê um pouco de trabalho.",
+          "axes": {
+            "temperatura": 0.3,
+            "estabilidade": 0.8,
+            "atividade": 1,
+            "adaptacao": -0.8
+          }
+        },
+        {
+          "text": "🌬️ Garantir que ninguém fique desconfortável. Não quero reclamações sobre o ambiente.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.3,
+            "atividade": -0.2,
+            "adaptacao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": "Qual dessas situações parece mais com você?",
+      "answers": [
+        {
+          "text": "🧊 Quando todo mundo reclama do frio, começo a achar que finalmente o dia está agradável.",
+          "axes": {
+            "temperatura": -1,
+            "estabilidade": -0.2,
+            "atividade": 0,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🔥 Quando todo mundo reclama do calor, penso que estão exagerando.",
+          "axes": {
+            "temperatura": 1,
+            "estabilidade": -0.2,
+            "atividade": 0,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🧭 Prefiro ter opções e me adaptar ao que aparecer.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 0.8,
+            "atividade": 0.3,
+            "adaptacao": -1
+          }
+        },
+        {
+          "text": "⚖️ Gosto quando as coisas ficam em equilíbrio, sem grandes surpresas.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -1,
+            "atividade": -0.2,
+            "adaptacao": -0.2
+          }
+        },
+        {
+          "text": "🎭 Depende do dia. Minha personalidade tem variações sazonais.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 1,
+            "atividade": 0.2,
+            "adaptacao": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": "Você pode escolher um cenário para passar todos os finais de semana. Qual seria?",
+      "answers": [
+        {
+          "text": "🏔️ Uma cabana na serra, com paisagens geladas e noites muito frias.",
+          "axes": {
+            "temperatura": -1,
+            "estabilidade": -0.5,
+            "atividade": -0.3,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "🌊 Uma casa perto do mar, com sol, piscina e atividades ao ar livre.",
+          "axes": {
+            "temperatura": 1,
+            "estabilidade": -0.2,
+            "atividade": 0.8,
+            "adaptacao": -0.2
+          }
+        },
+        {
+          "text": "🌲 Uma chácara tranquila, cercada de árvores e longe da correria.",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": -0.5,
+            "atividade": -0.5,
+            "adaptacao": -0.2
+          }
+        },
+        {
+          "text": "🏙️ Um apartamento em uma cidade movimentada, com tudo por perto.",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": -0.2,
+            "atividade": 0.8,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "🏕️ Um lugar diferente a cada fim de semana. Repetição é para a rotina.",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": 1,
+            "atividade": 0.8,
+            "adaptacao": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": "Qual seria seu maior talento em uma competição completamente inútil?",
+      "answers": [
+        {
+          "text": "🧩 Encontrar soluções criativas para problemas que ninguém pediu para resolver.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 0.5,
+            "atividade": 0.5,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "💤 Conseguir descansar em qualquer lugar e sob quaisquer circunstâncias.",
+          "axes": {
+            "temperatura": -0.3,
+            "estabilidade": -0.5,
+            "atividade": -1,
+            "adaptacao": -1
+          }
+        },
+        {
+          "text": "🏃 Ter energia para continuar quando todo mundo já desistiu.",
+          "axes": {
+            "temperatura": 0.5,
+            "estabilidade": 0.5,
+            "atividade": 1,
+            "adaptacao": -0.5
+          }
+        },
+        {
+          "text": "🧐 Perceber detalhes que ninguém mais notou.",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": -0.5,
+            "atividade": -0.2,
+            "adaptacao": 0.5
+          }
+        },
+        {
+          "text": "🧘 Permanecer tranquilo enquanto todos ao redor estão perdendo a cabeça.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.5,
+            "atividade": -0.5,
+            "adaptacao": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Você recebeu uma proposta de emprego dos sonhos, mas há uma condição: trabalhar em um ambiente com temperatura fixa durante todo o ano. Qual seria sua exigência?",
+      "answers": [
+        {
+          "text": "❄️ Que seja bem frio. Se possível, abaixo de 10 °C. Não aceito concessões.",
+          "axes": {
+            "temperatura": -1,
+            "estabilidade": -0.5,
+            "atividade": 0,
+            "adaptacao": 1
+          }
+        },
+        {
+          "text": "🧥 Que seja fresco o suficiente para usar um casaco confortável.",
+          "axes": {
+            "temperatura": -0.5,
+            "estabilidade": -0.3,
+            "atividade": 0,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "⚖️ Que seja uma temperatura amena, sem extremos.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.5,
+            "atividade": 0,
+            "adaptacao": -0.3
+          }
+        },
+        {
+          "text": "☀️ Que seja quente, daqueles ambientes em que ninguém sente vontade de procurar um agasalho.",
+          "axes": {
+            "temperatura": 0.5,
+            "estabilidade": -0.3,
+            "atividade": 0,
+            "adaptacao": 0.2
+          }
+        },
+        {
+          "text": "🔥 Que seja muito quente. Se os outros precisarem de ventilador, o problema é deles.",
+          "axes": {
+            "temperatura": 1,
+            "estabilidade": -0.5,
+            "atividade": 0,
+            "adaptacao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Qual frase você provavelmente diria diante de uma mudança inesperada nos planos?",
+      "answers": [
+        {
+          "text": "🎒 'Ótimo! Uma oportunidade de fazer algo diferente.'",
+          "axes": {
+            "temperatura": 0.2,
+            "estabilidade": 1,
+            "atividade": 0.8,
+            "adaptacao": -1
+          }
+        },
+        {
+          "text": "🧘 'Tudo bem. A gente se adapta.'",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 0.2,
+            "atividade": 0,
+            "adaptacao": -1
+          }
+        },
+        {
+          "text": "📋 'Mas isso estava previsto em algum momento?'",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": -1,
+            "atividade": -0.2,
+            "adaptacao": 0.8
+          }
+        },
+        {
+          "text": "🚪 'Eu já estava pronto para ir embora mesmo.'",
+          "axes": {
+            "temperatura": -0.2,
+            "estabilidade": 0.2,
+            "atividade": -0.8,
+            "adaptacao": -0.2
+          }
+        },
+        {
+          "text": "🌡️ 'Só espero que não envolva uma mudança desagradável de temperatura.'",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.3,
+            "atividade": 0,
+            "adaptacao": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "Uma entidade misteriosa oferece realizar um desejo relacionado ao clima. Você só pode escolher uma condição permanente. Qual seria?",
+      "answers": [
+        {
+          "text": "🧊 Nunca mais enfrentar temperaturas acima de 10 °C. O verão será apenas uma lembrança distante.",
+          "axes": {
+            "temperatura": -1,
+            "estabilidade": -0.5,
+            "atividade": -0.2,
+            "adaptacao": 1
+          }
+        },
+        {
+          "text": "🌞 Nunca mais enfrentar temperaturas abaixo de 30 °C. Finalmente, um mundo civilizado.",
+          "axes": {
+            "temperatura": 1,
+            "estabilidade": -0.5,
+            "atividade": 0.3,
+            "adaptacao": 1
+          }
+        },
+        {
+          "text": "🍃 Ter sempre uma brisa agradável, independentemente da estação.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.8,
+            "atividade": 0.2,
+            "adaptacao": -0.2
+          }
+        },
+        {
+          "text": "🎚️ Poder ajustar a temperatura de qualquer ambiente em que eu esteja.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.3,
+            "atividade": 0,
+            "adaptacao": 1
+          }
+        },
+        {
+          "text": "🌦️ Experimentar todas as estações e mudanças climáticas, sem ficar preso a um único padrão.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": 1,
+            "atividade": 0.5,
+            "adaptacao": -0.8
+          }
+        },
+        {
+          "text": "🏡 Ter sempre um ambiente confortável para descansar, seja qual for o clima lá fora.",
+          "axes": {
+            "temperatura": 0,
+            "estabilidade": -0.3,
+            "atividade": -0.8,
+            "adaptacao": -0.5
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "0": {
+      "title": "O Minimalista Térmico",
+      "emoji": "🌫️",
+      "subtitle": "O calor é desnecessário.",
+      "text": "Você não quer extremos, mas tem uma leve preferência por temperaturas que justifiquem um casaco. É uma pessoa prática: não precisa de muito para ser feliz, só que o sol pare de insistir em participar de tudo.",
+      "position": {
+        "temperatura": -0.5,
+        "estabilidade": -0.05,
+        "atividade": 0,
+        "adaptacao": -0.1
+      }
+    },
+    "3": {
+      "title": "O Entusiasta do Moletom",
+      "emoji": "👕",
+      "subtitle": "Conforto é uma questão de mangas compridas.",
+      "text": "Você acredita que o mundo funciona melhor quando ninguém precisa pensar em suor. Um moletom resolve quase todos os problemas, e uma coberta é sempre uma boa ideia. Não entende por que alguém escolheria sentir calor voluntariamente.",
+      "position": {
+        "temperatura": -0.4,
+        "estabilidade": 0,
+        "atividade": -0.1,
+        "adaptacao": -0.05
+      }
+    },
+    "6": {
+      "title": "O Especialista em Meia-Estação",
+      "emoji": "🍃",
+      "subtitle": "O melhor dos mundos, sem muito esforço.",
+      "text": "Você gosta de temperaturas frescas, mas não faz questão de congelar os dedos para provar um ponto. Uma brisa agradável, um casaco leve e a possibilidade de caminhar sem derreter são suficientes para melhorar seu dia.",
+      "position": {
+        "temperatura": -0.3,
+        "estabilidade": 0.05,
+        "atividade": 0.05,
+        "adaptacao": -0.05
+      }
+    },
+    "9": {
+      "title": "O Diplomata das Estações",
+      "emoji": "⚖️",
+      "subtitle": "Nem frio demais, nem quente demais.",
+      "text": "Você procura equilíbrio. Não precisa de geada, mas também não quer acordar com o ventilador ligado. Consegue conviver com pequenas variações e provavelmente é a pessoa que tenta encerrar a discussão sobre o ar-condicionado dizendo: 'Vamos deixar assim mesmo'.",
+      "position": {
+        "temperatura": -0.2,
+        "estabilidade": -0.05,
+        "atividade": 0,
+        "adaptacao": -0.1
+      }
+    },
+    "12": {
+      "title": "O Apreciador de Brisa",
+      "emoji": "🌬️",
+      "subtitle": "O clima perfeito para sair sem pensar muito.",
+      "text": "Você gosta de ar fresco, mas já está se aproximando de uma temperatura em que a vida começa a ficar mais simples. Não precisa carregar uma mala de roupas para sair de casa. Um casaquinho resolve, e isso já é uma vitória da humanidade.",
+      "position": {
+        "temperatura": -0.1,
+        "estabilidade": 0.05,
+        "atividade": 0.1,
+        "adaptacao": -0.05
+      }
+    },
+    "15": {
+      "title": "O Cidadão da Primavera",
+      "emoji": "🌷",
+      "subtitle": "A temperatura da paz mundial.",
+      "text": "Você acredita que a vida deveria ser assim: agradável, previsível e sem ninguém disputando o controle remoto do ar-condicionado. É uma pessoa que consegue sair de casa sem fazer planejamento estratégico de vestuário. Uma raridade.",
+      "position": {
+        "temperatura": 0,
+        "estabilidade": -0.1,
+        "atividade": 0.05,
+        "adaptacao": -0.05
+      }
+    },
+    "18": {
+      "title": "O Termicamente Equilibrado",
+      "emoji": "🧘",
+      "subtitle": "A humanidade chegou a um acordo.",
+      "text": "Você não quer passar frio, mas também não vê sentido em transformar qualquer dia ensolarado numa emergência. É o tipo de pessoa que olha para a previsão do tempo e simplesmente segue com a vida. Seus amigos talvez nunca entendam como isso é possível.",
+      "position": {
+        "temperatura": 0.1,
+        "estabilidade": 0,
+        "atividade": 0.05,
+        "adaptacao": -0.1
+      }
+    },
+    "21": {
+      "title": "O Otimista Climático",
+      "emoji": "🌤️",
+      "subtitle": "Tudo está dando certo, inclusive o tempo.",
+      "text": "Você gosta de dias agradáveis, com sol e uma brisa discreta. A vida parece mais simples quando o clima não exige adaptações. Não é que você seja uma pessoa fácil de agradar; é que a meteorologia finalmente está fazendo a parte dela.",
+      "position": {
+        "temperatura": 0.2,
+        "estabilidade": 0.05,
+        "atividade": 0.1,
+        "adaptacao": -0.05
+      }
+    },
+    "24": {
+      "title": "O Veranista Moderado",
+      "emoji": "🍹",
+      "subtitle": "O verão, desde que tenha limites.",
+      "text": "Você gosta de sol, passeios e roupas leves. Só não precisa que a atmosfera inteira participe da experiência. Uma tarde ensolarada é ótima; uma tarde em que o asfalto parece estar cozinhando a população já é um exagero.",
+      "position": {
+        "temperatura": 0.3,
+        "estabilidade": 0.05,
+        "atividade": 0.1,
+        "adaptacao": -0.05
+      }
+    },
+    "27": {
+      "title": "O Filho do Verão",
+      "emoji": "🌞",
+      "subtitle": "O sol é seu patrocinador oficial.",
+      "text": "Você começa a funcionar melhor quando os outros começam a procurar sombra. Gosta de dias longos, céu aberto e da sensação de que ainda há tempo para fazer alguma coisa. Se alguém reclamar do calor, você provavelmente vai sugerir um sorvete.",
+      "position": {
+        "temperatura": 0.4,
+        "estabilidade": 0.05,
+        "atividade": 0.1,
+        "adaptacao": -0.05
+      }
+    },
+    "30": {
+      "title": "O Embaixador Tropical",
+      "emoji": "🌴",
+      "subtitle": "A vida acontece de chinelo.",
+      "text": "Você considera o calor parte essencial da experiência humana. Gosta de praia, piscina, roupas leves e de não precisar pensar em casacos. Seu único conflito é com pessoas que insistem em chamar de calor excessivo aquilo que você chama de uma terça-feira agradável.",
+      "position": {
+        "temperatura": 0.5,
+        "estabilidade": 0,
+        "atividade": 0.1,
+        "adaptacao": -0.05
+      }
+    },
+    "33": {
+      "title": "O Sobrevivente Solar",
+      "emoji": "🕶️",
+      "subtitle": "O calor não é um obstáculo, é um estilo de vida.",
+      "text": "Você não apenas tolera temperaturas altas: parece ter desenvolvido uma relação pessoal com o sol. Enquanto os outros procuram sombra, você está aproveitando o dia. Talvez exista um ventilador em algum lugar da sua casa, mas ele é mais decorativo do que necessário.",
+      "position": {
+        "temperatura": 0.6,
+        "estabilidade": 0.05,
+        "atividade": 0.1,
+        "adaptacao": -0.1
+      }
+    },
+    "36": {
+      "title": "O Incinerador de Previsões",
+      "emoji": "☀️",
+      "subtitle": "A meteorologia trabalha para você.",
+      "text": "Você olha para uma previsão de 36 °C e enxerga uma oportunidade. Não entende a comoção coletiva diante de um dia quente e considera que as pessoas poderiam simplesmente se hidratar e seguir em frente. Seu conceito de frescor é relativo.",
+      "position": {
+        "temperatura": 0.7,
+        "estabilidade": 0,
+        "atividade": 0.1,
+        "adaptacao": -0.1
+      }
+    },
+    "39": {
+      "title": "O Herdeiro do Saara",
+      "emoji": "🏜️",
+      "subtitle": "O ar-condicionado é uma concessão à sociedade.",
+      "text": "Você está tão acostumado ao calor que já não sabe se gosta dele ou se simplesmente perdeu a referência. A previsão anuncia temperaturas elevadas e você reage com tranquilidade. Seus conhecidos, por outro lado, estão considerando mudar de continente.",
+      "position": {
+        "temperatura": 0.8,
+        "estabilidade": -0.05,
+        "atividade": 0.05,
+        "adaptacao": -0.15
+      }
+    },
+    "42": {
+      "title": "O Soberano do Micro-ondas",
+      "emoji": "♨️",
+      "subtitle": "A temperatura é uma sugestão.",
+      "text": "Você parece ter sido desenvolvido em laboratório para suportar o verão. Não há calor suficiente para convencer você a abandonar seus planos. Se alguém disser que está insuportável, você responderá que é questão de costume. Uma opinião controversa, para dizer o mínimo.",
+      "position": {
+        "temperatura": 0.9,
+        "estabilidade": 0,
+        "atividade": 0.1,
+        "adaptacao": -0.15
+      }
+    },
+    "45": {
+      "title": "A Entidade Termonuclear",
+      "emoji": "☄️",
+      "subtitle": "O planeta está tentando acompanhar você.",
+      "text": "Você não procura conforto térmico: procura uma experiência de fusão nuclear. A previsão do tempo parece uma descrição do seu habitat natural. Enquanto o restante da humanidade pede socorro, você pensa que finalmente chegou um dia agradável. Talvez seja melhor não deixar você escolher a temperatura do ar-condicionado coletivo.",
+      "position": {
+        "temperatura": 1,
+        "estabilidade": 0,
+        "atividade": 0.1,
+        "adaptacao": -0.2
+      }
+    },
+    "-15": {
+      "title": "O Habitante da Era Glacial",
+      "emoji": "🦣",
+      "subtitle": "A sobrevivência é um detalhe.",
+      "text": "Você não quer apenas frio: quer que o ambiente pareça ter sido abandonado pela civilização. Enquanto os outros procuram abrigo, você abre a janela para apreciar o ar gelado. Seu conceito de conforto provavelmente envolve várias camadas de roupa e uma satisfação difícil de explicar.",
+      "position": {
+        "temperatura": -1,
+        "estabilidade": -0.15,
+        "atividade": -0.15,
+        "adaptacao": 0.2
+      }
+    },
+    "-12": {
+      "title": "O Refugiado do Verão",
+      "emoji": "🧊",
+      "subtitle": "O frio é seu estado natural.",
+      "text": "Você considera o verão uma inconveniência sazonal que se prolonga por meses. A previsão anuncia uma frente fria e você já começa a fazer planos. Se pudesse, passaria metade do ano debaixo de um cobertor e a outra metade reclamando que ainda está quente.",
+      "position": {
+        "temperatura": -0.9,
+        "estabilidade": -0.1,
+        "atividade": -0.1,
+        "adaptacao": 0.15
+      }
+    },
+    "-9": {
+      "title": "O Aristocrata Invernal",
+      "emoji": "🧐",
+      "subtitle": "Elegância, silêncio e hipotermia social.",
+      "text": "Você gosta de um frio respeitável. Nada de calor pegajoso, roupas grudando ou gente dizendo que está um dia lindo para ir à praia. Seu ideal é um passeio de inverno, uma bebida quente e a sensação de que o mundo inteiro finalmente resolveu ficar quieto.",
+      "position": {
+        "temperatura": -0.8,
+        "estabilidade": -0.05,
+        "atividade": -0.05,
+        "adaptacao": 0.1
+      }
+    },
+    "-6": {
+      "title": "O Colecionador de Casacos",
+      "emoji": "🧥",
+      "subtitle": "Cada camada tem sua razão de existir.",
+      "text": "Você não vê problema em se vestir como uma cebola. Pelo contrário: considera o guarda-roupa de inverno uma das grandes conquistas da humanidade. O único problema é que, quando alguém diz que está frio, você responde que está uma delícia.",
+      "position": {
+        "temperatura": -0.7,
+        "estabilidade": -0.1,
+        "atividade": 0,
+        "adaptacao": 0.05
+      }
+    },
+    "-3": {
+      "title": "O Inverno Consciente",
+      "emoji": "☕",
+      "subtitle": "Frio sim, sofrimento não.",
+      "text": "Você aprecia temperaturas baixas, mas não precisa transformar a própria vida numa expedição polar. Gosta de casacos, bebidas quentes e manhãs geladas, desde que exista um lugar aquecido esperando por você. Afinal, até o amor pelo frio tem limites.",
+      "position": {
+        "temperatura": -0.6,
+        "estabilidade": 0,
+        "atividade": -0.05,
+        "adaptacao": -0.05
+      }
+    }
+  }
+}
