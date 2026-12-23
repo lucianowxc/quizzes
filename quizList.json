@@ -794,6 +794,11 @@
       "name": "Quem é você na ceia de Natal?",
       "file": "quizzes/quizCeiaDeNatal.json",
       "description": "Descubra qual das 13 comidas clássicas da ceia brasileira representa sua personalidade natalina!"
+    },
+    {
+      "name": "Qual é a sua temperatura ideal?",
+      "file": "quizzes/quizTemperatura.json",
+      "description": "Um teste de personalidade que, por algum motivo, termina em graus Celsius."
     }
   ]
 }
