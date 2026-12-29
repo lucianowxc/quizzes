@@ -1,0 +1,767 @@
+{
+  "title": "Qual nome de suco congelado em saquinhos combina com você?",
+  "subtitle": "Uma investigação séria sobre um assunto que definitivamente não precisava disso.",
+  "type": "axes",
+  "axes": {
+    "conviccao": {
+      "negative": "Conciliação",
+      "positive": "Convicção",
+      "descriptions": {
+        "negative": "Tanto faz, eu entendi.",
+        "neutral": "Depende da situação.",
+        "positive": "Existe um nome correto."
+      }
+    },
+    "nostalgia": {
+      "negative": "Desapego",
+      "positive": "Nostalgia",
+      "descriptions": {
+        "negative": "O que importa é o agora.",
+        "neutral": "Boas lembranças, sem exagero.",
+        "positive": "Na minha época..."
+      }
+    },
+    "sofisticacao": {
+      "negative": "Simplicidade",
+      "positive": "Sofisticação",
+      "descriptions": {
+        "negative": "É só um docinho.",
+        "neutral": "Um pouco de capricho não faz mal.",
+        "positive": "Precisamos avaliar a textura."
+      }
+    },
+    "espetaculo": {
+      "negative": "Discrição",
+      "positive": "Espetáculo",
+      "descriptions": {
+        "negative": "Não precisa chamar atenção.",
+        "neutral": "Um pouco de animação é saudável.",
+        "positive": "Vamos fazer disso um acontecimento."
+      }
+    }
+  },
+  "questions": [
+    {
+      "question": "Você está numa conversa e alguém corrige a maneira como você chama uma coisa que todo mundo entende perfeitamente. O que acontece?",
+      "answers": [
+        {
+          "text": "🧘 Agradeço a contribuição e continuo a conversa. Não tenho energia para uma guerra civil por vocabulário.",
+          "axes": {
+            "conviccao": -0.8,
+            "nostalgia": -0.2,
+            "sofisticacao": -0.3,
+            "espetaculo": -0.8
+          }
+        },
+        {
+          "text": "⚖️ Pergunto qual é a fonte dessa informação. Dependendo da resposta, podemos ter uma audiência.",
+          "axes": {
+            "conviccao": 1,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.2,
+            "espetaculo": 0.5
+          }
+        },
+        {
+          "text": "📜 Aproveito para explicar que existem variações regionais e que essa discussão é muito mais interessante do que parece.",
+          "axes": {
+            "conviccao": 0.8,
+            "nostalgia": 0.5,
+            "sofisticacao": 0.4,
+            "espetaculo": 0.3
+          }
+        },
+        {
+          "text": "🎭 Começo a usar propositalmente o termo errado só para ver até onde a pessoa vai.",
+          "axes": {
+            "conviccao": 0.2,
+            "nostalgia": -0.2,
+            "sofisticacao": 0,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🚪 Concordo, mudo de assunto e nunca mais converso com essa pessoa sobre comida.",
+          "axes": {
+            "conviccao": -0.5,
+            "nostalgia": 0,
+            "sofisticacao": -0.2,
+            "espetaculo": -0.5
+          }
+        }
+      ]
+    },
+    {
+      "question": "Uma padaria anuncia que vai retirar do cardápio um doce que vende há 30 anos. Qual é sua reação?",
+      "answers": [
+        {
+          "text": "😭 Isso é o fim de uma era. Algumas coisas simplesmente não deveriam mudar.",
+          "axes": {
+            "conviccao": 0.5,
+            "nostalgia": 1,
+            "sofisticacao": 0.1,
+            "espetaculo": 0.4
+          }
+        },
+        {
+          "text": "🧁 Vou experimentar os outros doces. A vida continua e o açúcar também.",
+          "axes": {
+            "conviccao": -0.4,
+            "nostalgia": -0.6,
+            "sofisticacao": 0.1,
+            "espetaculo": -0.2
+          }
+        },
+        {
+          "text": "🧐 Quero entender a decisão. Qual é o problema? Custos? Demanda? Gestão irresponsável?",
+          "axes": {
+            "conviccao": 0.8,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.6,
+            "espetaculo": 0.2
+          }
+        },
+        {
+          "text": "📢 Faço uma campanha para impedir a mudança. A comunidade precisa se mobilizar.",
+          "axes": {
+            "conviccao": 0.7,
+            "nostalgia": 0.8,
+            "sofisticacao": 0,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🤷 Nem sabia que vendiam esse doce. Mas respeito o sofrimento dos envolvidos.",
+          "axes": {
+            "conviccao": -0.8,
+            "nostalgia": -0.5,
+            "sofisticacao": -0.5,
+            "espetaculo": -0.6
+          }
+        }
+      ]
+    },
+    {
+      "question": "Um restaurante anuncia uma versão gourmet de um prato extremamente simples. O que você espera encontrar?",
+      "answers": [
+        {
+          "text": "🍽️ Uma apresentação bonita, ingredientes excelentes e uma experiência que justifique o preço.",
+          "axes": {
+            "conviccao": 0.2,
+            "nostalgia": -0.3,
+            "sofisticacao": 1,
+            "espetaculo": 0.3
+          }
+        },
+        {
+          "text": "🥔 O prato original, feito direito. Não precisamos reinventar a roda.",
+          "axes": {
+            "conviccao": 0.8,
+            "nostalgia": 0.7,
+            "sofisticacao": -0.3,
+            "espetaculo": -0.3
+          }
+        },
+        {
+          "text": "💸 Um preço absurdo e uma porção que exige lupa. Já conheço esse golpe.",
+          "axes": {
+            "conviccao": 0.4,
+            "nostalgia": -0.1,
+            "sofisticacao": -0.5,
+            "espetaculo": 0.4
+          }
+        },
+        {
+          "text": "🧪 Uma combinação completamente inesperada. Se é para inventar, vamos inventar de verdade.",
+          "axes": {
+            "conviccao": 0.1,
+            "nostalgia": -0.5,
+            "sofisticacao": 0.8,
+            "espetaculo": 0.9
+          }
+        },
+        {
+          "text": "📸 Algo que fique bonito na foto. Às vezes, a experiência gastronômica é secundária.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": -0.2,
+            "sofisticacao": 0.5,
+            "espetaculo": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você vai a um jantar em que cada pessoa precisa levar alguma coisa. Como decide o que preparar?",
+      "answers": [
+        {
+          "text": "🍞 Levo algo simples e que todo mundo goste. Não precisa inventar moda.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": 0.1,
+            "sofisticacao": -0.7,
+            "espetaculo": -0.5
+          }
+        },
+        {
+          "text": "🍷 Escolho alguma coisa especial, de preferência que renda uma boa conversa.",
+          "axes": {
+            "conviccao": 0.1,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.8,
+            "espetaculo": 0.4
+          }
+        },
+        {
+          "text": "🥘 Faço um prato elaborado. Se vou participar, quero participar direito.",
+          "axes": {
+            "conviccao": 0.6,
+            "nostalgia": 0.2,
+            "sofisticacao": 1,
+            "espetaculo": 0.5
+          }
+        },
+        {
+          "text": "🎁 Levo algo inesperado, só para surpreender o pessoal.",
+          "axes": {
+            "conviccao": 0,
+            "nostalgia": -0.3,
+            "sofisticacao": 0.3,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🛒 Compro alguma coisa pronta e apareço como se tivesse passado a tarde na cozinha.",
+          "axes": {
+            "conviccao": -0.4,
+            "nostalgia": -0.2,
+            "sofisticacao": -0.2,
+            "espetaculo": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você encontra uma caixa cheia de objetos antigos de uma pessoa desconhecida. O que faz?",
+      "answers": [
+        {
+          "text": "🔎 Investigo tudo. Quero descobrir a história por trás daqueles objetos.",
+          "axes": {
+            "conviccao": 0.2,
+            "nostalgia": 0.9,
+            "sofisticacao": 0.3,
+            "espetaculo": 0.3
+          }
+        },
+        {
+          "text": "📦 Organizo por categoria, porque aparentemente até uma caixa abandonada merece gestão.",
+          "axes": {
+            "conviccao": 0.6,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.3,
+            "espetaculo": -0.3
+          }
+        },
+        {
+          "text": "🕰️ Escolho o objeto mais antigo e imagino como era a vida de quem o utilizava.",
+          "axes": {
+            "conviccao": 0.1,
+            "nostalgia": 1,
+            "sofisticacao": 0.2,
+            "espetaculo": 0.1
+          }
+        },
+        {
+          "text": "🧹 Se não tiver utilidade, provavelmente vai continuar sendo problema de outra pessoa.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": -0.8,
+            "sofisticacao": -0.7,
+            "espetaculo": -0.7
+          }
+        },
+        {
+          "text": "🖼️ Escolho o item mais interessante e penso em como ele ficaria exposto na minha casa.",
+          "axes": {
+            "conviccao": 0.2,
+            "nostalgia": 0.4,
+            "sofisticacao": 0.9,
+            "espetaculo": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "question": "Seus amigos precisam escolher uma atividade em grupo, mas ninguém consegue chegar a um acordo. O que você sugere?",
+      "answers": [
+        {
+          "text": "🎲 Um jogo com regras simples. Não quero passar meia hora explicando como se divertir.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": 0.1,
+            "sofisticacao": -0.4,
+            "espetaculo": 0.1
+          }
+        },
+        {
+          "text": "🧩 Uma atividade diferente, que ninguém tenha experimentado antes.",
+          "axes": {
+            "conviccao": 0,
+            "nostalgia": -0.3,
+            "sofisticacao": 0.5,
+            "espetaculo": 0.8
+          }
+        },
+        {
+          "text": "🏆 Uma competição com pontuação, eliminatórias e um vencedor oficial.",
+          "axes": {
+            "conviccao": 0.9,
+            "nostalgia": -0.1,
+            "sofisticacao": 0.2,
+            "espetaculo": 0.9
+          }
+        },
+        {
+          "text": "☕ Um encontro tranquilo para conversar. Nem tudo precisa virar entretenimento.",
+          "axes": {
+            "conviccao": -0.6,
+            "nostalgia": 0.2,
+            "sofisticacao": -0.2,
+            "espetaculo": -0.9
+          }
+        },
+        {
+          "text": "🎤 Uma atividade em que todo mundo participe, mesmo que alguns descubram talentos que deveriam permanecer escondidos.",
+          "axes": {
+            "conviccao": 0.1,
+            "nostalgia": 0,
+            "sofisticacao": -0.1,
+            "espetaculo": 1
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você recebe um presente inesperado. O que mais chama sua atenção?",
+      "answers": [
+        {
+          "text": "🎀 O cuidado com que a pessoa escolheu e embrulhou.",
+          "axes": {
+            "conviccao": 0.1,
+            "nostalgia": 0.3,
+            "sofisticacao": 0.5,
+            "espetaculo": 0.1
+          }
+        },
+        {
+          "text": "🧸 Se tem alguma relação com uma lembrança ou história nossa.",
+          "axes": {
+            "conviccao": 0,
+            "nostalgia": 1,
+            "sofisticacao": 0,
+            "espetaculo": 0.1
+          }
+        },
+        {
+          "text": "💎 A qualidade e o acabamento. Um bom presente também precisa ser bem feito.",
+          "axes": {
+            "conviccao": 0.5,
+            "nostalgia": -0.2,
+            "sofisticacao": 1,
+            "espetaculo": 0.2
+          }
+        },
+        {
+          "text": "🤯 O fato de ser algo tão inesperado que você nem sabia que existia.",
+          "axes": {
+            "conviccao": -0.1,
+            "nostalgia": -0.4,
+            "sofisticacao": 0.2,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "❤️ A intenção. Pode ser simples, desde que tenha significado.",
+          "axes": {
+            "conviccao": -0.3,
+            "nostalgia": 0.6,
+            "sofisticacao": -0.5,
+            "espetaculo": -0.4
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você está montando um móvel e, no final, percebe que sobraram três peças. Qual é sua reação?",
+      "answers": [
+        {
+          "text": "🔧 Desmonto tudo e descubro onde errei. Isso não vai ficar assim.",
+          "axes": {
+            "conviccao": 1,
+            "nostalgia": 0,
+            "sofisticacao": 0.4,
+            "espetaculo": 0.2
+          }
+        },
+        {
+          "text": "🤔 Analiso as peças e tento entender se eram realmente necessárias.",
+          "axes": {
+            "conviccao": 0.4,
+            "nostalgia": -0.1,
+            "sofisticacao": 0.4,
+            "espetaculo": -0.2
+          }
+        },
+        {
+          "text": "🪑 Se o móvel está de pé, está resolvido. Próximo assunto.",
+          "axes": {
+            "conviccao": -0.6,
+            "nostalgia": -0.2,
+            "sofisticacao": -0.7,
+            "espetaculo": -0.5
+          }
+        },
+        {
+          "text": "📸 Fotografo o resultado e compartilho a façanha. Engenharia também merece reconhecimento.",
+          "axes": {
+            "conviccao": 0.1,
+            "nostalgia": 0,
+            "sofisticacao": 0.2,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "📖 Consulto o manual, pesquiso na internet e talvez descubra que montei uma obra de arte contemporânea.",
+          "axes": {
+            "conviccao": 0.3,
+            "nostalgia": -0.1,
+            "sofisticacao": 0.8,
+            "espetaculo": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "question": "Se você pudesse participar de um programa de televisão, qual escolheria?",
+      "answers": [
+        {
+          "text": "🧠 Um programa de perguntas e respostas. Finalmente chegou minha hora de humilhar os concorrentes com conhecimento inútil.",
+          "axes": {
+            "conviccao": 1,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.4,
+            "espetaculo": 0.7
+          }
+        },
+        {
+          "text": "🍳 Uma competição culinária. Quero mostrar que sei fazer algo que não vem numa embalagem.",
+          "axes": {
+            "conviccao": 0.3,
+            "nostalgia": 0.2,
+            "sofisticacao": 0.9,
+            "espetaculo": 0.5
+          }
+        },
+        {
+          "text": "🏝️ Um reality de convivência. Tenho curiosidade para descobrir quanto tempo levaria até perder a paciência.",
+          "axes": {
+            "conviccao": 0.3,
+            "nostalgia": -0.3,
+            "sofisticacao": -0.1,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🎭 Um programa de talentos. Não prometo qualidade, mas prometo entretenimento.",
+          "axes": {
+            "conviccao": -0.1,
+            "nostalgia": -0.1,
+            "sofisticacao": -0.2,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "📚 Um documentário sobre algum assunto específico. Prefiro ser interessante a ser famoso.",
+          "axes": {
+            "conviccao": 0.3,
+            "nostalgia": 0.3,
+            "sofisticacao": 0.7,
+            "espetaculo": -0.7
+          }
+        }
+      ]
+    },
+    {
+      "question": "Sua cidade vai ganhar um monumento público. Que tipo de obra você gostaria de ver?",
+      "answers": [
+        {
+          "text": "🏛️ Uma homenagem histórica a alguma personalidade importante.",
+          "axes": {
+            "conviccao": 0.7,
+            "nostalgia": 0.9,
+            "sofisticacao": 0.4,
+            "espetaculo": 0.3
+          }
+        },
+        {
+          "text": "🐸 Uma escultura completamente absurda, sem nenhuma explicação plausível.",
+          "axes": {
+            "conviccao": -0.1,
+            "nostalgia": -0.3,
+            "sofisticacao": 0.1,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🌳 Um espaço bonito e agradável para as pessoas aproveitarem.",
+          "axes": {
+            "conviccao": -0.5,
+            "nostalgia": 0.2,
+            "sofisticacao": 0.3,
+            "espetaculo": -0.5
+          }
+        },
+        {
+          "text": "🧱 Uma obra arquitetônica impressionante, daquelas que fazem as pessoas pararem para olhar.",
+          "axes": {
+            "conviccao": 0.3,
+            "nostalgia": 0,
+            "sofisticacao": 1,
+            "espetaculo": 0.7
+          }
+        },
+        {
+          "text": "🪧 Uma instalação interativa, para todo mundo poder participar e tirar fotos.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": -0.1,
+            "sofisticacao": 0.3,
+            "espetaculo": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Durante uma viagem, um imprevisto obriga você a mudar todo o roteiro. O que faz?",
+      "answers": [
+        {
+          "text": "🗺️ Reorganizo tudo. Algum responsável precisa assumir o controle da situação.",
+          "axes": {
+            "conviccao": 1,
+            "nostalgia": 0,
+            "sofisticacao": 0.3,
+            "espetaculo": 0.3
+          }
+        },
+        {
+          "text": "🧭 Aproveito para conhecer lugares que não estavam nos planos.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": -0.5,
+            "sofisticacao": 0.3,
+            "espetaculo": 0.6
+          }
+        },
+        {
+          "text": "🏨 Procuro um lugar confortável e vejo o que dá para fazer por perto.",
+          "axes": {
+            "conviccao": -0.3,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.7,
+            "espetaculo": -0.5
+          }
+        },
+        {
+          "text": "📸 Transformo o imprevisto na história mais interessante da viagem.",
+          "axes": {
+            "conviccao": 0,
+            "nostalgia": 0.3,
+            "sofisticacao": 0.1,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🧘 Aceito tranquilamente. Não atravessei quilômetros para ficar discutindo uma planilha.",
+          "axes": {
+            "conviccao": -0.8,
+            "nostalgia": -0.1,
+            "sofisticacao": -0.2,
+            "espetaculo": -0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você recebe a missão de criar um produto que represente toda a humanidade. O que inventa?",
+      "answers": [
+        {
+          "text": "🧰 Uma ferramenta universal que resolva pequenos problemas cotidianos.",
+          "axes": {
+            "conviccao": 0.5,
+            "nostalgia": 0.1,
+            "sofisticacao": 0.2,
+            "espetaculo": -0.4
+          }
+        },
+        {
+          "text": "🧠 Uma máquina capaz de registrar e compartilhar memórias.",
+          "axes": {
+            "conviccao": 0.3,
+            "nostalgia": 1,
+            "sofisticacao": 0.8,
+            "espetaculo": 0.3
+          }
+        },
+        {
+          "text": "🍬 Uma sobremesa perfeita, que agrade a praticamente qualquer pessoa.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": 0.3,
+            "sofisticacao": 0.8,
+            "espetaculo": 0.2
+          }
+        },
+        {
+          "text": "🎪 Uma experiência coletiva tão divertida que ninguém queira ir embora.",
+          "axes": {
+            "conviccao": -0.2,
+            "nostalgia": 0.2,
+            "sofisticacao": 0.1,
+            "espetaculo": 1
+          }
+        },
+        {
+          "text": "🪐 Um objeto completamente novo, que ninguém consiga explicar direito, mas todo mundo queira ter.",
+          "axes": {
+            "conviccao": -0.1,
+            "nostalgia": -0.4,
+            "sofisticacao": 0.5,
+            "espetaculo": 0.9
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "dindim": {
+      "title": "Dindim — O Fiscal da Nomenclatura",
+      "emoji": "🧊",
+      "subtitle": "Não é uma opinião. É uma questão de princípio.",
+      "text": "Você sabe o nome correto, conhece a história do nome correto e está disposto a interromper um churrasco para explicar por que os outros estão errados. Não importa se a pessoa está a 2.000 km de distância: ela precisa ser educada. Seu maior sonho é ver um atlas linguístico com uma errata na capa.",
+      "position": {
+        "conviccao": 1,
+        "nostalgia": -0.2,
+        "sofisticacao": 0.2,
+        "espetaculo": 0.5
+      }
+    },
+    "chopp": {
+      "title": "Chopp — O Cosmopolita de Saquinho",
+      "emoji": "🍺",
+      "subtitle": "Sofisticação é uma questão de perspectiva.",
+      "text": "Você não chama as coisas pelo nome que todo mundo chama. Você tem repertório, referências e uma identidade que não precisa da aprovação da maioria. Enquanto alguém pede um geladinho, você pede um chopp. E não, não vai explicar a diferença. A pessoa precisa estudar.",
+      "position": {
+        "conviccao": 0.4,
+        "nostalgia": -0.4,
+        "sofisticacao": 0.9,
+        "espetaculo": 0.2
+      }
+    },
+    "geladinho": {
+      "title": "Geladinho — O Síndico da Paz Nacional",
+      "emoji": "🍧",
+      "subtitle": "Se todo mundo entender, já está ótimo.",
+      "text": "Você não quer conflito, não quer debate e muito menos uma discussão de 40 minutos sobre um saquinho de suco congelado. Chama de geladinho, aceita que chamem de outra coisa e segue vivendo. É uma pessoa conciliadora, embora secretamente ache todos os outros um pouco esquisitos.",
+      "position": {
+        "conviccao": -0.6,
+        "nostalgia": 0,
+        "sofisticacao": -0.2,
+        "espetaculo": -0.4
+      }
+    },
+    "chupe_chupe": {
+      "title": "Chupe-chupe — O Entusiasta Sem Supervisão",
+      "emoji": "🥄",
+      "subtitle": "A vida é curta demais para ter vergonha do próprio vocabulário.",
+      "text": "Você fala o que pensa, faz o que quer e não costuma consultar um comitê antes de tomar decisões. Seu entusiasmo é contagiante, sua energia é questionável e sua capacidade de transformar uma situação banal em um acontecimento é admirável. Você não entra numa discussão: você inaugura uma temporada.",
+      "position": {
+        "conviccao": 0.2,
+        "nostalgia": -0.3,
+        "sofisticacao": -0.3,
+        "espetaculo": 1
+      }
+    },
+    "sacole": {
+      "title": "Sacolé — O Guardião das Tradições",
+      "emoji": "🍦",
+      "subtitle": "Respeite a história. Respeite o saquinho.",
+      "text": "Você tem orgulho das próprias referências e não vê motivo para trocar algo que sempre funcionou. Já ouviu todas as variações possíveis e continua firme. Não é resistência à mudança, é preservação cultural. Pelo menos é assim que você explica quando alguém pergunta por que está tão investido nessa discussão.",
+      "position": {
+        "conviccao": 0.8,
+        "nostalgia": 0.5,
+        "sofisticacao": 0.1,
+        "espetaculo": 0.2
+      }
+    },
+    "gelinho": {
+      "title": "Gelinho — O Minimalista Afetivo",
+      "emoji": "❄️",
+      "subtitle": "Menos é mais. Inclusive no vocabulário.",
+      "text": "Você não precisa de grandes produções, nomes elaborados ou experiências gastronômicas imersivas. Quer algo simples, gelado e que custe pouco. É provável que guarde carinho por coisas que outras pessoas considerariam banais. Seu maior luxo é encontrar um pequeno prazer cotidiano e não precisar compartilhar isso com ninguém.",
+      "position": {
+        "conviccao": -0.2,
+        "nostalgia": 0.8,
+        "sofisticacao": -0.5,
+        "espetaculo": -0.7
+      }
+    },
+    "laranjinha": {
+      "title": "Laranjinha — O Nostálgico Incontrolável",
+      "emoji": "🍊",
+      "subtitle": "Na minha época, até o congelador era mais feliz.",
+      "text": "Você tem uma relação perigosamente intensa com lembranças da infância. Qualquer coisa que remeta a outros tempos vira motivo para uma história de quinze minutos começando com \"quando eu era criança\". Você não quer apenas um doce: quer recuperar uma época em que suas maiores preocupações eram brincar na rua e não perder o último sabor de uva.",
+      "position": {
+        "conviccao": 0.2,
+        "nostalgia": 1,
+        "sofisticacao": -0.1,
+        "espetaculo": 0.3
+      }
+    },
+    "dudu": {
+      "title": "Dudu — O Excêntrico Carismático",
+      "emoji": "🎈",
+      "subtitle": "Ninguém sabe de onde veio. Nem você.",
+      "text": "Você não precisa fazer sentido para funcionar. Tem opiniões inesperadas, referências difíceis de explicar e uma facilidade impressionante para defender ideias que surgiram há aproximadamente onze segundos. As pessoas podem não entender suas escolhas, mas acabam aceitando. Talvez por carinho. Talvez por cansaço.",
+      "position": {
+        "conviccao": -0.2,
+        "nostalgia": -0.2,
+        "sofisticacao": 0.2,
+        "espetaculo": 0.9
+      }
+    },
+    "suquinho": {
+      "title": "Suquinho — O Otimista Incorrigível",
+      "emoji": "🧃",
+      "subtitle": "Tudo pode ser mais simples. E menor também.",
+      "text": "Você vê o lado bom das coisas, acredita nas pessoas e acha que quase todo problema pode ser resolvido com boa vontade. É uma postura admirável, embora às vezes pareça que você não percebeu que o mundo está pegando fogo. Não é ingenuidade: é uma recusa consciente em participar do drama coletivo.",
+      "position": {
+        "conviccao": -0.8,
+        "nostalgia": 0.2,
+        "sofisticacao": -0.6,
+        "espetaculo": -0.2
+      }
+    },
+    "cremosinho": {
+      "title": "Cremosinho — O Sommelier do Congelador",
+      "emoji": "🥛",
+      "subtitle": "Você não consome sobremesas. Você vive experiências.",
+      "text": "Enquanto os outros estão preocupados com o nome, você quer saber a proporção de leite, a procedência da fruta e se a textura está no ponto. Provavelmente já usou a expressão \"perfil sensorial\" para descrever um doce de dois reais. Não é frescura se você falar com convicção.",
+      "position": {
+        "conviccao": 0.2,
+        "nostalgia": -0.3,
+        "sofisticacao": 1,
+        "espetaculo": 0.2
+      }
+    }
+  }
+}
