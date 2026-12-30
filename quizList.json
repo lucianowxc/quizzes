@@ -804,6 +804,11 @@
       "name": "Qual nome de suco congelado em saquinhos combina com você?",
       "file": "quizzes/quiz-suco-congelado-saquinhos.json",
       "description": "Descubra qual nome regional de suco congelado em saquinhos representa sua personalidade."
+    },
+    {
+      "name": "Qual tradição de fim de ano te representa?",
+      "file": "quizzes/quizTradicaoFimAno.json",
+      "description": "Descubra qual ritual de réveillon traduz sua personalidade, suas esperanças e suas pequenas esquisitices."
     }
   ]
 }
