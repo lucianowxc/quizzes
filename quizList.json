@@ -809,6 +809,11 @@
       "name": "Qual tradição de fim de ano te representa?",
       "file": "quizzes/quizTradicaoFimAno.json",
       "description": "Descubra qual ritual de réveillon traduz sua personalidade, suas esperanças e suas pequenas esquisitices."
+    },
+    {
+      "name": "Qual unidade exclusiva de Age of Empires II te representa no ambiente de trabalho?",
+      "file": "quizzes/quizAgeOfEmpires.json",
+      "description": "Sua civilização precisa de você. Infelizmente, o expediente também."
     }
   ]
 }
