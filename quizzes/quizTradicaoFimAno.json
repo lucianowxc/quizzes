@@ -48,36 +48,36 @@
         {
           "text": "📸 Está revendo fotos antigas e pensando em como tanta coisa aconteceu em tão pouco tempo.",
           "axes": {
-            "futuro": -0.4,
-            "energia": -0.5,
-            "sociabilidade": -0.3,
-            "supersticao": -0.2
+            "futuro": -0.6,
+            "energia": -0.6,
+            "sociabilidade": -0.5,
+            "supersticao": 0
           }
         },
         {
           "text": "🛒 Está comprando ingredientes para a ceia, lembrancinhas e outras coisas que jurou que resolveria com antecedência.",
           "axes": {
-            "futuro": -0.2,
-            "energia": 0.5,
-            "sociabilidade": 0.5,
+            "futuro": 0,
+            "energia": 0.6,
+            "sociabilidade": 0.55,
             "supersticao": 0
           }
         },
         {
           "text": "🏃 Está tentando cumprir todas as metas que deixou para a última hora. Ainda dá tempo de mudar de vida em 12 dias!",
           "axes": {
-            "futuro": 0.3,
+            "futuro": 0.2,
             "energia": 1,
-            "sociabilidade": -0.2,
-            "supersticao": -0.5
+            "sociabilidade": -0.15,
+            "supersticao": -0.6
           }
         },
         {
           "text": "🛋️ Está contando os dias para poder descansar e não precisar saber que dia da semana é.",
           "axes": {
-            "futuro": -0.2,
+            "futuro": -0.25,
             "energia": -1,
-            "sociabilidade": -0.4,
+            "sociabilidade": -0.45,
             "supersticao": 0
           }
         }
@@ -90,9 +90,9 @@
         {
           "text": "🍃 Pergunto os detalhes. Se envolver uma folha, uma moeda ou uma planta, já estou interessado.",
           "axes": {
-            "futuro": 0.5,
-            "energia": 0.1,
-            "sociabilidade": -0.2,
+            "futuro": 0.7,
+            "energia": 0,
+            "sociabilidade": -0.25,
             "supersticao": 1
           }
         },
@@ -101,26 +101,26 @@
           "axes": {
             "futuro": 0.8,
             "energia": 0.2,
-            "sociabilidade": 0.3,
-            "supersticao": 0.5
+            "sociabilidade": 0.5,
+            "supersticao": 0.45
           }
         },
         {
           "text": "🧮 Prefiro conferir meus investimentos. Aparentemente, o universo não tem CDB com liquidez diária.",
           "axes": {
-            "futuro": -0.8,
-            "energia": -0.2,
-            "sociabilidade": -0.4,
-            "supersticao": -1
+            "futuro": -0.9,
+            "energia": -0.4,
+            "sociabilidade": -0.5,
+            "supersticao": -0.9
           }
         },
         {
           "text": "😂 Acho graça, mas participo pela diversão. O importante é começar o ano com uma boa história.",
           "axes": {
             "futuro": 0.3,
-            "energia": 0.5,
-            "sociabilidade": 0.9,
-            "supersticao": 0.1
+            "energia": 0.7,
+            "sociabilidade": 0.95,
+            "supersticao": 0
           }
         }
       ]
@@ -133,25 +133,25 @@
           "text": "🎶 Garanto que a música esteja tocando e que ninguém fique parado esperando a virada.",
           "axes": {
             "futuro": 0.3,
-            "energia": 0.9,
+            "energia": 0.95,
             "sociabilidade": 1,
-            "supersticao": -0.2
+            "supersticao": -0.1
           }
         },
         {
           "text": "🥂 Estou cuidando das bebidas e preparando tudo para o brinde. Essa parte não pode falhar.",
           "axes": {
-            "futuro": 0.5,
+            "futuro": 0.6,
             "energia": 0.5,
-            "sociabilidade": 0.9,
+            "sociabilidade": 0.8,
             "supersticao": 0
           }
         },
         {
           "text": "📋 Tento organizar as pessoas, os horários e o que ainda precisa ser feito. Alguém precisa assumir o comando.",
           "axes": {
-            "futuro": -0.5,
-            "energia": 0.8,
+            "futuro": -0.6,
+            "energia": 0.7,
             "sociabilidade": 0.1,
             "supersticao": -0.5
           }
@@ -159,10 +159,10 @@
         {
           "text": "🌌 Procuro um bom lugar para assistir à virada. Se o céu estiver bonito, já valeu a pena.",
           "axes": {
-            "futuro": 0.2,
-            "energia": -0.5,
-            "sociabilidade": -0.2,
-            "supersticao": -0.3
+            "futuro": 0.4,
+            "energia": -0.7,
+            "sociabilidade": -0.4,
+            "supersticao": -0.1
           }
         }
       ]
@@ -174,17 +174,17 @@
         {
           "text": "⏰ Um relógio confiável. Não vou aceitar que alguém comemore o ano novo enquanto ainda estamos no ano velho.",
           "axes": {
-            "futuro": -0.7,
-            "energia": 0.2,
+            "futuro": -0.9,
+            "energia": 0.1,
             "sociabilidade": 0,
-            "supersticao": -0.8
+            "supersticao": -1
           }
         },
         {
           "text": "🎆 Uma boa vista para os fogos. Se for para ver a virada, que seja direito!",
           "axes": {
             "futuro": 0.3,
-            "energia": -0.2,
+            "energia": 0,
             "sociabilidade": 0.3,
             "supersticao": -0.4
           }
@@ -201,8 +201,8 @@
         {
           "text": "🎵 Uma música especial para marcar o momento. Tem que ter trilha sonora para começar um novo ciclo.",
           "axes": {
-            "futuro": 0.5,
-            "energia": 0.1,
+            "futuro": 0.6,
+            "energia": 0.05,
             "sociabilidade": 0.5,
             "supersticao": 0.3
           }
@@ -216,9 +216,9 @@
         {
           "text": "📋 Tenho uma lista de metas, projetos e coisas que pretendo finalmente tirar do papel.",
           "axes": {
-            "futuro": -0.3,
-            "energia": 0.7,
-            "sociabilidade": -0.2,
+            "futuro": -0.5,
+            "energia": 0.75,
+            "sociabilidade": 0,
             "supersticao": -0.5
           }
         },
@@ -226,7 +226,7 @@
           "text": "🌈 Quero que seja um ano melhor, com boas surpresas e menos problemas inesperados.",
           "axes": {
             "futuro": 1,
-            "energia": 0.1,
+            "energia": 0.05,
             "sociabilidade": 0.2,
             "supersticao": 0.4
           }
@@ -258,17 +258,17 @@
         {
           "text": "😂 Começo a rir das roupas, dos penteados e das decisões estéticas daquela época.",
           "axes": {
-            "futuro": 0,
-            "energia": 0.3,
+            "futuro": 0.05,
+            "energia": 0.35,
             "sociabilidade": 0.5,
-            "supersticao": -0.3
+            "supersticao": -0.35
           }
         },
         {
           "text": "🥹 Fico lembrando das pessoas e de como as coisas eram diferentes.",
           "axes": {
             "futuro": -0.3,
-            "energia": -0.6,
+            "energia": -0.7,
             "sociabilidade": 0.2,
             "supersticao": 0.2
           }
@@ -300,26 +300,26 @@
         {
           "text": "🔮 Previsões astrológicas, energias e tudo que o destino supostamente preparou.",
           "axes": {
-            "futuro": 0.8,
+            "futuro": 0.9,
             "energia": 0.1,
-            "sociabilidade": 0.2,
+            "sociabilidade": 0.25,
             "supersticao": 1
           }
         },
         {
           "text": "📈 Economia, oportunidades profissionais e perspectivas para ganhar dinheiro.",
           "axes": {
-            "futuro": -0.8,
-            "energia": 0.1,
-            "sociabilidade": -0.3,
-            "supersticao": -0.9
+            "futuro": -1,
+            "energia": 0,
+            "sociabilidade": -0.5,
+            "supersticao": -1
           }
         },
         {
           "text": "🌍 O que pode acontecer no mundo, as novidades e as grandes mudanças que estão por vir.",
           "axes": {
             "futuro": 0.5,
-            "energia": 0.4,
+            "energia": 0.5,
             "sociabilidade": 0.1,
             "supersticao": -0.5
           }
@@ -328,8 +328,8 @@
           "text": "❤️ Amor, amizades, família e as histórias que ainda podem acontecer.",
           "axes": {
             "futuro": 0.8,
-            "energia": 0.3,
-            "sociabilidade": 0.8,
+            "energia": 0.5,
+            "sociabilidade": 1,
             "supersticao": 0.2
           }
         }
@@ -343,36 +343,36 @@
           "text": "🎶 Uma playlist cuidadosamente preparada. Não confio a trilha sonora da minha virada ao acaso.",
           "axes": {
             "futuro": 0.2,
-            "energia": 0.8,
-            "sociabilidade": 0.9,
+            "energia": 0.6,
+            "sociabilidade": 0.8,
             "supersticao": -0.3
           }
         },
         {
           "text": "🍾 Uma bebida especial para brindar. Certos momentos merecem uma comemoração adequada.",
           "axes": {
-            "futuro": 0.6,
-            "energia": 0.5,
-            "sociabilidade": 1,
-            "supersticao": 0
+            "futuro": 0.7,
+            "energia": 0.7,
+            "sociabilidade": 0.9,
+            "supersticao": -0.05
           }
         },
         {
           "text": "🎲 Um jogo ou alguma atividade para animar a turma. Não vamos passar a noite olhando uns para os outros.",
           "axes": {
-            "futuro": 0.1,
+            "futuro": 0.2,
             "energia": 1,
-            "sociabilidade": 0.8,
-            "supersticao": -0.2
+            "sociabilidade": 0.85,
+            "supersticao": -0.25
           }
         },
         {
           "text": "📷 Uma câmera para registrar tudo. Alguém precisa documentar as cenas que ninguém vai acreditar depois.",
           "axes": {
-            "futuro": -0.1,
-            "energia": -0.2,
-            "sociabilidade": 0.3,
-            "supersticao": -0.2
+            "futuro": -0.15,
+            "energia": -0.4,
+            "sociabilidade": 0.1,
+            "supersticao": -0.3
           }
         }
       ]
@@ -393,7 +393,7 @@
         {
           "text": "📝 Já começo a organizar minhas ideias e pensar no que quero realizar.",
           "axes": {
-            "futuro": -0.4,
+            "futuro": -0.3,
             "energia": 0.5,
             "sociabilidade": -0.3,
             "supersticao": -0.5
@@ -403,7 +403,7 @@
           "text": "🥳 Procuro saber quem ainda está acordado e se existe alguma comemoração acontecendo.",
           "axes": {
             "futuro": 0.4,
-            "energia": 0.8,
+            "energia": 0.85,
             "sociabilidade": 1,
             "supersticao": 0
           }
@@ -413,8 +413,8 @@
           "axes": {
             "futuro": 0.8,
             "energia": -0.2,
-            "sociabilidade": -0.2,
-            "supersticao": 0.8
+            "sociabilidade": 0,
+            "supersticao": 1
           }
         }
       ]
@@ -426,9 +426,9 @@
         {
           "text": "🌱 Todo ano é uma oportunidade de recomeçar, mesmo que a gente carregue algumas bagagens.",
           "axes": {
-            "futuro": 1,
+            "futuro": 0.95,
             "energia": 0.2,
-            "sociabilidade": 0.1,
+            "sociabilidade": 0.2,
             "supersticao": 0.5
           }
         },
@@ -444,16 +444,16 @@
         {
           "text": "🎉 Se tivemos boas histórias para contar, já não foi um ano perdido.",
           "axes": {
-            "futuro": 0.3,
+            "futuro": 0.35,
             "energia": 0.7,
             "sociabilidade": 1,
-            "supersticao": 0
+            "supersticao": -0.2
           }
         },
         {
           "text": "🕰️ O tempo passa rápido demais. É melhor aproveitar as pessoas e os momentos enquanto eles estão aqui.",
           "axes": {
-            "futuro": -0.2,
+            "futuro": -0.15,
             "energia": -0.5,
             "sociabilidade": 0.4,
             "supersticao": 0.1
@@ -469,10 +469,10 @@
       "subtitle": "O ano novo merece uma ajudinha do universo.",
       "text": "Você acredita em recomeços, boas energias e na possibilidade de que o próximo ano seja ainda melhor. Não importa se a praia está lotada, se a água está gelada ou se alguém está filmando: existem sete ondas a cumprir e pedidos a fazer. Você não está exatamente exigindo milagres, só dando uma pequena orientação ao destino.",
       "position": {
-        "futuro": 0.9,
-        "energia": 0.2,
-        "sociabilidade": 0.3,
-        "supersticao": 0.9
+        "futuro": 0.088,
+        "energia": 0.1618,
+        "sociabilidade": 0.2837,
+        "supersticao": -0.1225
       }
     },
     "sao_silvestre": {
@@ -481,10 +481,10 @@
       "subtitle": "Porque terminar o ano cansado é uma escolha.",
       "text": "Você gosta de desafios e não vê problema em transformar o último dia do ano em uma prova de resistência. Enquanto algumas pessoas estão escolhendo a cor da roupa, você está pensando em ritmo, percurso e desempenho. Seu jeito de atrair um ano melhor é começar fazendo alguma coisa por ele. Só não vale reclamar da própria ideia depois.",
       "position": {
-        "futuro": 0.1,
-        "energia": 1,
-        "sociabilidade": -0.1,
-        "supersticao": -0.6
+        "futuro": -0.1343,
+        "energia": -0.0089,
+        "sociabilidade": 0.0287,
+        "supersticao": -0.2633
       }
     },
     "arroz_lentilha": {
@@ -493,10 +493,10 @@
       "subtitle": "Prosperidade é importante, mas uma boa refeição também.",
       "text": "Você é uma pessoa prática, que gosta de começar o ano com alguma esperança de estabilidade. Não precisa de grandes cerimônias: uma comida tradicional, um desejo de prosperidade e a expectativa de que as coisas melhorem já resolvem bastante. Se a lentilha realmente trouxer dinheiro, ótimo. Se não trouxer, pelo menos o jantar estava garantido.",
       "position": {
-        "futuro": -0.3,
-        "energia": -0.2,
-        "sociabilidade": 0,
-        "supersticao": 0.4
+        "futuro": 0.1637,
+        "energia": -0.0146,
+        "sociabilidade": 0.1334,
+        "supersticao": 0.0105
       }
     },
     "usar_branco": {
@@ -505,10 +505,10 @@
       "subtitle": "Uma página em branco, de preferência sem complicações.",
       "text": "Você gosta da ideia de começar o ano com leveza, tranquilidade e uma sensação de renovação. Não precisa inventar moda nem criar um ritual elaborado: vestir branco já dá aquele clima de que uma fase está começando. Você não exige que tudo seja perfeito, só gostaria de um pouco de paz. Parece um pedido bastante razoável, considerando o histórico dos últimos anos.",
       "position": {
-        "futuro": 0.4,
-        "energia": -0.6,
-        "sociabilidade": 0,
-        "supersticao": 0.1
+        "futuro": 0.2851,
+        "energia": 0.1292,
+        "sociabilidade": 0.3039,
+        "supersticao": 0.1344
       }
     },
     "champanhe": {
@@ -517,10 +517,10 @@
       "subtitle": "Se existe um motivo para brindar, você encontra.",
       "text": "Você sabe transformar qualquer ocasião em uma comemoração. A virada do ano é uma desculpa excelente para reunir pessoas, preparar um brinde e celebrar a possibilidade de dias melhores. Você não precisa de uma conquista extraordinária para levantar uma taça: sobreviver a dezembro já conta como um feito considerável.",
       "position": {
-        "futuro": 0.5,
-        "energia": 0.6,
-        "sociabilidade": 1,
-        "supersticao": -0.1
+        "futuro": 0.0197,
+        "energia": 0.3064,
+        "sociabilidade": 0.1917,
+        "supersticao": -0.2748
       }
     },
     "folha_louro": {
@@ -529,10 +529,10 @@
       "subtitle": "Investidor espiritual com uma carteira diversificada.",
       "text": "Você não deixa a prosperidade depender de um único método. Planejamento financeiro é importante, mas uma folha de louro estrategicamente posicionada também não parece fazer mal. Você gosta de tradições, simpatias e pequenos rituais que dão a sensação de estar fazendo sua parte. Se o dinheiro vier, ótimo. Se não vier, pelo menos a carteira estará perfumada.",
       "position": {
-        "futuro": 0.3,
-        "energia": -0.1,
-        "sociabilidade": -0.5,
-        "supersticao": 1
+        "futuro": 0.0839,
+        "energia": 0.0575,
+        "sociabilidade": 0.1479,
+        "supersticao": -0.1399
       }
     },
     "roberto_carlos": {
@@ -541,10 +541,10 @@
       "subtitle": "Existem tradições que não precisam de explicação.",
       "text": "Você tem um carinho especial por rituais que atravessam gerações. Pode até dizer que não liga tanto, mas quando chega a hora, sabe exatamente o que está acontecendo na televisão. Existe algo reconfortante em repetir certos costumes, lembrar de outros tempos e deixar a emoção tomar conta. A virada só começa de verdade quando a programação permite.",
       "position": {
-        "futuro": -0.1,
-        "energia": -0.5,
-        "sociabilidade": 0.5,
-        "supersticao": 0.2
+        "futuro": 0.1955,
+        "energia": 0.1512,
+        "sociabilidade": 0.2532,
+        "supersticao": -0.0019
       }
     },
     "fogos": {
@@ -553,10 +553,10 @@
       "subtitle": "Um espetáculo desses merece alguns minutos de atenção.",
       "text": "Você gosta de apreciar o momento e encontrar beleza nas pequenas grandes ocasiões. Enquanto a multidão está fazendo pedidos, brindando e tentando descobrir onde estão os chinelos, você procura um bom lugar para observar o céu. Não precisa transformar a virada em uma lista de tarefas: às vezes, basta parar um pouco e assistir ao espetáculo.",
       "position": {
-        "futuro": 0.2,
-        "energia": -0.3,
-        "sociabilidade": 0.2,
-        "supersticao": -0.6
+        "futuro": 0.2433,
+        "energia": 0.3478,
+        "sociabilidade": 0.4478,
+        "supersticao": 0.0094
       }
     },
     "retrospectiva": {
@@ -565,10 +565,10 @@
       "subtitle": "Antes de começar outro capítulo, vamos reler o anterior.",
       "text": "Você gosta de olhar para trás, juntar lembranças e entender o que aconteceu ao longo do ano. Fotos antigas, histórias esquecidas e acontecimentos inesperados merecem uma segunda olhada. Talvez você até publique uma retrospectiva com uma legenda sobre ciclos, aprendizados e gratidão. Não é nostalgia: é documentação histórica da sua própria existência.",
       "position": {
-        "futuro": -0.4,
-        "energia": -0.6,
-        "sociabilidade": -0.5,
-        "supersticao": -0.4
+        "futuro": 0.117,
+        "energia": 0.3765,
+        "sociabilidade": 0.3908,
+        "supersticao": -0.1469
       }
     }
   }
