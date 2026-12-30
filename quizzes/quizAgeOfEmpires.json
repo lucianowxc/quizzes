@@ -1,0 +1,1351 @@
+{
+  "title": "Qual unidade exclusiva de Age of Empires II te representa no ambiente de trabalho?",
+  "subtitle": "Sua civilização precisa de você. Infelizmente, o expediente também.",
+  "type": "axes",
+  "axes": {
+    "autonomia": {
+      "negative": "Segue processos",
+      "positive": "Improvisa soluções",
+      "descriptions": {
+        "negative": "Prefere procedimentos claros, métodos conhecidos e mudanças bem documentadas.",
+        "neutral": "Segue processos quando fazem sentido, mas sabe quando é hora de adaptar.",
+        "positive": "Prefere encontrar o próprio caminho e não espera autorização para cada passo."
+      }
+    },
+    "equipe": {
+      "negative": "Atua sozinho",
+      "positive": "Mobiliza pessoas",
+      "descriptions": {
+        "negative": "Trabalha melhor com independência e pouca interferência.",
+        "neutral": "Colabora quando necessário, sem depender constantemente dos outros.",
+        "positive": "Gosta de envolver pessoas, coordenar esforços e construir soluções coletivas."
+      }
+    },
+    "ritmo": {
+      "negative": "Planeja e pondera",
+      "positive": "Age imediatamente",
+      "descriptions": {
+        "negative": "Prefere analisar cenários, antecipar riscos e só então agir.",
+        "neutral": "Equilibra planejamento e velocidade conforme a situação.",
+        "positive": "Prefere começar logo e ajustar o caminho enquanto trabalha."
+      }
+    },
+    "postura": {
+      "negative": "Evita confrontos",
+      "positive": "Enfrenta diretamente",
+      "descriptions": {
+        "negative": "Busca contornar conflitos e preservar relações.",
+        "neutral": "Escolhe cuidadosamente quando vale a pena entrar em uma discussão.",
+        "positive": "Questiona decisões e enfrenta problemas sem muita cerimônia."
+      }
+    },
+    "especializacao": {
+      "negative": "Generalista e versátil",
+      "positive": "Especialista e focado",
+      "descriptions": {
+        "negative": "Gosta de transitar entre tarefas, áreas e ferramentas diferentes.",
+        "neutral": "Tem uma área de domínio, mas consegue atuar em outras frentes.",
+        "positive": "Prefere aprofundar conhecimentos e ser referência em um assunto específico."
+      }
+    },
+    "visibilidade": {
+      "negative": "Atua nos bastidores",
+      "positive": "Gosta de protagonismo",
+      "descriptions": {
+        "negative": "Prefere contribuir sem precisar aparecer ou representar o trabalho.",
+        "neutral": "Assume visibilidade quando necessário, mas não faz disso uma prioridade.",
+        "positive": "Gosta de apresentar resultados, liderar iniciativas e assumir a frente."
+      }
+    }
+  },
+  "questions": [
+    {
+      "question": "Segunda-feira, 9h03. Você abre o computador e encontra 47 mensagens não lidas, três reuniões marcadas e uma tarefa urgente que ninguém mencionou na sexta. Qual é sua primeira reação?",
+      "answers": [
+        {
+          "text": "📬 Abre tudo, organiza por prioridade e começa a responder. O caos precisa de uma estrutura.",
+          "axes": {
+            "autonomia": -0.5,
+            "equipe": 0,
+            "ritmo": -0.8,
+            "postura": -0.2,
+            "especializacao": 0.1,
+            "visibilidade": -0.4
+          }
+        },
+        {
+          "text": "🏃 Escolhe a tarefa mais urgente e começa imediatamente. Depois você descobre o restante.",
+          "axes": {
+            "autonomia": 0.7,
+            "equipe": -0.2,
+            "ritmo": 1,
+            "postura": 0.2,
+            "especializacao": 0,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "🧘 Ignora temporariamente as mensagens e tenta entender quem decidiu que isso tudo era razoável.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": -0.5,
+            "ritmo": -0.4,
+            "postura": 0.6,
+            "especializacao": 0,
+            "visibilidade": -0.5
+          }
+        },
+        {
+          "text": "📢 Pergunta no canal da equipe quem é o responsável por cada problema. Não vai adotar 47 filhos.",
+          "axes": {
+            "autonomia": -0.2,
+            "equipe": 0.8,
+            "ritmo": 0.3,
+            "postura": 0.5,
+            "especializacao": -0.2,
+            "visibilidade": 0.5
+          }
+        },
+        {
+          "text": "🧠 Identifica o que depende exclusivamente do seu conhecimento e resolve primeiro. O resto pode aguardar sua consultoria.",
+          "axes": {
+            "autonomia": 0.3,
+            "equipe": -0.3,
+            "ritmo": -0.1,
+            "postura": 0,
+            "especializacao": 0.9,
+            "visibilidade": -0.2
+          }
+        },
+        {
+          "text": "🎤 Manda uma mensagem resumindo o cenário e propõe uma reorganização geral. Se o dia começou como um desastre, pelo menos vai ter uma pauta.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": 0.8,
+            "ritmo": 0.4,
+            "postura": 0.3,
+            "especializacao": -0.3,
+            "visibilidade": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Seu projeto está quase pronto quando alguém aparece com uma alteração que muda completamente o escopo. O que você faz?",
+      "answers": [
+        {
+          "text": "📐 Explica o impacto da mudança e pede uma decisão formal antes de continuar.",
+          "axes": {
+            "autonomia": -0.8,
+            "equipe": 0,
+            "ritmo": -0.8,
+            "postura": 0.3,
+            "especializacao": 0.3,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "🔧 Tenta adaptar o que já existe. Não é a primeira vez que uma solução precisa ser reinventada.",
+          "axes": {
+            "autonomia": 0.9,
+            "equipe": -0.1,
+            "ritmo": 0.6,
+            "postura": 0,
+            "especializacao": 0.2,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "🤝 Chama as pessoas envolvidas para negociar uma alternativa.",
+          "axes": {
+            "autonomia": 0,
+            "equipe": 0.9,
+            "ritmo": -0.1,
+            "postura": -0.3,
+            "especializacao": -0.1,
+            "visibilidade": 0.4
+          }
+        },
+        {
+          "text": "💥 Aceita a mudança, mas faz questão de registrar que o prazo original acaba de entrar para a história.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": -0.1,
+            "ritmo": 0.8,
+            "postura": 0.9,
+            "especializacao": 0,
+            "visibilidade": 0.5
+          }
+        },
+        {
+          "text": "🧪 Investiga se a alteração é tecnicamente viável antes de mexer em qualquer coisa. Não se desmonta uma máquina sem olhar o manual.",
+          "axes": {
+            "autonomia": -0.2,
+            "equipe": -0.2,
+            "ritmo": -0.9,
+            "postura": 0.1,
+            "especializacao": 1,
+            "visibilidade": -0.5
+          }
+        },
+        {
+          "text": "📣 Apresenta uma nova proposta de escopo e assume a condução da mudança. Já que mudaram o jogo, alguém precisa reorganizar o campeonato.",
+          "axes": {
+            "autonomia": 0.6,
+            "equipe": 0.7,
+            "ritmo": 0.4,
+            "postura": 0.5,
+            "especializacao": 0.1,
+            "visibilidade": 1
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você está trabalhando tranquilamente quando percebe que dois colegas estão discutindo sobre qual ferramenta deveria ser usada no projeto. A discussão já dura 40 minutos.",
+      "answers": [
+        {
+          "text": "📊 Apresenta critérios objetivos e tenta encerrar o debate.",
+          "axes": {
+            "autonomia": -0.4,
+            "equipe": 0.3,
+            "ritmo": -0.6,
+            "postura": 0.4,
+            "especializacao": 0.8,
+            "visibilidade": 0.1
+          }
+        },
+        {
+          "text": "🧪 Sugere testar as duas opções. A teoria não vai resolver essa disputa.",
+          "axes": {
+            "autonomia": 0.8,
+            "equipe": 0.4,
+            "ritmo": 0.6,
+            "postura": -0.1,
+            "especializacao": 0.3,
+            "visibilidade": -0.1
+          }
+        },
+        {
+          "text": "🍿 Continua trabalhando e acompanha a discussão como entretenimento gratuito.",
+          "axes": {
+            "autonomia": 0,
+            "equipe": -0.8,
+            "ritmo": -0.2,
+            "postura": -0.8,
+            "especializacao": 0,
+            "visibilidade": -0.9
+          }
+        },
+        {
+          "text": "🗣️ Escolhe uma ferramenta, defende sua decisão e tenta fazer o projeto voltar a existir.",
+          "axes": {
+            "autonomia": 0.5,
+            "equipe": 0.2,
+            "ritmo": 0.8,
+            "postura": 0.9,
+            "especializacao": 0.6,
+            "visibilidade": 0.7
+          }
+        },
+        {
+          "text": "🔍 Pergunta qual é o problema que estão tentando resolver. Talvez estejam discutindo ferramentas sem saber o que precisam.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": 0.1,
+            "ritmo": -0.5,
+            "postura": 0.2,
+            "especializacao": 1,
+            "visibilidade": -0.2
+          }
+        },
+        {
+          "text": "🎙️ Propõe uma votação rápida e se oferece para registrar a decisão. Alguém precisa transformar esse podcast em reunião.",
+          "axes": {
+            "autonomia": -0.1,
+            "equipe": 0.9,
+            "ritmo": 0.7,
+            "postura": 0.1,
+            "especializacao": -0.4,
+            "visibilidade": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "question": "Seu gestor anuncia uma iniciativa nova com o seguinte argumento: 'Vai ser uma oportunidade de aprendizado para todo mundo'. Qual é seu pensamento?",
+      "answers": [
+        {
+          "text": "📚 Excelente! Talvez eu aprenda alguma coisa que realmente queria aprender.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": 0.2,
+            "ritmo": -0.2,
+            "postura": -0.2,
+            "especializacao": 0.7,
+            "visibilidade": -0.2
+          }
+        },
+        {
+          "text": "🤔 Gostaria de saber por que isso não poderia ser uma tarefa normal, com escopo e prazo.",
+          "axes": {
+            "autonomia": -0.7,
+            "equipe": -0.1,
+            "ritmo": -0.7,
+            "postura": 0.5,
+            "especializacao": 0.2,
+            "visibilidade": -0.5
+          }
+        },
+        {
+          "text": "🚀 Vamos fazer. Se der certo, ótimo; se der errado, pelo menos teremos uma história.",
+          "axes": {
+            "autonomia": 0.9,
+            "equipe": 0.2,
+            "ritmo": 0.9,
+            "postura": 0.2,
+            "especializacao": -0.3,
+            "visibilidade": 0.3
+          }
+        },
+        {
+          "text": "🧾 Traduzindo: mais trabalho, nenhuma hora adicional e uma apresentação de resultados no final.",
+          "axes": {
+            "autonomia": 0,
+            "equipe": -0.3,
+            "ritmo": 0.1,
+            "postura": 0.8,
+            "especializacao": 0,
+            "visibilidade": -0.4
+          }
+        },
+        {
+          "text": "🧑‍🏫 Pergunto quem vai compartilhar o conhecimento e como isso será aproveitado pela equipe.",
+          "axes": {
+            "autonomia": -0.2,
+            "equipe": 0.9,
+            "ritmo": -0.3,
+            "postura": 0,
+            "especializacao": 0.4,
+            "visibilidade": 0.3
+          }
+        },
+        {
+          "text": "🎯 Já me ofereço para liderar a iniciativa. Se vai virar aprendizado, que pelo menos tenha meu nome na apresentação.",
+          "axes": {
+            "autonomia": 0.4,
+            "equipe": 0.7,
+            "ritmo": 0.6,
+            "postura": 0.4,
+            "especializacao": 0.2,
+            "visibilidade": 1
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você descobre que uma tarefa que deveria levar duas horas está parada há três dias porque depende da aprovação de uma pessoa que está de férias. O que faz?",
+      "answers": [
+        {
+          "text": "🏗️ Procura uma solução alternativa para avançar sem depender dessa aprovação.",
+          "axes": {
+            "autonomia": 1,
+            "equipe": -0.2,
+            "ritmo": 0.8,
+            "postura": 0.2,
+            "especializacao": 0.3,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "📜 Registra formalmente o impedimento e cobra uma definição de quem pode resolver.",
+          "axes": {
+            "autonomia": -0.8,
+            "equipe": 0.2,
+            "ritmo": -0.5,
+            "postura": 0.7,
+            "especializacao": 0.1,
+            "visibilidade": 0
+          }
+        },
+        {
+          "text": "🕵️ Investiga quem mais pode aprovar. Sempre existe alguém que conhece alguém.",
+          "axes": {
+            "autonomia": 0.6,
+            "equipe": 0.6,
+            "ritmo": 0.4,
+            "postura": -0.1,
+            "especializacao": -0.1,
+            "visibilidade": -0.1
+          }
+        },
+        {
+          "text": "🧘 Aproveita para trabalhar em outras coisas. O prazo não é uma entidade mística que você possa controlar.",
+          "axes": {
+            "autonomia": -0.2,
+            "equipe": -0.5,
+            "ritmo": -0.7,
+            "postura": -0.8,
+            "especializacao": -0.1,
+            "visibilidade": -0.7
+          }
+        },
+        {
+          "text": "🧠 Analisa exatamente o que aquela aprovação garante e se existe algum risco real em seguir sem ela.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": -0.2,
+            "ritmo": -0.8,
+            "postura": 0.1,
+            "especializacao": 1,
+            "visibilidade": -0.4
+          }
+        },
+        {
+          "text": "📣 Leva o bloqueio para a liderança e pede uma decisão pública. Talvez a burocracia funcione melhor com plateia.",
+          "axes": {
+            "autonomia": -0.1,
+            "equipe": 0.6,
+            "ritmo": 0.5,
+            "postura": 0.9,
+            "especializacao": -0.2,
+            "visibilidade": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Um colega apresenta como própria uma solução que você desenvolveu durante a semana. Você está na reunião e percebe que ninguém sabe disso.",
+      "answers": [
+        {
+          "text": "🎯 Faz uma pergunta bastante específica sobre a implementação. Vamos descobrir até onde vai o conhecimento do autor.",
+          "axes": {
+            "autonomia": 0.3,
+            "equipe": -0.3,
+            "ritmo": 0.4,
+            "postura": 0.8,
+            "especializacao": 1,
+            "visibilidade": 0.2
+          }
+        },
+        {
+          "text": "🤝 Corrige a informação com diplomacia e explica sua participação.",
+          "axes": {
+            "autonomia": -0.1,
+            "equipe": 0.4,
+            "ritmo": 0.2,
+            "postura": 0.2,
+            "especializacao": 0.4,
+            "visibilidade": 0.6
+          }
+        },
+        {
+          "text": "🔥 Interrompe e esclarece imediatamente quem fez o quê. A história precisa ser contada direito.",
+          "axes": {
+            "autonomia": 0.3,
+            "equipe": -0.1,
+            "ritmo": 1,
+            "postura": 1,
+            "especializacao": 0.3,
+            "visibilidade": 0.9
+          }
+        },
+        {
+          "text": "🧾 Deixa a reunião terminar e depois envia um e-mail com todo o histórico documentado. A memória corporativa é seletiva.",
+          "axes": {
+            "autonomia": -0.7,
+            "equipe": -0.2,
+            "ritmo": -0.8,
+            "postura": 0.5,
+            "especializacao": 0.5,
+            "visibilidade": -0.5
+          }
+        },
+        {
+          "text": "🧘 Não disputa autoria em reunião. O importante é que a solução funcione, e você sabe o que fez.",
+          "axes": {
+            "autonomia": 0,
+            "equipe": -0.5,
+            "ritmo": -0.3,
+            "postura": -0.9,
+            "especializacao": 0.2,
+            "visibilidade": -1
+          }
+        },
+        {
+          "text": "🎤 Aproveita para explicar a solução inteira e mostrar o trabalho realizado. Já que o assunto apareceu, vamos apresentar o pacote completo.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": 0.5,
+            "ritmo": 0.6,
+            "postura": 0.6,
+            "especializacao": 0.8,
+            "visibilidade": 1
+          }
+        }
+      ]
+    },
+    {
+      "question": "A equipe precisa escolher alguém para apresentar os resultados do projeto para a diretoria. O que acontece quando seu nome aparece na conversa?",
+      "answers": [
+        {
+          "text": "🎤 Aceito. Se conheço o trabalho, consigo explicar o que foi feito.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": 0.5,
+            "ritmo": 0.3,
+            "postura": 0.4,
+            "especializacao": 0.5,
+            "visibilidade": 1
+          }
+        },
+        {
+          "text": "🧠 Prefiro preparar os dados e deixar a apresentação para alguém mais comunicativo.",
+          "axes": {
+            "autonomia": -0.1,
+            "equipe": 0.4,
+            "ritmo": -0.4,
+            "postura": -0.2,
+            "especializacao": 0.9,
+            "visibilidade": -0.8
+          }
+        },
+        {
+          "text": "🛡️ Aceito, mas vou garantir que ninguém prometa coisas que a equipe não consegue entregar.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": 0.7,
+            "ritmo": -0.1,
+            "postura": 0.8,
+            "especializacao": 0.4,
+            "visibilidade": 0.8
+          }
+        },
+        {
+          "text": "🏃 Tento indicar outra pessoa. Tenho coisas mais importantes para fazer do que transformar gráficos em espetáculo.",
+          "axes": {
+            "autonomia": 0.3,
+            "equipe": -0.3,
+            "ritmo": 0.7,
+            "postura": -0.5,
+            "especializacao": 0.2,
+            "visibilidade": -1
+          }
+        },
+        {
+          "text": "📋 Aceito se puder preparar tudo com antecedência e controlar exatamente o que será apresentado.",
+          "axes": {
+            "autonomia": -0.6,
+            "equipe": 0.1,
+            "ritmo": -0.9,
+            "postura": 0,
+            "especializacao": 0.8,
+            "visibilidade": 0.4
+          }
+        },
+        {
+          "text": "🌟 Aceito e ainda organizo a apresentação dos colegas. Uma boa entrega merece uma boa estreia.",
+          "axes": {
+            "autonomia": 0.5,
+            "equipe": 1,
+            "ritmo": 0.5,
+            "postura": 0.3,
+            "especializacao": -0.1,
+            "visibilidade": 1
+          }
+        }
+      ]
+    },
+    {
+      "question": "A empresa anuncia uma reestruturação. Seu departamento vai mudar de nome, algumas responsabilidades serão redistribuídas e ninguém sabe exatamente o que vai acontecer. Como você reage?",
+      "answers": [
+        {
+          "text": "🗺️ Procuro entender o novo organograma e descobrir onde cada responsabilidade vai parar.",
+          "axes": {
+            "autonomia": -0.6,
+            "equipe": 0.3,
+            "ritmo": -0.8,
+            "postura": -0.1,
+            "especializacao": 0.2,
+            "visibilidade": -0.2
+          }
+        },
+        {
+          "text": "🏗️ Continuo trabalhando normalmente. Quando as mudanças estiverem definidas, eu me adapto.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": -0.3,
+            "ritmo": -0.4,
+            "postura": -0.6,
+            "especializacao": 0.1,
+            "visibilidade": -0.6
+          }
+        },
+        {
+          "text": "🕵️ Começo a conversar com pessoas de outros departamentos para descobrir o que está acontecendo de verdade.",
+          "axes": {
+            "autonomia": 0.6,
+            "equipe": 0.8,
+            "ritmo": 0.3,
+            "postura": -0.2,
+            "especializacao": -0.4,
+            "visibilidade": -0.1
+          }
+        },
+        {
+          "text": "⚔️ Questiono as mudanças que não fazem sentido. Trocar nomes de caixas no organograma não resolve problemas.",
+          "axes": {
+            "autonomia": 0.5,
+            "equipe": 0.1,
+            "ritmo": 0.6,
+            "postura": 1,
+            "especializacao": 0.3,
+            "visibilidade": 0.7
+          }
+        },
+        {
+          "text": "🧩 Identifico onde minhas competências serão mais úteis e começo a me preparar para essa função.",
+          "axes": {
+            "autonomia": 0.7,
+            "equipe": -0.1,
+            "ritmo": -0.1,
+            "postura": 0.1,
+            "especializacao": 0.9,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "📣 Tento reunir a equipe para entender as preocupações de todos e levar uma posição conjunta à liderança.",
+          "axes": {
+            "autonomia": 0,
+            "equipe": 1,
+            "ritmo": 0.2,
+            "postura": 0.5,
+            "especializacao": -0.2,
+            "visibilidade": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você descobre que outra equipe está utilizando uma ferramenta, licença ou recurso que seu projeto precisa urgentemente. O que faz?",
+      "answers": [
+        {
+          "text": "🤝 Converso com a equipe e tento negociar uma divisão razoável.",
+          "axes": {
+            "autonomia": -0.1,
+            "equipe": 1,
+            "ritmo": -0.2,
+            "postura": -0.3,
+            "especializacao": -0.2,
+            "visibilidade": 0.1
+          }
+        },
+        {
+          "text": "📊 Apresento os motivos pelos quais meu projeto deveria ter prioridade.",
+          "axes": {
+            "autonomia": -0.3,
+            "equipe": 0.3,
+            "ritmo": -0.2,
+            "postura": 0.8,
+            "especializacao": 0.6,
+            "visibilidade": 0.7
+          }
+        },
+        {
+          "text": "🛠️ Procuro uma alternativa. Não vou deixar o projeto parado por causa de uma licença.",
+          "axes": {
+            "autonomia": 1,
+            "equipe": -0.2,
+            "ritmo": 0.8,
+            "postura": 0,
+            "especializacao": 0.4,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "🏰 Defendo meu território. Se o recurso foi destinado à minha equipe, existe uma razão para isso.",
+          "axes": {
+            "autonomia": -0.2,
+            "equipe": -0.2,
+            "ritmo": 0.5,
+            "postura": 1,
+            "especializacao": 0.3,
+            "visibilidade": 0.5
+          }
+        },
+        {
+          "text": "🔬 Investigo se existe uma solução técnica equivalente que não dependa daquele recurso.",
+          "axes": {
+            "autonomia": 0.5,
+            "equipe": -0.4,
+            "ritmo": -0.6,
+            "postura": -0.1,
+            "especializacao": 1,
+            "visibilidade": -0.5
+          }
+        },
+        {
+          "text": "📢 Levo o impasse aos responsáveis e proponho uma regra de compartilhamento para evitar a mesma disputa no futuro.",
+          "axes": {
+            "autonomia": -0.2,
+            "equipe": 0.9,
+            "ritmo": 0.1,
+            "postura": 0.5,
+            "especializacao": -0.3,
+            "visibilidade": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Um erro grave acontece em produção e a diretoria quer saber quem foi o responsável. Qual é sua postura?",
+      "answers": [
+        {
+          "text": "🔍 Primeiro descubro o que aconteceu. Procurar culpados antes de entender o problema é perda de tempo.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": 0.1,
+            "ritmo": -0.7,
+            "postura": -0.1,
+            "especializacao": 0.9,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "🛡️ Protejo a equipe e ajudo a resolver a situação. A discussão sobre responsabilidades fica para depois.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": 1,
+            "ritmo": 0.6,
+            "postura": -0.3,
+            "especializacao": 0.1,
+            "visibilidade": -0.2
+          }
+        },
+        {
+          "text": "📋 Reúno registros, mensagens e evidências para reconstruir os acontecimentos.",
+          "axes": {
+            "autonomia": -0.8,
+            "equipe": -0.1,
+            "ritmo": -0.8,
+            "postura": 0.4,
+            "especializacao": 0.6,
+            "visibilidade": -0.5
+          }
+        },
+        {
+          "text": "🚒 Entro imediatamente na operação para resolver o problema. A investigação pode esperar.",
+          "axes": {
+            "autonomia": 0.9,
+            "equipe": 0.3,
+            "ritmo": 1,
+            "postura": 0.4,
+            "especializacao": 0.2,
+            "visibilidade": 0.2
+          }
+        },
+        {
+          "text": "🗣️ Questiono a cobrança por um culpado e tento direcionar a conversa para as falhas do processo.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": 0.5,
+            "ritmo": 0.1,
+            "postura": 1,
+            "especializacao": 0.5,
+            "visibilidade": 0.5
+          }
+        },
+        {
+          "text": "🎤 Assumo a comunicação com a diretoria e organizo as atualizações. Alguém precisa impedir que o incidente vire uma novela.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": 0.8,
+            "ritmo": 0.7,
+            "postura": 0.4,
+            "especializacao": -0.1,
+            "visibilidade": 1
+          }
+        }
+      ]
+    },
+    {
+      "question": "Seu gestor pede uma estimativa de prazo para uma tarefa que ainda não foi suficientemente especificada. Você responde:",
+      "answers": [
+        {
+          "text": "📐 Preciso entender melhor o escopo antes de estimar. Não faço previsão com base em astrologia.",
+          "axes": {
+            "autonomia": -0.7,
+            "equipe": 0,
+            "ritmo": -1,
+            "postura": 0.4,
+            "especializacao": 0.7,
+            "visibilidade": -0.3
+          }
+        },
+        {
+          "text": "🎲 Dou uma estimativa aproximada, com uma margem de segurança generosa.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": -0.1,
+            "ritmo": 0.5,
+            "postura": -0.2,
+            "especializacao": 0,
+            "visibilidade": -0.4
+          }
+        },
+        {
+          "text": "🧪 Proponho uma pequena investigação antes de assumir qualquer compromisso.",
+          "axes": {
+            "autonomia": 0.4,
+            "equipe": -0.2,
+            "ritmo": -0.8,
+            "postura": 0,
+            "especializacao": 1,
+            "visibilidade": -0.4
+          }
+        },
+        {
+          "text": "⏳ Pergunto quando realmente precisa estar pronto e trabalho de trás para frente.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": 0.1,
+            "ritmo": 0,
+            "postura": 0.1,
+            "especializacao": 0.1,
+            "visibilidade": -0.1
+          }
+        },
+        {
+          "text": "⚡ Dou um prazo curto e começo logo. Se aparecer alguma surpresa, a gente negocia depois.",
+          "axes": {
+            "autonomia": 0.9,
+            "equipe": -0.1,
+            "ritmo": 1,
+            "postura": 0.3,
+            "especializacao": -0.2,
+            "visibilidade": 0.2
+          }
+        },
+        {
+          "text": "📣 Explico as incertezas para o gestor e proponho alinhar as expectativas com todos os envolvidos.",
+          "axes": {
+            "autonomia": -0.1,
+            "equipe": 0.8,
+            "ritmo": -0.3,
+            "postura": 0.6,
+            "especializacao": 0.2,
+            "visibilidade": 0.9
+          }
+        }
+      ]
+    },
+    {
+      "question": "Você percebe que existe uma reunião semanal que dura uma hora, não produz decisões e poderia facilmente ser um e-mail. O que faz?",
+      "answers": [
+        {
+          "text": "✉️ Sugiro substituir a reunião por uma atualização escrita.",
+          "axes": {
+            "autonomia": 0.1,
+            "equipe": 0.2,
+            "ritmo": -0.5,
+            "postura": 0.2,
+            "especializacao": 0,
+            "visibilidade": -0.4
+          }
+        },
+        {
+          "text": "🗣️ Tento conduzir a conversa para decisões concretas. Já que estamos aqui, pelo menos vamos produzir alguma coisa.",
+          "axes": {
+            "autonomia": 0.3,
+            "equipe": 0.8,
+            "ritmo": 0.6,
+            "postura": 0.5,
+            "especializacao": 0.2,
+            "visibilidade": 0.6
+          }
+        },
+        {
+          "text": "🧘 Aproveito para organizar outras tarefas enquanto a reunião acontece.",
+          "axes": {
+            "autonomia": 0.2,
+            "equipe": -0.8,
+            "ritmo": 0.1,
+            "postura": -0.8,
+            "especializacao": 0,
+            "visibilidade": -0.9
+          }
+        },
+        {
+          "text": "🔥 Questiono abertamente a necessidade da reunião. Algumas tradições corporativas merecem ser extintas.",
+          "axes": {
+            "autonomia": 0.5,
+            "equipe": -0.1,
+            "ritmo": 0.8,
+            "postura": 1,
+            "especializacao": 0.1,
+            "visibilidade": 0.7
+          }
+        },
+        {
+          "text": "📑 Proponho uma pauta fixa, indicadores e responsáveis. Se a reunião vai existir, que tenha alguma utilidade.",
+          "axes": {
+            "autonomia": -0.7,
+            "equipe": 0.5,
+            "ritmo": -0.7,
+            "postura": 0.2,
+            "especializacao": 0.6,
+            "visibilidade": 0.1
+          }
+        },
+        {
+          "text": "🎙️ Me ofereço para conduzir a reunião por algumas semanas e testar um formato novo.",
+          "axes": {
+            "autonomia": 0.4,
+            "equipe": 0.9,
+            "ritmo": 0.5,
+            "postura": 0.3,
+            "especializacao": -0.2,
+            "visibilidade": 1
+          }
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "longbowman": {
+      "title": "Longbowman — Britons",
+      "emoji": "🏹",
+      "subtitle": "O especialista que já previu o problema antes de ele existir.",
+      "text": "Trabalha com planejamento, precisão e uma distância profissional muito bem calculada. Identifica um erro antes mesmo de alguém perceber que existe um projeto. Prefere entregar uma solução impecável a participar de cinco reuniões sobre ela.",
+      "position": {
+        "autonomia": 0.1,
+        "equipe": -0.6,
+        "ritmo": -0.9,
+        "postura": 0,
+        "especializacao": 0.9,
+        "visibilidade": -0.8
+      }
+    },
+    "teutonic_knight": {
+      "title": "Teutonic Knight — Teutons",
+      "emoji": "🛡️",
+      "subtitle": "O guardião dos processos e das tradições corporativas.",
+      "text": "Acredita que procedimentos existem por um motivo e que qualquer alteração precisa passar por uma análise criteriosa. É confiável, consistente e praticamente impossível de convencer a fazer algo fora do protocolo. Quando alguém diz que sempre fez de outro jeito, ele pergunta se existe documentação.",
+      "position": {
+        "autonomia": -0.9,
+        "equipe": -0.1,
+        "ritmo": -0.9,
+        "postura": 0.8,
+        "especializacao": 0.4,
+        "visibilidade": -0.6
+      }
+    },
+    "cataphract": {
+      "title": "Cataphract — Byzantines",
+      "emoji": "🐎",
+      "subtitle": "O profissional que resolve problemas em escala.",
+      "text": "Tem facilidade para lidar com grandes volumes de trabalho e não se intimida com obstáculos. É versátil, experiente e costuma assumir situações que outras pessoas consideram complicadas demais. Sabe organizar uma operação e mobilizar recursos quando necessário.",
+      "position": {
+        "autonomia": 0.3,
+        "equipe": 0.7,
+        "ritmo": 0.4,
+        "postura": 0.6,
+        "especializacao": -0.7,
+        "visibilidade": 0.3
+      }
+    },
+    "huskarl": {
+      "title": "Huskarl — Goths",
+      "emoji": "🪓",
+      "subtitle": "O funcionário que não pode ser parado por obstáculos administrativos.",
+      "text": "Não perde tempo tentando convencer todo mundo. Se existe um bloqueio, encontra um caminho alternativo e continua trabalhando. É resistente a críticas, mudanças de prioridade e até àquele sistema interno que ninguém sabe mais quem mantém.",
+      "position": {
+        "autonomia": 1,
+        "equipe": -0.7,
+        "ritmo": 0.9,
+        "postura": 0.6,
+        "especializacao": -0.3,
+        "visibilidade": -0.6
+      }
+    },
+    "berserk": {
+      "title": "Berserk — Vikings",
+      "emoji": "🪓",
+      "subtitle": "O colega que sempre volta para resolver mais uma coisa.",
+      "text": "É persistente, resiliente e tem uma capacidade impressionante de continuar trabalhando depois de todo mundo já ter desistido. Assume problemas, aprende no caminho e não costuma abandonar uma tarefa pela metade. Às vezes confunde comprometimento com disponibilidade permanente.",
+      "position": {
+        "autonomia": 0.6,
+        "equipe": 0.3,
+        "ritmo": 0.8,
+        "postura": 0.9,
+        "especializacao": 0.1,
+        "visibilidade": 0.2
+      }
+    },
+    "mangudai": {
+      "title": "Mangudai — Mongols",
+      "emoji": "🐎",
+      "subtitle": "O especialista em eficiência que nunca fica parado.",
+      "text": "Trabalha rápido, identifica oportunidades e muda de direção antes que o restante da equipe perceba que o cenário mudou. Gosta de autonomia e prefere soluções ágeis a processos demorados. É ótimo em apagar incêndios, embora às vezes pareça estar sempre procurando o próximo.",
+      "position": {
+        "autonomia": 0.9,
+        "equipe": -0.2,
+        "ritmo": 1,
+        "postura": 0.1,
+        "especializacao": 0.2,
+        "visibilidade": -0.2
+      }
+    },
+    "chu_ko_nu": {
+      "title": "Chu Ko Nu — Chinese",
+      "emoji": "🏹",
+      "subtitle": "O profissional que entrega muito mais do que parece possível.",
+      "text": "Tem produtividade impressionante, gosta de processos que permitem repetir bons resultados e sabe transformar uma tarefa complexa em uma sequência de pequenas entregas. Não precisa fazer uma grande apresentação: basta olhar o histórico de commits.",
+      "position": {
+        "autonomia": -0.2,
+        "equipe": 0.2,
+        "ritmo": 0.6,
+        "postura": -0.3,
+        "especializacao": 0.8,
+        "visibilidade": -0.5
+      }
+    },
+    "samurai": {
+      "title": "Samurai — Japanese",
+      "emoji": "⚔️",
+      "subtitle": "O especialista que leva a excelência profissional muito a sério.",
+      "text": "Tem orgulho do próprio trabalho e gosta de dominar aquilo que faz. É disciplinado, dedicado e não tem problema em enfrentar desafios técnicos. Não gosta de entregar qualquer coisa só para cumprir tabela. Às vezes trata uma tarefa simples como se estivesse defendendo a honra da família.",
+      "position": {
+        "autonomia": 0.1,
+        "equipe": -0.4,
+        "ritmo": -0.2,
+        "postura": 0.9,
+        "especializacao": 1,
+        "visibilidade": 0.1
+      }
+    },
+    "war_elephant": {
+      "title": "War Elephant — Persians",
+      "emoji": "🐘",
+      "subtitle": "O colega que chega e muda a escala do projeto.",
+      "text": "Não faz nada pequeno: assume responsabilidades enormes, mobiliza recursos e costuma ser peça central nas iniciativas mais ambiciosas. É uma presença difícil de ignorar e bastante difícil de substituir. Qualquer mudança envolvendo seu trabalho exige planejamento logístico.",
+      "position": {
+        "autonomia": 0.2,
+        "equipe": 1,
+        "ritmo": -0.3,
+        "postura": 0.7,
+        "especializacao": 0.4,
+        "visibilidade": 0.9
+      }
+    },
+    "mameluke": {
+      "title": "Mameluke — Saracens",
+      "emoji": "🐪",
+      "subtitle": "O negociador que sempre encontra uma maneira de contornar a situação.",
+      "text": "É adaptável, estratégico e sabe lidar com pessoas difíceis. Não precisa vencer todas as discussões: prefere encontrar uma solução que lhe permita seguir em frente. Tem jogo de cintura para trabalhar com diferentes equipes e transformar conflitos em acordos.",
+      "position": {
+        "autonomia": 0.8,
+        "equipe": 0.8,
+        "ritmo": 0.2,
+        "postura": -0.7,
+        "especializacao": -0.4,
+        "visibilidade": 0.2
+      }
+    },
+    "janissary": {
+      "title": "Janissary — Turks",
+      "emoji": "💣",
+      "subtitle": "O especialista que prefere trabalhar com ferramentas de alto impacto.",
+      "text": "Gosta de soluções diretas, recursos especializados e resultados visíveis. Não tem paciência para complicar o que poderia ser resolvido com uma boa ferramenta. É eficiente quando tem as condições certas, mas pode ficar perdido quando precisa improvisar sem seus recursos habituais.",
+      "position": {
+        "autonomia": -0.1,
+        "equipe": -0.4,
+        "ritmo": 0.6,
+        "postura": 0.6,
+        "especializacao": 1,
+        "visibilidade": 0.5
+      }
+    },
+    "conquistador": {
+      "title": "Conquistador — Spanish",
+      "emoji": "🤠",
+      "subtitle": "O profissional que transforma qualquer oportunidade em uma apresentação.",
+      "text": "Comunicativo, confiante e cheio de iniciativa. Gosta de projetos novos, tem facilidade para convencer pessoas e não hesita em assumir a liderança quando percebe uma oportunidade. Às vezes vende a ideia antes de descobrir exatamente como ela será executada.",
+      "position": {
+        "autonomia": 0.6,
+        "equipe": 0.8,
+        "ritmo": 0.8,
+        "postura": 0.5,
+        "especializacao": -0.5,
+        "visibilidade": 1
+      }
+    },
+    "plumed_archer": {
+      "title": "Plumed Archer — Mayans",
+      "emoji": "🪶",
+      "subtitle": "O profissional discreto que faz o trabalho render.",
+      "text": "É ágil, econômico e sabe aproveitar muito bem os recursos disponíveis. Não precisa de grandes estruturas para produzir resultados e costuma encontrar soluções inteligentes para problemas recorrentes. Enquanto os outros discutem orçamento, ele já entregou uma versão funcional.",
+      "position": {
+        "autonomia": 0.8,
+        "equipe": 0.1,
+        "ritmo": 0.7,
+        "postura": -0.5,
+        "especializacao": -0.2,
+        "visibilidade": -0.8
+      }
+    },
+    "jaguar_warrior": {
+      "title": "Jaguar Warrior — Aztecs",
+      "emoji": "🐆",
+      "subtitle": "O colega que não deixa uma ideia ruim passar impune.",
+      "text": "É crítico, direto e não tem medo de questionar decisões que considera equivocadas. Tem convicções fortes e costuma defender a qualidade do trabalho com bastante intensidade. Pode ser um excelente aliado na hora de corrigir problemas, mas nem sempre é fácil ouvir seu feedback.",
+      "position": {
+        "autonomia": 0.3,
+        "equipe": -0.5,
+        "ritmo": 0.5,
+        "postura": 1,
+        "especializacao": 0.6,
+        "visibilidade": 0.5
+      }
+    },
+    "throwing_axeman": {
+      "title": "Throwing Axeman — Franks",
+      "emoji": "🪓",
+      "subtitle": "O colega prático que prefere resolver a discutir.",
+      "text": "É objetivo, acessível e não costuma transformar pequenos problemas em grandes debates. Quando algo precisa ser feito, vai lá e faz. Não é necessariamente o mais sofisticado da equipe, mas é aquele que você chama quando precisa de uma solução que funcione até o fim do expediente.",
+      "position": {
+        "autonomia": 0.4,
+        "equipe": 0.2,
+        "ritmo": 0.9,
+        "postura": 0.3,
+        "especializacao": -0.7,
+        "visibilidade": -0.2
+      }
+    },
+    "woad_raider": {
+      "title": "Woad Raider — Celts",
+      "emoji": "🌿",
+      "subtitle": "O agente do caos que faz as coisas acontecerem.",
+      "text": "Não gosta de burocracia, não espera autorização para tudo e tem uma energia que contagia — ou assusta — a equipe. É rápido para agir, improvisa com facilidade e consegue tirar projetos da inércia. Seu planejamento estratégico costuma ser: primeiro fazer, depois descobrir.",
+      "position": {
+        "autonomia": 1,
+        "equipe": 0.4,
+        "ritmo": 1,
+        "postura": 0.8,
+        "especializacao": -0.6,
+        "visibilidade": 0.5
+      }
+    },
+    "war_wagon": {
+      "title": "War Wagon — Koreans",
+      "emoji": "🚚",
+      "subtitle": "O profissional que construiu uma estrutura para nunca mais precisar improvisar.",
+      "text": "Gosta de estabilidade, ferramentas confiáveis e soluções robustas. É cuidadoso com o que constrói e prefere investir tempo em uma boa estrutura a resolver o mesmo problema dez vezes. Não é o mais rápido para começar, mas costuma entregar algo difícil de derrubar.",
+      "position": {
+        "autonomia": -0.4,
+        "equipe": -0.3,
+        "ritmo": -0.9,
+        "postura": -0.1,
+        "especializacao": 0.7,
+        "visibilidade": -0.7
+      }
+    },
+    "organ_gun": {
+      "title": "Organ Gun — Portuguese",
+      "emoji": "🎆",
+      "subtitle": "O profissional que resolve um problema usando uma quantidade desproporcional de recursos.",
+      "text": "Gosta de soluções impactantes, ferramentas poderosas e entregas que ninguém consegue ignorar. Tem facilidade para multiplicar resultados quando encontra o método certo. Só não peça para explicar por que precisava de tanta infraestrutura para aquela tarefa simples.",
+      "position": {
+        "autonomia": 0.4,
+        "equipe": 0.5,
+        "ritmo": 0.7,
+        "postura": 0.7,
+        "especializacao": 0.8,
+        "visibilidade": 0.8
+      }
+    },
+    "genoese_crossbowman": {
+      "title": "Genoese Crossbowman — Italians",
+      "emoji": "🎯",
+      "subtitle": "O especialista que conhece exatamente sua função.",
+      "text": "É técnico, metódico e sabe muito bem onde seu conhecimento faz diferença. Não precisa aparecer em todas as discussões: prefere ser chamado quando existe um problema que realmente exige sua especialidade. Tem uma habilidade especial para apontar riscos que ninguém mais considerou.",
+      "position": {
+        "autonomia": -0.2,
+        "equipe": -0.7,
+        "ritmo": -0.7,
+        "postura": 0.2,
+        "especializacao": 1,
+        "visibilidade": -0.9
+      }
+    },
+    "camel_archer": {
+      "title": "Camel Archer — Berbers",
+      "emoji": "🐫",
+      "subtitle": "O profissional versátil que se adapta ao ambiente.",
+      "text": "Consegue trabalhar com diferentes equipes, ferramentas e metodologias sem perder o ritmo. É flexível, observador e sabe mudar de estratégia quando necessário. Não se apega a uma solução só porque foi ele quem a criou.",
+      "position": {
+        "autonomia": 0.8,
+        "equipe": 0.6,
+        "ritmo": 0.5,
+        "postura": -0.2,
+        "especializacao": -0.9,
+        "visibilidade": 0.1
+      }
+    },
+    "gbeto": {
+      "title": "Gbeto — Malians",
+      "emoji": "🗡️",
+      "subtitle": "O profissional independente que prefere não depender de ninguém.",
+      "text": "Tem iniciativa, aprende rápido e encontra caminhos próprios para concluir tarefas. Não gosta de ficar esperando respostas ou autorizações e costuma ser bastante eficiente quando recebe liberdade. Em contrapartida, pode esquecer de avisar à equipe que já resolveu tudo.",
+      "position": {
+        "autonomia": 1,
+        "equipe": -1,
+        "ritmo": 0.8,
+        "postura": 0.2,
+        "especializacao": -0.1,
+        "visibilidade": -0.7
+      }
+    },
+    "shotel_warrior": {
+      "title": "Shotel Warrior — Ethiopians",
+      "emoji": "⚡",
+      "subtitle": "O colega que já começou enquanto os outros ainda estão alinhando expectativas.",
+      "text": "É extremamente rápido para tomar iniciativa e não precisa de muito incentivo para colocar uma ideia em prática. Gosta de resultados imediatos e não tem apego excessivo ao planejamento. Pode entregar em tempo recorde, mas às vezes deixa para descobrir os detalhes depois.",
+      "position": {
+        "autonomia": 0.8,
+        "equipe": -0.4,
+        "ritmo": 1,
+        "postura": 0.8,
+        "especializacao": -0.8,
+        "visibilidade": 0.4
+      }
+    },
+    "arambai": {
+      "title": "Arambai — Burmese",
+      "emoji": "🎨",
+      "subtitle": "O profissional criativo cuja solução funciona, embora ninguém saiba exatamente como.",
+      "text": "Tem ideias inesperadas, improvisa com facilidade e gosta de experimentar caminhos pouco convencionais. Pode ser brilhante em situações que exigem criatividade, mas nem sempre é fácil reproduzir seus métodos. Documentação? Está na cabeça dele.",
+      "position": {
+        "autonomia": 1,
+        "equipe": -0.3,
+        "ritmo": 0.7,
+        "postura": -0.4,
+        "especializacao": -0.5,
+        "visibilidade": 0.8
+      }
+    },
+    "ballista_elephant": {
+      "title": "Ballista Elephant — Khmer",
+      "emoji": "🐘",
+      "subtitle": "O engenheiro que transforma uma tarefa em um projeto de infraestrutura.",
+      "text": "É sistemático, técnico e gosta de construir soluções que resolvam problemas de uma vez por todas. Enxerga processos como sistemas interligados e costuma pensar em escala. O risco é passar três semanas desenvolvendo uma ferramenta para automatizar algo que levava cinco minutos.",
+      "position": {
+        "autonomia": 0.5,
+        "equipe": 0.1,
+        "ritmo": -0.8,
+        "postura": 0.3,
+        "especializacao": 1,
+        "visibilidade": -0.4
+      }
+    },
+    "rattan_archer": {
+      "title": "Rattan Archer — Vietnamese",
+      "emoji": "🎋",
+      "subtitle": "O funcionário que desenvolveu resistência a qualquer tipo de pressão.",
+      "text": "É tranquilo, consistente e dificilmente perde a compostura. Não entra em toda discussão e não se deixa abalar por críticas ou mudanças repentinas. Prefere trabalhar com segurança e previsibilidade. Pode parecer distante, mas está sempre entregando o que prometeu.",
+      "position": {
+        "autonomia": -0.1,
+        "equipe": -0.5,
+        "ritmo": -0.8,
+        "postura": -1,
+        "especializacao": 0.2,
+        "visibilidade": -0.6
+      }
+    },
+    "magyar_huszar": {
+      "title": "Magyar Huszar — Magyars",
+      "emoji": "🐴",
+      "subtitle": "O colega que resolve as pequenas urgências antes que virem grandes problemas.",
+      "text": "É ágil, prestativo e está sempre disponível para uma tarefa inesperada. Não precisa de muita preparação para ajudar e gosta de manter as coisas funcionando. É o famoso faz-tudo da equipe — até perceber que todo mundo começou a encaminhar tudo para ele.",
+      "position": {
+        "autonomia": 0.5,
+        "equipe": 0.9,
+        "ritmo": 1,
+        "postura": 0.1,
+        "especializacao": -0.8,
+        "visibilidade": 0
+      }
+    },
+    "boyar": {
+      "title": "Boyar — Slavs",
+      "emoji": "🏇",
+      "subtitle": "O veterano que conhece o próprio valor e não precisa provar nada.",
+      "text": "Tem experiência, segurança e uma boa dose de independência. Não se desespera com mudanças e costuma manter a calma quando o restante da equipe entra em pânico. É confiável, mas não gosta de ser tratado como alguém que precisa receber instruções sobre tudo.",
+      "position": {
+        "autonomia": 0.2,
+        "equipe": -0.8,
+        "ritmo": -0.6,
+        "postura": 0.7,
+        "especializacao": 0.5,
+        "visibilidade": -0.2
+      }
+    },
+    "leitis": {
+      "title": "Leitis — Lithuanians",
+      "emoji": "🗡️",
+      "subtitle": "O profissional que sabe exatamente onde está o ponto fraco do problema.",
+      "text": "É analítico, estratégico e prefere resolver a causa em vez de tratar os sintomas. Não desperdiça energia com tarefas irrelevantes e sabe identificar o que realmente precisa ser feito. Pode ser bastante incisivo quando percebe que estão desviando do assunto.",
+      "position": {
+        "autonomia": 0.7,
+        "equipe": -0.5,
+        "ritmo": -0.4,
+        "postura": 1,
+        "especializacao": 0.9,
+        "visibilidade": 0
+      }
+    },
+    "coustillier": {
+      "title": "Coustillier — Burgundians",
+      "emoji": "🐎",
+      "subtitle": "O profissional que aparece pouco, mas faz uma entrega memorável.",
+      "text": "É estratégico, sabe escolher o momento certo e prefere concentrar seus esforços em ações de grande impacto. Não precisa estar ocupado o tempo inteiro para ser produtivo. Pode passar um bom tempo observando e, quando finalmente age, resolve algo que estava parado há semanas.",
+      "position": {
+        "autonomia": 0.3,
+        "equipe": -0.6,
+        "ritmo": -0.7,
+        "postura": 0.5,
+        "especializacao": 0.7,
+        "visibilidade": 0.9
+      }
+    },
+    "obuch": {
+      "title": "Obuch — Poles",
+      "emoji": "🔨",
+      "subtitle": "O profissional que desmonta uma solução ruim até encontrar o problema de verdade.",
+      "text": "É persistente, questionador e tem facilidade para identificar fragilidades em projetos. Não se satisfaz com remendos e gosta de entender o que está por trás de uma falha. Pode ser inconveniente para quem prefere soluções rápidas, mas costuma deixar as coisas melhores do que encontrou.",
+      "position": {
+        "autonomia": 0.6,
+        "equipe": 0,
+        "ritmo": -0.3,
+        "postura": 0.9,
+        "especializacao": 0.8,
+        "visibilidade": -0.5
+      }
+    },
+    "feitoria": {
+      "title": "Feitoria — Portuguese",
+      "emoji": "🏢",
+      "subtitle": "O funcionário que vai ao escritório mesmo quando todo mundo está remoto.",
+      "text": "Conhece a recepção, sabe qual máquina de café funciona e tem uma caneca com lugar cativo. É uma instituição. Enquanto os demais aparecem presencialmente duas vezes por mês para uma reunião que poderia ser um e-mail, ele está lá, produzindo recursos passivamente e mantendo a infraestrutura da civilização funcionando. Ninguém sabe exatamente como seria a empresa sem ele — e talvez ninguém queira descobrir.",
+      "position": {
+        "autonomia": -0.8,
+        "equipe": 0.5,
+        "ritmo": -0.9,
+        "postura": -0.7,
+        "especializacao": -0.7,
+        "visibilidade": -0.8
+      }
+    }
+  }
+}
