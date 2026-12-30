@@ -48,36 +48,36 @@
           "text": "🧘 Agradeço a contribuição e continuo a conversa. Não tenho energia para uma guerra civil por vocabulário.",
           "axes": {
             "conviccao": -0.8,
-            "nostalgia": -0.2,
-            "sofisticacao": -0.3,
-            "espetaculo": -0.8
+            "nostalgia": 0,
+            "sofisticacao": -0.5,
+            "espetaculo": -0.9
           }
         },
         {
           "text": "⚖️ Pergunto qual é a fonte dessa informação. Dependendo da resposta, podemos ter uma audiência.",
           "axes": {
-            "conviccao": 1,
-            "nostalgia": 0.1,
-            "sofisticacao": 0.2,
-            "espetaculo": 0.5
+            "conviccao": 0.8,
+            "nostalgia": 0.05,
+            "sofisticacao": 0,
+            "espetaculo": 0.7
           }
         },
         {
           "text": "📜 Aproveito para explicar que existem variações regionais e que essa discussão é muito mais interessante do que parece.",
           "axes": {
-            "conviccao": 0.8,
-            "nostalgia": 0.5,
-            "sofisticacao": 0.4,
-            "espetaculo": 0.3
+            "conviccao": 0.6,
+            "nostalgia": 0.4,
+            "sofisticacao": 0.2,
+            "espetaculo": 0.2
           }
         },
         {
           "text": "🎭 Começo a usar propositalmente o termo errado só para ver até onde a pessoa vai.",
           "axes": {
-            "conviccao": 0.2,
+            "conviccao": 0.3,
             "nostalgia": -0.2,
             "sofisticacao": 0,
-            "espetaculo": 1
+            "espetaculo": 0.9
           }
         },
         {
@@ -85,7 +85,7 @@
           "axes": {
             "conviccao": -0.5,
             "nostalgia": 0,
-            "sofisticacao": -0.2,
+            "sofisticacao": -0.25,
             "espetaculo": -0.5
           }
         }
@@ -97,46 +97,46 @@
         {
           "text": "😭 Isso é o fim de uma era. Algumas coisas simplesmente não deveriam mudar.",
           "axes": {
-            "conviccao": 0.5,
+            "conviccao": 0.55,
             "nostalgia": 1,
             "sofisticacao": 0.1,
-            "espetaculo": 0.4
+            "espetaculo": 0.45
           }
         },
         {
           "text": "🧁 Vou experimentar os outros doces. A vida continua e o açúcar também.",
           "axes": {
-            "conviccao": -0.4,
+            "conviccao": -0.3,
             "nostalgia": -0.6,
             "sofisticacao": 0.1,
-            "espetaculo": -0.2
+            "espetaculo": -0.15
           }
         },
         {
           "text": "🧐 Quero entender a decisão. Qual é o problema? Custos? Demanda? Gestão irresponsável?",
           "axes": {
-            "conviccao": 0.8,
-            "nostalgia": 0.1,
-            "sofisticacao": 0.6,
-            "espetaculo": 0.2
+            "conviccao": 0.7,
+            "nostalgia": 0,
+            "sofisticacao": 0.65,
+            "espetaculo": 0
           }
         },
         {
           "text": "📢 Faço uma campanha para impedir a mudança. A comunidade precisa se mobilizar.",
           "axes": {
-            "conviccao": 0.7,
-            "nostalgia": 0.8,
-            "sofisticacao": 0,
+            "conviccao": 0.5,
+            "nostalgia": 0.85,
+            "sofisticacao": -0.2,
             "espetaculo": 1
           }
         },
         {
           "text": "🤷 Nem sabia que vendiam esse doce. Mas respeito o sofrimento dos envolvidos.",
           "axes": {
-            "conviccao": -0.8,
-            "nostalgia": -0.5,
+            "conviccao": -0.85,
+            "nostalgia": -0.4,
             "sofisticacao": -0.5,
-            "espetaculo": -0.6
+            "espetaculo": -0.8
           }
         }
       ]
@@ -147,8 +147,8 @@
         {
           "text": "🍽️ Uma apresentação bonita, ingredientes excelentes e uma experiência que justifique o preço.",
           "axes": {
-            "conviccao": 0.2,
-            "nostalgia": -0.3,
+            "conviccao": 0.4,
+            "nostalgia": -0.25,
             "sofisticacao": 1,
             "espetaculo": 0.3
           }
@@ -156,7 +156,7 @@
         {
           "text": "🥔 O prato original, feito direito. Não precisamos reinventar a roda.",
           "axes": {
-            "conviccao": 0.8,
+            "conviccao": 0.6,
             "nostalgia": 0.7,
             "sofisticacao": -0.3,
             "espetaculo": -0.3
@@ -166,7 +166,7 @@
           "text": "💸 Um preço absurdo e uma porção que exige lupa. Já conheço esse golpe.",
           "axes": {
             "conviccao": 0.4,
-            "nostalgia": -0.1,
+            "nostalgia": -0.05,
             "sofisticacao": -0.5,
             "espetaculo": 0.4
           }
@@ -174,10 +174,10 @@
         {
           "text": "🧪 Uma combinação completamente inesperada. Se é para inventar, vamos inventar de verdade.",
           "axes": {
-            "conviccao": 0.1,
-            "nostalgia": -0.5,
+            "conviccao": 0.15,
+            "nostalgia": -0.55,
             "sofisticacao": 0.8,
-            "espetaculo": 0.9
+            "espetaculo": 1
           }
         },
         {
@@ -185,7 +185,7 @@
           "axes": {
             "conviccao": -0.2,
             "nostalgia": -0.2,
-            "sofisticacao": 0.5,
+            "sofisticacao": 0.55,
             "espetaculo": 0.8
           }
         }
@@ -197,8 +197,8 @@
         {
           "text": "🍞 Levo algo simples e que todo mundo goste. Não precisa inventar moda.",
           "axes": {
-            "conviccao": -0.2,
-            "nostalgia": 0.1,
+            "conviccao": -0.25,
+            "nostalgia": 0.2,
             "sofisticacao": -0.7,
             "espetaculo": -0.5
           }
@@ -207,7 +207,7 @@
           "text": "🍷 Escolho alguma coisa especial, de preferência que renda uma boa conversa.",
           "axes": {
             "conviccao": 0.1,
-            "nostalgia": 0.1,
+            "nostalgia": 0,
             "sofisticacao": 0.8,
             "espetaculo": 0.4
           }
@@ -215,7 +215,7 @@
         {
           "text": "🥘 Faço um prato elaborado. Se vou participar, quero participar direito.",
           "axes": {
-            "conviccao": 0.6,
+            "conviccao": 0.55,
             "nostalgia": 0.2,
             "sofisticacao": 1,
             "espetaculo": 0.5
@@ -224,9 +224,9 @@
         {
           "text": "🎁 Levo algo inesperado, só para surpreender o pessoal.",
           "axes": {
-            "conviccao": 0,
-            "nostalgia": -0.3,
-            "sofisticacao": 0.3,
+            "conviccao": 0.05,
+            "nostalgia": -0.25,
+            "sofisticacao": 0.25,
             "espetaculo": 1
           }
         },
@@ -257,7 +257,7 @@
           "text": "📦 Organizo por categoria, porque aparentemente até uma caixa abandonada merece gestão.",
           "axes": {
             "conviccao": 0.6,
-            "nostalgia": 0.1,
+            "nostalgia": 0,
             "sofisticacao": 0.3,
             "espetaculo": -0.3
           }
@@ -298,8 +298,8 @@
           "text": "🎲 Um jogo com regras simples. Não quero passar meia hora explicando como se divertir.",
           "axes": {
             "conviccao": -0.2,
-            "nostalgia": 0.1,
-            "sofisticacao": -0.4,
+            "nostalgia": 0.3,
+            "sofisticacao": -0.45,
             "espetaculo": 0.1
           }
         },
@@ -307,7 +307,7 @@
           "text": "🧩 Uma atividade diferente, que ninguém tenha experimentado antes.",
           "axes": {
             "conviccao": 0,
-            "nostalgia": -0.3,
+            "nostalgia": -0.4,
             "sofisticacao": 0.5,
             "espetaculo": 0.8
           }
@@ -324,7 +324,7 @@
         {
           "text": "☕ Um encontro tranquilo para conversar. Nem tudo precisa virar entretenimento.",
           "axes": {
-            "conviccao": -0.6,
+            "conviccao": -0.55,
             "nostalgia": 0.2,
             "sofisticacao": -0.2,
             "espetaculo": -0.9
@@ -356,17 +356,17 @@
         {
           "text": "🧸 Se tem alguma relação com uma lembrança ou história nossa.",
           "axes": {
-            "conviccao": 0,
+            "conviccao": -0.05,
             "nostalgia": 1,
             "sofisticacao": 0,
-            "espetaculo": 0.1
+            "espetaculo": 0
           }
         },
         {
           "text": "💎 A qualidade e o acabamento. Um bom presente também precisa ser bem feito.",
           "axes": {
             "conviccao": 0.5,
-            "nostalgia": -0.2,
+            "nostalgia": -0.3,
             "sofisticacao": 1,
             "espetaculo": 0.2
           }
@@ -374,9 +374,9 @@
         {
           "text": "🤯 O fato de ser algo tão inesperado que você nem sabia que existia.",
           "axes": {
-            "conviccao": -0.1,
+            "conviccao": 0,
             "nostalgia": -0.4,
-            "sofisticacao": 0.2,
+            "sofisticacao": 0.3,
             "espetaculo": 1
           }
         },
@@ -384,9 +384,9 @@
           "text": "❤️ A intenção. Pode ser simples, desde que tenha significado.",
           "axes": {
             "conviccao": -0.3,
-            "nostalgia": 0.6,
-            "sofisticacao": -0.5,
-            "espetaculo": -0.4
+            "nostalgia": 0.8,
+            "sofisticacao": -0.6,
+            "espetaculo": -0.45
           }
         }
       ]
@@ -398,9 +398,9 @@
           "text": "🔧 Desmonto tudo e descubro onde errei. Isso não vai ficar assim.",
           "axes": {
             "conviccao": 1,
-            "nostalgia": 0,
-            "sofisticacao": 0.4,
-            "espetaculo": 0.2
+            "nostalgia": -0.2,
+            "sofisticacao": 0.5,
+            "espetaculo": 0.25
           }
         },
         {
@@ -415,17 +415,17 @@
         {
           "text": "🪑 Se o móvel está de pé, está resolvido. Próximo assunto.",
           "axes": {
-            "conviccao": -0.6,
-            "nostalgia": -0.2,
-            "sofisticacao": -0.7,
+            "conviccao": -0.65,
+            "nostalgia": 0,
+            "sofisticacao": -0.75,
             "espetaculo": -0.5
           }
         },
         {
           "text": "📸 Fotografo o resultado e compartilho a façanha. Engenharia também merece reconhecimento.",
           "axes": {
-            "conviccao": 0.1,
-            "nostalgia": 0,
+            "conviccao": 0.05,
+            "nostalgia": -0.05,
             "sofisticacao": 0.2,
             "espetaculo": 1
           }
@@ -433,10 +433,10 @@
         {
           "text": "📖 Consulto o manual, pesquiso na internet e talvez descubra que montei uma obra de arte contemporânea.",
           "axes": {
-            "conviccao": 0.3,
+            "conviccao": 0.35,
             "nostalgia": -0.1,
             "sofisticacao": 0.8,
-            "espetaculo": 0.6
+            "espetaculo": 0.55
           }
         }
       ]
@@ -447,7 +447,7 @@
         {
           "text": "🧠 Um programa de perguntas e respostas. Finalmente chegou minha hora de humilhar os concorrentes com conhecimento inútil.",
           "axes": {
-            "conviccao": 1,
+            "conviccao": 0.9,
             "nostalgia": 0.1,
             "sofisticacao": 0.4,
             "espetaculo": 0.7
@@ -458,7 +458,7 @@
           "axes": {
             "conviccao": 0.3,
             "nostalgia": 0.2,
-            "sofisticacao": 0.9,
+            "sofisticacao": 0.85,
             "espetaculo": 0.5
           }
         },
@@ -483,7 +483,7 @@
         {
           "text": "📚 Um documentário sobre algum assunto específico. Prefiro ser interessante a ser famoso.",
           "axes": {
-            "conviccao": 0.3,
+            "conviccao": 0.35,
             "nostalgia": 0.3,
             "sofisticacao": 0.7,
             "espetaculo": -0.7
@@ -649,10 +649,10 @@
       "subtitle": "Não é uma opinião. É uma questão de princípio.",
       "text": "Você sabe o nome correto, conhece a história do nome correto e está disposto a interromper um churrasco para explicar por que os outros estão errados. Não importa se a pessoa está a 2.000 km de distância: ela precisa ser educada. Seu maior sonho é ver um atlas linguístico com uma errata na capa.",
       "position": {
-        "conviccao": 1,
-        "nostalgia": -0.2,
-        "sofisticacao": 0.2,
-        "espetaculo": 0.5
+        "conviccao": 0.2776,
+        "nostalgia": 0.2159,
+        "sofisticacao": 0.233,
+        "espetaculo": 0.2966
       }
     },
     "chopp": {
@@ -661,10 +661,10 @@
       "subtitle": "Sofisticação é uma questão de perspectiva.",
       "text": "Você não chama as coisas pelo nome que todo mundo chama. Você tem repertório, referências e uma identidade que não precisa da aprovação da maioria. Enquanto alguém pede um geladinho, você pede um chopp. E não, não vai explicar a diferença. A pessoa precisa estudar.",
       "position": {
-        "conviccao": 0.4,
-        "nostalgia": -0.4,
-        "sofisticacao": 0.9,
-        "espetaculo": 0.2
+        "conviccao": -0.0636,
+        "nostalgia": 0.0104,
+        "sofisticacao": 0.0842,
+        "espetaculo": 0.0472
       }
     },
     "geladinho": {
@@ -673,10 +673,10 @@
       "subtitle": "Se todo mundo entender, já está ótimo.",
       "text": "Você não quer conflito, não quer debate e muito menos uma discussão de 40 minutos sobre um saquinho de suco congelado. Chama de geladinho, aceita que chamem de outra coisa e segue vivendo. É uma pessoa conciliadora, embora secretamente ache todos os outros um pouco esquisitos.",
       "position": {
-        "conviccao": -0.6,
-        "nostalgia": 0,
-        "sofisticacao": -0.2,
-        "espetaculo": -0.4
+        "conviccao": 0.0288,
+        "nostalgia": -0.0735,
+        "sofisticacao": 0.2497,
+        "espetaculo": 0.3211
       }
     },
     "chupe_chupe": {
@@ -685,10 +685,10 @@
       "subtitle": "A vida é curta demais para ter vergonha do próprio vocabulário.",
       "text": "Você fala o que pensa, faz o que quer e não costuma consultar um comitê antes de tomar decisões. Seu entusiasmo é contagiante, sua energia é questionável e sua capacidade de transformar uma situação banal em um acontecimento é admirável. Você não entra numa discussão: você inaugura uma temporada.",
       "position": {
-        "conviccao": 0.2,
-        "nostalgia": -0.3,
-        "sofisticacao": -0.3,
-        "espetaculo": 1
+        "conviccao": 0.224,
+        "nostalgia": 0.0343,
+        "sofisticacao": 0.3176,
+        "espetaculo": 0.4991
       }
     },
     "sacole": {
@@ -697,10 +697,10 @@
       "subtitle": "Respeite a história. Respeite o saquinho.",
       "text": "Você tem orgulho das próprias referências e não vê motivo para trocar algo que sempre funcionou. Já ouviu todas as variações possíveis e continua firme. Não é resistência à mudança, é preservação cultural. Pelo menos é assim que você explica quando alguém pergunta por que está tão investido nessa discussão.",
       "position": {
-        "conviccao": 0.8,
-        "nostalgia": 0.5,
-        "sofisticacao": 0.1,
-        "espetaculo": 0.2
+        "conviccao": 0.0864,
+        "nostalgia": 0.1132,
+        "sofisticacao": 0.1949,
+        "espetaculo": 0.4288
       }
     },
     "gelinho": {
@@ -709,10 +709,10 @@
       "subtitle": "Menos é mais. Inclusive no vocabulário.",
       "text": "Você não precisa de grandes produções, nomes elaborados ou experiências gastronômicas imersivas. Quer algo simples, gelado e que custe pouco. É provável que guarde carinho por coisas que outras pessoas considerariam banais. Seu maior luxo é encontrar um pequeno prazer cotidiano e não precisar compartilhar isso com ninguém.",
       "position": {
-        "conviccao": -0.2,
-        "nostalgia": 0.8,
-        "sofisticacao": -0.5,
-        "espetaculo": -0.7
+        "conviccao": 0.1413,
+        "nostalgia": 0.0491,
+        "sofisticacao": 0.2978,
+        "espetaculo": 0.1015
       }
     },
     "laranjinha": {
@@ -721,10 +721,10 @@
       "subtitle": "Na minha época, até o congelador era mais feliz.",
       "text": "Você tem uma relação perigosamente intensa com lembranças da infância. Qualquer coisa que remeta a outros tempos vira motivo para uma história de quinze minutos começando com \"quando eu era criança\". Você não quer apenas um doce: quer recuperar uma época em que suas maiores preocupações eram brincar na rua e não perder o último sabor de uva.",
       "position": {
-        "conviccao": 0.2,
-        "nostalgia": 1,
-        "sofisticacao": -0.1,
-        "espetaculo": 0.3
+        "conviccao": 0.2341,
+        "nostalgia": 0.1198,
+        "sofisticacao": 0.3969,
+        "espetaculo": 0.3265
       }
     },
     "dudu": {
@@ -733,10 +733,10 @@
       "subtitle": "Ninguém sabe de onde veio. Nem você.",
       "text": "Você não precisa fazer sentido para funcionar. Tem opiniões inesperadas, referências difíceis de explicar e uma facilidade impressionante para defender ideias que surgiram há aproximadamente onze segundos. As pessoas podem não entender suas escolhas, mas acabam aceitando. Talvez por carinho. Talvez por cansaço.",
       "position": {
-        "conviccao": -0.2,
-        "nostalgia": -0.2,
-        "sofisticacao": 0.2,
-        "espetaculo": 0.9
+        "conviccao": 0.1092,
+        "nostalgia": 0.2073,
+        "sofisticacao": 0.1145,
+        "espetaculo": 0.1011
       }
     },
     "suquinho": {
@@ -745,10 +745,10 @@
       "subtitle": "Tudo pode ser mais simples. E menor também.",
       "text": "Você vê o lado bom das coisas, acredita nas pessoas e acha que quase todo problema pode ser resolvido com boa vontade. É uma postura admirável, embora às vezes pareça que você não percebeu que o mundo está pegando fogo. Não é ingenuidade: é uma recusa consciente em participar do drama coletivo.",
       "position": {
-        "conviccao": -0.8,
-        "nostalgia": 0.2,
-        "sofisticacao": -0.6,
-        "espetaculo": -0.2
+        "conviccao": 0.087,
+        "nostalgia": 0.0181,
+        "sofisticacao": 0.0778,
+        "espetaculo": 0.2916
       }
     },
     "cremosinho": {
@@ -757,10 +757,10 @@
       "subtitle": "Você não consome sobremesas. Você vive experiências.",
       "text": "Enquanto os outros estão preocupados com o nome, você quer saber a proporção de leite, a procedência da fruta e se a textura está no ponto. Provavelmente já usou a expressão \"perfil sensorial\" para descrever um doce de dois reais. Não é frescura se você falar com convicção.",
       "position": {
-        "conviccao": 0.2,
-        "nostalgia": -0.3,
-        "sofisticacao": 1,
-        "espetaculo": 0.2
+        "conviccao": 0.0363,
+        "nostalgia": 0.109,
+        "sofisticacao": 0.2609,
+        "espetaculo": 0.2189
       }
     }
   }
